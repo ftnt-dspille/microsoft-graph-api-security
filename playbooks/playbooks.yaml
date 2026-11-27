@@ -1,0 +1,244 @@
+# Sample playbooks for the microsoft-graph-api-security connector (2.0.0).
+#
+# The YAML is the source of truth; playbooks/build.py compiles it with fsrpb
+# into playbooks.json. Every connector step carries a mock_result (a sanitised
+# live capture from the tenant, see mocks/), so the playbook also runs offline
+# (`fsrpb run-playbook --mock` and the framework's step-through simulator).
+#
+# Triage Graph Security Incident is the use case: take one incident, expand its
+# alerts, claim it, run an advanced hunting query over the last day's alert
+# table, and escalate the first alert when the hunt returns rows. Its five
+# branches are each reachable live by choosing the inputs:
+#
+#   incident_id   a real incident id   -> escalate, or no_hunt_hits / hunt_failed
+#                                         (the hunt_query input picks the branch)
+#   incident_id   an id that is absent -> incident_not_found
+#   incident      status resolved      -> already_resolved (no change is made)
+#   hunt_query    "AlertInfo | where AlertId == '0' | take 5"  -> no_hunt_hits
+#   hunt_query    "DeviceInfo | take 1"  -> hunt_failed (the table is unresolved
+#                 on licences without the device tables; the step is ignore_errors)
+#
+# Requires the connector configured with the Microsoft Graph application
+# permissions SecurityIncident.ReadWrite.All, SecurityAlert.ReadWrite.All and
+# ThreatHunting.Read.All (admin consent).
+
+collection: Sample - Microsoft Graph Security - 2.0.0
+description: >-
+  Sample playbooks for the "Microsoft Graph Security" connector. Clone them into
+  your own collection before editing: the sample collection is replaced on a
+  connector upgrade or delete.
+visible: true
+tags:
+  - microsoft-graph-api-security
+  - Microsoft
+  - security
+
+playbooks:
+
+  - name: Triage Graph Security Incident
+    description: >-
+      Triage one Microsoft Graph security incident. The incident is read with its
+      alerts expanded. A resolved incident stops the run. Otherwise the incident is
+      claimed (status InProgress, owner set to the analyst) and an advanced hunting
+      query is run through Graph. When the hunt returns rows, the first alert is
+      moved to In Progress. Outputs: outcome, incident_id, first_alert_id, hunt_rows.
+    is_active: true
+    debug: true
+    parameters: [incident_id, analyst, hunt_query]
+    steps:
+
+      - name: Start
+        type: start
+        module: alerts
+        button_label: Triage Graph Security Incident
+        requires_record: false
+        inputVariables:
+          - {name: incident_id}
+          - {name: analyst}
+          - {name: hunt_query}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Get Incident
+        vars:
+          analyst: "{{ vars.input.params.analyst | default('soc-analyst@contoso.example', true) }}"
+          hunt_query: "{{ vars.input.params.hunt_query | default('AlertInfo | take 20', true) }}"
+
+      - name: Get Incident
+        type: connector
+        connector: microsoft-graph-api-security
+        operation: get_security_incident
+        config: ''
+        ignore_errors: true
+        next: Incident Found
+        comment: >-
+          Expanded alerts ride along, so the first alert id is available for the
+          escalation without a second read. A missing incident is an error here
+          (404) and is ignored so the branch below can report it.
+        params:
+          incidentID: "{{ vars.input.params.incident_id }}"
+          expandAlerts: true
+        mock_result:
+          operation: get_security_incident
+          data:
+            id: "1"
+            displayName: Sample incident
+            status: inProgress
+            assignedTo: soc-analyst
+            severity: informational
+            classification: unknown
+            determination: unknown
+            alerts:
+              - id: da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1
+                title: "'EICAR_Test_File' malware was prevented"
+                status: inProgress
+                severity: informational
+                classification: null
+
+      - name: Incident Found
+        type: decision
+        conditions:
+          - display: Incident not returned
+            when: "{{ (vars.steps.Get_Incident.data | default(none, true)) is none }}"
+            next: Incident Not Found
+          - display: Incident already resolved
+            when: "{{ vars.steps.Get_Incident.data.status == 'resolved' }}"
+            next: Already Resolved
+          - display: Incident is open
+            default: true
+            next: Claim Incident
+
+      - name: Incident Not Found
+        type: set_variable
+        next: End Not Found
+        vars:
+          outcome: incident_not_found
+          incident_id: "{{ vars.input.params.incident_id }}"
+          first_alert_id: ""
+          hunt_rows: 0
+
+      - name: Already Resolved
+        type: set_variable
+        next: End Already Resolved
+        vars:
+          outcome: already_resolved
+          incident_id: "{{ vars.steps.Get_Incident.data.id }}"
+          first_alert_id: "{{ vars.steps.Get_Incident.data.alerts[0].id | default('', true) }}"
+          hunt_rows: 0
+
+      - name: Claim Incident
+        type: connector
+        connector: microsoft-graph-api-security
+        operation: update_security_incident
+        config: ''
+        ignore_errors: true
+        next: Hunt Alert Table
+        comment: Sets the owner and moves the incident to InProgress before the hunt.
+        params:
+          incidentID: "{{ vars.steps.Get_Incident.data.id }}"
+          status: InProgress
+          assignedTo: "{{ vars.analyst }}"
+        mock_result:
+          operation: update_security_incident
+          data:
+            id: "1"
+            status: inProgress
+            assignedTo: soc-analyst
+
+      - name: Hunt Alert Table
+        type: connector
+        connector: microsoft-graph-api-security
+        operation: run_advanced_hunting
+        config: ''
+        ignore_errors: true
+        next: Hunt Outcome
+        comment: >-
+          Advanced hunting through Graph v1.0 runHuntingQuery. A query the tenant
+          cannot resolve (for example DeviceInfo without the device tables) fails
+          here and is ignored, so the hunt_failed branch can report it.
+        params:
+          query: "{{ vars.hunt_query }}"
+        mock_result:
+          operation: run_advanced_hunting
+          data:
+            schema:
+              - name: AlertId
+                type: String
+              - name: Title
+                type: String
+            results:
+              - AlertId: da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1
+                Title: "'EICAR_Test_File' malware was prevented"
+
+      - name: Hunt Outcome
+        type: decision
+        conditions:
+          - display: Hunt did not return data
+            when: "{{ (vars.steps.Hunt_Alert_Table.data | default(none, true)) is none }}"
+            next: Hunt Failed
+          - display: Hunt returned rows
+            when: "{{ (vars.steps.Hunt_Alert_Table.data.results | default([], true)) | length > 0 }}"
+            next: Escalate First Alert
+          - display: Hunt returned no rows
+            default: true
+            next: No Hunt Hits
+
+      - name: Hunt Failed
+        type: set_variable
+        next: End Hunt Failed
+        vars:
+          outcome: hunt_failed
+          incident_id: "{{ vars.steps.Get_Incident.data.id }}"
+          first_alert_id: "{{ vars.steps.Get_Incident.data.alerts[0].id | default('', true) }}"
+          hunt_rows: 0
+
+      - name: No Hunt Hits
+        type: set_variable
+        next: End No Hunt Hits
+        vars:
+          outcome: no_hunt_hits
+          incident_id: "{{ vars.steps.Get_Incident.data.id }}"
+          first_alert_id: "{{ vars.steps.Get_Incident.data.alerts[0].id | default('', true) }}"
+          hunt_rows: 0
+
+      - name: Escalate First Alert
+        type: connector
+        connector: microsoft-graph-api-security
+        operation: update_security_alert
+        config: ''
+        ignore_errors: true
+        next: Escalated
+        comment: Moves the first alert of the incident to In Progress.
+        params:
+          alertID: "{{ vars.steps.Get_Incident.data.alerts[0].id }}"
+          status: In Progress
+        mock_result:
+          operation: update_security_alert
+          data:
+            id: da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1
+            status: inProgress
+
+      - name: Escalated
+        type: set_variable
+        next: End Escalated
+        vars:
+          outcome: escalated
+          incident_id: "{{ vars.steps.Get_Incident.data.id }}"
+          first_alert_id: "{{ vars.steps.Get_Incident.data.alerts[0].id | default('', true) }}"
+          hunt_rows: "{{ vars.steps.Hunt_Alert_Table.data.results | length }}"
+
+      - name: End Not Found
+        type: end
+
+      - name: End Already Resolved
+        type: end
+
+      - name: End Hunt Failed
+        type: end
+
+      - name: End No Hunt Hits
+        type: end
+
+      - name: End Escalated
+        type: end

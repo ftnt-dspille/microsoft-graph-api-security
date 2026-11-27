@@ -1,194 +1,209 @@
-"""Typed outputs for the ``microsoft-graph-api-security`` connector.
+"""Typed input and output models for the microsoft-graph-api-security connector (2.0.0).
 
-Source: this repo's connector runtime (info.json version 1.0.0).
-Five registered operations (``update_security_alert`` exists in
-operations.py but is NOT in the ``operations`` dict, so it is not a
-surface). One output model per registered op, plus the config model typed
-from its info.json ``configuration`` block.
+``OPERATION_MODELS`` maps every registered operation to ``(input, output)``,
+the tuple form ``fsr_playbooks.connectors.contract.load_operation_models``
+accepts. Input models validate the operation's parameters before any network
+call; output models describe the Graph payload. Extra keys are allowed so a
+Graph field added later does not break a playbook.
 
-Wire quirks the models normalize (all source-observed in operations.py
-v1.0.0, none live-verified yet):
-
-- ``api_request`` returns the literal ``True`` when a success status
-  carries an empty body -- PATCH /security/incidents/{id} answers 204, so
-  ``update_security_incident`` yields ``True``, not the field echo its
-  info.json output_schema advertises (``MutationNoContentResult``).
-- ``api_request`` RETURNS the raw ``requests.Response`` on a 404 instead
-  of raising: a bad ``alertID`` does not produce a ConnectorError, it
-  produces whatever the runtime serializes a Response to. Treat 404 as a
-  failure in playbook logic explicitly (``GraphErrorEnvelope`` documents
-  the body Graph would have sent).
-- 429 is retried internally (10 retries, 10s apart) before anything
-  surfaces; a surfaced throttling error already exhausted ~100s.
-- ``get_security_incidents`` clamps ``top`` to 50
-  (``min(int(requested_top), 50)``); ``getAllRecords`` follows
-  ``@odata.nextLink`` and then STRIPS it from the result.
-- ``$count=true`` adds the ``ConsistencyLevel: eventual`` header.
-- ``run_advanced_hunting`` POSTs to the BETA surface
-  (``/beta/security/runHuntingQuery``) and expects the KQL columns in
-  ``Schema`` with rows in ``Results``. The op param is lowercase
-  ``query`` (the connector's sample playbooks, borrowed from
-  microsoft-365-defender, show a capitalized ``Query`` -- that belongs to
-  the other connector).
-- Endpoints are hardcoded: ``/v1.0/security/alerts_v2``,
-  ``/v1.0/security/incidents``, ``/beta/security/runHuntingQuery`` --
-  unlike microsoft-graph_dev there is no ``api_version`` anywhere.
-
-Provenance for every model here, until live captures land:
-``Provenance: source-derived (operations.py v1.0.0), live-capture pending.``
+Graph surface (all v1.0): ``/security/alerts_v2``, ``/security/incidents`` and
+``/security/runHuntingQuery``. The beta advanced-hunting path and the
+``/security/tiIndicators`` submit endpoint are not used: Microsoft retired the
+tiIndicators API in April 2026, and indicator submission now lives on the
+Defender for Endpoint indicators API (microsoft-365-defender ``submit_indicator``).
 """
 from __future__ import annotations
 
-from typing import Any, Final, Literal
+from typing import Annotated, Any, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, RootModel
+from pydantic import BaseModel, ConfigDict, Field, RootModel, StringConstraints, model_validator
 
-from .graph_common import (
-    MutationNoContentResult,
-    SecurityAlertsV2Page,
-    SecurityAlertV2,
-    SecurityIncidentsPage,
-)
-
-#: Provenance line carried by every model in this module (info.json
-#: version 1.0.0).
-PROVENANCE = "Provenance: source-derived (operations.py v1.0.0), live-capture pending."
+# A Graph entity id, safe to splice into a URL path (no slash, no dot segments).
+EntityId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_\-]{1,160}$")]
+GraphPath = Annotated[str, StringConstraints(pattern=r"^/(v1\.0|beta)/[A-Za-z0-9_\-/.$=(),'\"%:+ ]*$",
+                                              max_length=2000)]
 
 
-class _WireModel(BaseModel):
+class _Out(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
 
-class IncidentsPage(SecurityIncidentsPage):
-    """``get_security_incidents`` output.
-
-    ``top`` is clamped to 50 and only sent when truthy; ``$expand=alerts``
-    rides along when ``expandAlerts`` is set; ``$count=true`` only when
-    ``includeCount`` is set (and flips the request to eventual
-    consistency). With ``getAllRecords`` the op follows ``@odata.nextLink``
-    and strips it from the final result -- a getAllRecords-shaped page has
-    context+value and NO nextLink.
-
-    Provenance: source-derived (operations.py v1.0.0), live-capture pending.
-    """
-
-
-class AlertsV2Page(SecurityAlertsV2Page):
-    """``get_security_alerts`` output (alerts_v2).
-
-    ``$top``/``$skip``/``$filter`` pass through; ``includeCount`` adds
-    ``$count=true``; ``getAllRecords`` follows the nextLink chain and
-    strips it.
-
-    Provenance: source-derived (operations.py v1.0.0), live-capture pending.
-    """
-
-
-class AlertResult(RootModel[SecurityAlertV2]):
-    """``get_security_alert`` output: one alerts_v2 alert, bare.
-
-    404 quirk: ``api_request`` RETURNS the ``requests.Response`` on a 404
-    instead of raising, so a bad ``alertID`` never reaches this model --
-    guard the playbook step before reading fields (documented; a typed
-    Response is not modelable).
-
-    Provenance: source-derived (operations.py v1.0.0), live-capture pending.
-    """
-
-
-class AdvancedHuntingColumn(_WireModel):
-    """One column of a hunting query result's ``Schema``.
-
-    Provenance: source-derived (operations.py v1.0.0 run_advanced_hunting;
-    Graph runHuntingQuery response shape), live-capture pending.
-    """
-
-    name: str
-    type: str | None = None
-
-
-class AdvancedHuntingResult(_WireModel):
-    """``run_advanced_hunting`` output.
-
-    ``Schema`` names+types the columns; ``Results`` rows carry the KQL
-    projections verbatim (heterogeneous scalars/arrays), so rows stay
-    dicts pending captures. Note the payload key is capitalized ``Query``
-    while the op PARAM is lowercase ``query``; ``timespan`` must be one of
-    the constant.py TIMESPAN keys (e.g. ``Last 30 Days`` -> ``P30D``) or
-    it silently drops out of the payload.
-
-    Provenance: source-derived (operations.py v1.0.0), live-capture pending.
-    """
-
-    schema_: list[AdvancedHuntingColumn] | None = Field(None, alias="Schema")
-    results: list[dict[str, Any]] | None = Field(None, alias="Results")
-
-
-# ---------------------------------------------------------------------------
-# Config (typed from info.json "configuration", v1.0.0)
-# ---------------------------------------------------------------------------
-
-AUTH_APP_PERMISSION: Final = "Without a User - Application Permission"
-AUTH_DELEGATED: Final = "On behalf of User - Delegated Permission"
-
-
-class MicrosoftGraphApiSecurityConfig(_WireModel):
-    """Config model typed from the connector's info.json configuration
-    schema (v1.0.0), plus the runtime keys the connector itself stores.
-
-    NOTE the tenant field name: ``tenant_id`` here, ``tenant`` in
-    microsoft-graph_dev -- the two connectors are not config-compatible.
-    Both auth branches show the same visible fields (info.json onchange
-    differs only by the delegated branch adding ``code``/``redirect_url``).
-    The runtime keys (``accessToken``, ``expiresOn`` as a ctime string,
-    ``refresh_token``, ``config_id``) are written back by
-    ``get_session``/``validate_token``; ``connector_info`` is passed
-    alongside the config on this connector, not stored inside it.
-
-    Provenance: source-derived (info.json configuration schema v1.0.0,
-    connector.py execute), live-capture pending.
-    """
+class _In(BaseModel):
+    """Input base: blank strings and nulls from the FortiSOAR form mean "not set"."""
 
     model_config = ConfigDict(extra="ignore", populate_by_name=True)
 
-    auth_type: Literal[
-        "Without a User - Application Permission",
-        "On behalf of User - Delegated Permission",
-    ] = AUTH_APP_PERMISSION
-    resource: str = "https://graph.microsoft.com"
-    tenant_id: str
-    client_id: str
-    client_secret: str | None = None
-    code: str | None = None
-    redirect_url: str | None = None
-    verify_ssl: bool = True
-
-    accessToken: str | None = None
-    expiresOn: str | None = None
-    refresh_token: str | None = None
-    config_id: str | None = None
+    @model_validator(mode="before")
+    @classmethod
+    def _drop_blanks(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            return {k: v for k, v in data.items() if v not in ("", None)}
+        return data
 
 
 # ---------------------------------------------------------------------------
-# Op -> model registry (consumed by tests and the mock loader)
+# Shared output shapes
 # ---------------------------------------------------------------------------
 
-OPERATION_MODELS: dict[str, Any] = {
-    "get_security_incidents": IncidentsPage,
-    "get_security_alerts": AlertsV2Page,
-    "get_security_alert": AlertResult,
-    "update_security_incident": MutationNoContentResult,
-    "run_advanced_hunting": AdvancedHuntingResult,
+class Alert(_Out):
+    id: Optional[str] = None
+    title: Optional[str] = None
+    description: Optional[str] = None
+    severity: Optional[str] = None
+    status: Optional[str] = None
+    classification: Optional[str] = None
+    determination: Optional[str] = None
+    assignedTo: Optional[str] = None
+    category: Optional[str] = None
+    serviceSource: Optional[str] = None
+    detectionSource: Optional[str] = None
+    providerAlertId: Optional[str] = None
+    incidentId: Optional[str] = None
+    createdDateTime: Optional[str] = None
+    lastUpdateDateTime: Optional[str] = None
+    firstActivityDateTime: Optional[str] = None
+    lastActivityDateTime: Optional[str] = None
+
+
+class Incident(_Out):
+    id: Optional[str] = None
+    displayName: Optional[str] = None
+    status: Optional[str] = None
+    severity: Optional[str] = None
+    classification: Optional[str] = None
+    determination: Optional[str] = None
+    assignedTo: Optional[str] = None
+    customTags: list[str] = []
+    createdDateTime: Optional[str] = None
+    lastUpdateDateTime: Optional[str] = None
+    resolvedTime: Optional[str] = None
+    incidentWebUrl: Optional[str] = None
+    alertCount: Optional[int] = None
+    alerts: Optional[list[Alert]] = None
+
+
+class IncidentsPage(_Out):
+    context: Optional[str] = Field(None, alias="@odata.context")
+    count: Optional[int] = Field(None, alias="@odata.count")
+    value: list[Incident] = []
+
+
+class AlertsPage(_Out):
+    context: Optional[str] = Field(None, alias="@odata.context")
+    count: Optional[int] = Field(None, alias="@odata.count")
+    value: list[Alert] = []
+
+
+class HuntingResult(_Out):
+    """runHuntingQuery returns the KQL columns in ``schema`` and the rows in ``results``."""
+
+    schema_: Optional[list[dict[str, Any]]] = Field(None, alias="schema")
+    results: list[dict[str, Any]] = []
+
+
+class NoContent(RootModel[Any]):
+    """A PATCH that answers 204 yields ``True`` from the connector; a 200 echoes the entity."""
+
+
+class GenericResponse(RootModel[Any]):
+    """Pass-through for execute_api_request: whatever Graph returned (object, list or True)."""
+
+
+# ---------------------------------------------------------------------------
+# Input models (one per operation)
+# ---------------------------------------------------------------------------
+
+IncidentStatus = Literal["Active", "InProgress", "Resolved"]
+IncidentClassification = Literal["Unknown", "True Positive", "Informational Expected Activity",
+                                 "False Positive", "Unknown Future Value"]
+IncidentDetermination = Literal[
+    "Multistage attack", "Malicious user activity", "Compromised account", "Malware", "Phishing",
+    "Unwanted software", "Other", "Security test", "Line-of-business application",
+    "Confirmed user activity", "Not malicious", "Not enough data to validate",
+    "Unknown future value", "Apt", "Unknown", "Security personnel"]
+AlertStatus = Literal["New", "In Progress", "Resolved"]
+AlertClassification = Literal["Unknown", "True Positive", "Informational Expected Activity",
+                              "False Positive"]
+HuntingTimespan = Literal["Last 1 Hour", "Last 6 Hours", "Last 12 Hours", "Last 24 Hours",
+                          "Last 7 Days", "Last 30 Days", "Last 90 Days"]
+HttpMethod = Literal["GET", "POST", "PATCH", "PUT", "DELETE"]
+
+
+class GetIncidentsIn(_In):
+    top: Optional[int] = Field(None, ge=1)
+    skip: Optional[int] = Field(None, ge=0)
+    filter: Optional[str] = Field(None, max_length=2000)
+    orderBy: Optional[str] = Field(None, max_length=200)
+    expandAlerts: bool = False
+    includeCount: bool = False
+    getAllRecords: bool = False
+
+
+class GetIncidentIn(_In):
+    incidentID: EntityId
+    expandAlerts: bool = True
+
+
+class UpdateIncidentIn(_In):
+    incidentID: EntityId
+    status: Optional[IncidentStatus] = None
+    assignedTo: Optional[str] = Field(None, max_length=320)
+    classification: Optional[IncidentClassification] = None
+    determination: Optional[IncidentDetermination] = None
+    customTags: Optional[str] = Field(None, max_length=2000)
+    resolvingComment: Optional[str] = Field(None, max_length=2000)
+
+
+class GetAlertsIn(_In):
+    top: Optional[int] = Field(None, ge=1)
+    skip: Optional[int] = Field(None, ge=0)
+    filter: Optional[str] = Field(None, max_length=2000)
+    includeCount: bool = False
+    getAllRecords: bool = False
+
+
+class GetAlertIn(_In):
+    alertID: EntityId
+
+
+class UpdateAlertIn(_In):
+    alertID: EntityId
+    status: Optional[AlertStatus] = None
+    assignedTo: Optional[str] = Field(None, max_length=320)
+    classification: Optional[AlertClassification] = None
+    determination: Optional[IncidentDetermination] = None
+
+
+class RunHuntingIn(_In):
+    query: str = Field(..., min_length=1, max_length=30000)
+
+
+class ExecuteApiRequestIn(_In):
+    method: HttpMethod = "GET"
+    endpoint: GraphPath
+    params: Optional[dict[str, Any]] = None
+    body: Optional[Any] = None
+
+
+# ---------------------------------------------------------------------------
+# Op -> (input, output) registry (the contract the framework loads)
+# ---------------------------------------------------------------------------
+
+OPERATION_MODELS: dict[str, tuple[type[BaseModel], type[Any]]] = {
+    "get_security_incidents": (GetIncidentsIn, IncidentsPage),
+    "get_security_incident": (GetIncidentIn, Incident),
+    "update_security_incident": (UpdateIncidentIn, NoContent),
+    "get_security_alerts": (GetAlertsIn, AlertsPage),
+    "get_security_alert": (GetAlertIn, Alert),
+    "update_security_alert": (UpdateAlertIn, NoContent),
+    "run_advanced_hunting": (RunHuntingIn, HuntingResult),
+    "execute_api_request": (ExecuteApiRequestIn, GenericResponse),
 }
 
 __all__ = [
-    "PROVENANCE",
-    "IncidentsPage",
-    "AlertsV2Page",
-    "AlertResult",
-    "AdvancedHuntingColumn",
-    "AdvancedHuntingResult",
-    "MicrosoftGraphApiSecurityConfig",
-    "AUTH_APP_PERMISSION", "AUTH_DELEGATED",
     "OPERATION_MODELS",
+    "Alert", "Incident", "IncidentsPage", "AlertsPage", "HuntingResult",
+    "NoContent", "GenericResponse",
+    "GetIncidentsIn", "GetIncidentIn", "UpdateIncidentIn", "GetAlertsIn", "GetAlertIn",
+    "UpdateAlertIn", "RunHuntingIn", "ExecuteApiRequestIn",
 ]

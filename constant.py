@@ -19,9 +19,13 @@ DEFAULT_REDIRECT_URL = "https://localhost/myapp"
 CLIENT_CREDENTIALS = "client_credentials"
 AUTHORIZATION_CODE = "authorization_code"
 REFRESH_TOKEN = "refresh_token"
+LOGIN_HOST = "https://login.microsoftonline.com"
 ALERT = "/v1.0/security/alerts_v2"
 INCIDENT = "/v1.0/security/incidents"
-ADVANCED_HUNTING = "/beta/security/runHuntingQuery"
+ADVANCED_HUNTING = "/v1.0/security/runHuntingQuery"
+MAX_RETRY_AFTER = 120
+MAX_THROTTLE_RETRIES = 5
+DEFAULT_RETRY_AFTER = 10
 
 CLASSIFICATION = {
     'Unknown': 'unknown',
@@ -50,12 +54,15 @@ DETERMINATION = {
     'Security personnel': 'securityPersonnel'
 }
 
-TIMESPAN = {
-    'Last 1 Hour': 'PT1H',
-    'Last 6 Hours':	'PT6H',
-    'Last 12 Hours': 'PT12H',
-    'Last 24 Hours': 'P1D',
-    'Last 7 Days': 'P7D',
-    'Last 30 Days':	'P30D',
-    'Last 90 Days;': 'P90D' 
+ALERT_STATUS = {
+    'New': 'new',
+    'In Progress': 'inProgress',
+    'Resolved': 'resolved'
+}
+
+ALERT_CLASSIFICATION = {
+    'Unknown': 'unknown',
+    'True Positive': 'truePositive',
+    'Informational Expected Activity': 'informationalExpectedActivity',
+    'False Positive': 'falsePositive'
 }

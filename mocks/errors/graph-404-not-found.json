@@ -1,11 +1,8 @@
 {
+  "_provenance": "live-captured (sanitised) on the 2.0.0 tenant",
+  "_status": 404,
   "error": {
-    "code": "NotFoundError",
-    "message": "The requested resource was not found.",
-    "innerError": {
-      "date": "2026-01-15T10:00:00",
-      "request-id": "00000000-0000-0000-0000-000000000042",
-      "client-request-id": "00000000-0000-0000-0000-000000000042"
-    }
+    "code": "ResourceNotFound",
+    "message": "Incident 0000000000 was not found"
   }
 }

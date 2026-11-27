@@ -1,11 +1,8 @@
 {
+  "_provenance": "live-captured (sanitised) on the 2.0.0 tenant",
+  "_status": 403,
   "error": {
     "code": "Forbidden",
-    "message": "Insufficient privileges to complete the operation.",
-    "innerError": {
-      "date": "2026-01-15T10:00:00",
-      "request-id": "00000000-0000-0000-0000-000000000042",
-      "client-request-id": "00000000-0000-0000-0000-000000000042"
-    }
+    "message": "{\r\n  \"_version\": 3,\r\n  \"Message\": \"Application is not authorized to perform this operation. Application must have one of the following scopes: DeviceManagementManagedDevices.Read.All, DeviceManagementManagedDevices.ReadWrite.All - Operation ID (for customer support): 00000000-0000-0000-0000-000000000000 - Activity ID: 95e5d1b3-9a7d-4c34-a5a7-9562058f7b6d - Url: https://proxy.msua08.manage.microsoft.com/DeviceFE/StatelessDeviceFEService/deviceManagement/managedDevices?api-version=2025-07-09\",\r\n  \"CustomApiErrorPhrase\": \"\",\r\n  \"RetryAfter\": null,\r\n  \"ErrorSourceService\": \"\",\r\n  \"HttpHeaders\": \"{}\"\r\n}"
   }
 }

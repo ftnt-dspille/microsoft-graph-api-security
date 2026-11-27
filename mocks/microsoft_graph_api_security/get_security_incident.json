@@ -1,0 +1,192 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/incidents(alerts())/$entity",
+  "id": "1",
+  "tenantId": "00000000-0000-0000-0000-000000000000",
+  "status": "inProgress",
+  "incidentWebUrl": "https://security.microsoft.com/incident2/1/overview?tid=00000000-0000-0000-0000-000000000000",
+  "redirectIncidentId": null,
+  "displayName": "'EICAR_Test_File' malware was prevented",
+  "createdDateTime": "2026-01-15T22:27:46.0866667Z",
+  "lastUpdateDateTime": "2026-01-15T17:10:09.7Z",
+  "assignedTo": "soc-analyst",
+  "classification": "unknown",
+  "determination": "unknown",
+  "severity": "informational",
+  "customTags": [
+    "fortisoar-endpoint-response"
+  ],
+  "systemTags": [
+    "Security Testing"
+  ],
+  "description": "Malware and unwanted software are undesirable applications that perform annoying, disruptive, or harmful actions on affected machines. Some of these undesirable applications can replicate and spread from one machine to another. Others are able to receive commands from remote attackers and perform activities associated with cyber attacks.\n\nThis detection might indicate that the malware was stopped from delivering its payload. However, it is prudent to check the machine for signs of infection.",
+  "lastModifiedBy": "API-App:soc-analyst",
+  "resolvingComment": "",
+  "summary": null,
+  "priorityScore": 3,
+  "comments": [
+    {
+      "comment": "Analyst comment (sanitised)",
+      "createdByDisplayName": "API-App:soc-analyst",
+      "createdDateTime": "2026-01-15T23:08:16.3766667Z"
+    },
+    {
+      "comment": "Analyst comment (sanitised)",
+      "createdByDisplayName": "API-App:soc-analyst",
+      "createdDateTime": "2026-01-15T23:05:09.6295015Z"
+    },
+    {
+      "comment": "Analyst comment (sanitised)",
+      "createdByDisplayName": "API-App:soc-analyst",
+      "createdDateTime": "2026-01-15T23:04:31.86Z"
+    },
+    {
+      "comment": "Analyst comment (sanitised)",
+      "createdByDisplayName": "API-App:soc-analyst",
+      "createdDateTime": "2026-01-15T22:59:29.2133333Z"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1",
+      "providerAlertId": "7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1",
+      "incidentId": "1",
+      "status": "inProgress",
+      "severity": "informational",
+      "classification": null,
+      "determination": null,
+      "serviceSource": "microsoftDefenderForEndpoint",
+      "detectionSource": "antivirus",
+      "productName": "Microsoft Defender for Endpoint",
+      "detectorId": "d60f5b90-ecd8-4d77-8186-a801597ec762",
+      "tenantId": "00000000-0000-0000-0000-000000000000",
+      "title": "'EICAR_Test_File' malware was prevented",
+      "description": "Malware and unwanted software are undesirable applications that perform annoying, disruptive, or harmful actions on affected machines. Some of these undesirable applications can replicate and spread from one machine to another. Others are able to receive commands from remote attackers and perform activities associated with cyber attacks.\n\nThis detection might indicate that the malware was stopped from delivering its payload. However, it is prudent to check the machine for signs of infection.",
+      "recommendedActions": "Collect artifacts and determine scope\n•\tReview the machine timeline for suspicious activities that may have occurred before and after the time of the alert, and record additional related artifacts (files, IPs/URLs) \n•\tLook for the presence of relevant artifacts on other systems. Identify commonalities and differences between potentially compromised systems.\n•\tSubmit relevant files for deep analysis and review resulting detailed behavioral information.\n•\tSubmit undetected files to the MMPC malware portal\n\nInitiate containment & mitigation \n•\tContact the user to verify intent and initiate local remediation actions as needed.\n•\tUpdate AV signatures and run a full scan. The scan might reveal and remove previously-undetected malware components.\n•\tEnsure that the machine has the latest security updates. In particular, ensure that you have installed the latest software, web browser, and Operating System versions.\n•\tIf credential theft is suspected, reset all relevant users passwords.\n•\tBlock communication with relevant URLs or IPs at the organization’s perimeter.",
+      "category": "Malware",
+      "categories": [
+        "Malware"
+      ],
+      "assignedTo": "soc-analyst",
+      "alertWebUrl": "https://security.microsoft.com/alerts/da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1?tid=00000000-0000-0000-0000-000000000000",
+      "incidentWebUrl": "https://security.microsoft.com/incident2/1/overview?tid=00000000-0000-0000-0000-000000000000",
+      "actorDisplayName": null,
+      "threatDisplayName": "Virus:DOS/EICAR_Test_File",
+      "threatFamilyName": "EICAR_Test_File",
+      "mitreTechniques": [],
+      "createdDateTime": "2026-01-15T22:27:45.08Z",
+      "lastUpdateDateTime": "2026-01-15T17:10:09.7Z",
+      "resolvedDateTime": null,
+      "firstActivityDateTime": "2026-01-15T22:26:36.4801299Z",
+      "lastActivityDateTime": "2026-01-15T22:43:42.2021063Z",
+      "systemTags": [],
+      "alertPolicyId": null,
+      "investigationState": "unsupportedAlertType",
+      "comments": [
+        {
+          "comment": "Analyst comment (sanitised)",
+          "createdByDisplayName": "API Action",
+          "createdDateTime": "2026-01-15T22:35:07.2253619Z"
+        },
+        {
+          "comment": "Analyst comment (sanitised)",
+          "createdByDisplayName": "API Action",
+          "createdDateTime": "2026-01-15T22:36:08.8607326Z"
+        },
+        {
+          "comment": "Analyst comment (sanitised)",
+          "createdByDisplayName": "API Action",
+          "createdDateTime": "2026-01-15T22:38:38.6085935Z"
+        }
+      ],
+      "customDetails": {},
+      "evidence": [
+        {
+          "@odata.type": "#microsoft.graph.security.deviceEvidence",
+          "createdDateTime": "2026-01-15T22:27:45.21Z",
+          "verdict": "suspicious",
+          "remediationStatus": "active",
+          "remediationStatusDetails": null,
+          "roles": [],
+          "detailedRoles": [
+            "PrimaryDevice"
+          ],
+          "tags": [],
+          "firstSeenDateTime": "2026-01-15T22:19:45.444097Z",
+          "mdeDeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+          "azureAdDeviceId": null,
+          "deviceDnsName": "WIN-LA4M98J7VSJ",
+          "hostName": "host01.contoso.example",
+          "ntDomain": null,
+          "dnsDomain": null,
+          "osPlatform": "WindowsServer2022",
+          "osBuild": 20348,
+          "version": "21H2",
+          "healthStatus": "active",
+          "riskScore": "informational",
+          "rbacGroupId": 0,
+          "rbacGroupName": null,
+          "onboardingStatus": "onboarded",
+          "defenderAvStatus": "unknown",
+          "lastIpAddress": "192.0.2.10",
+          "lastExternalIpAddress": "192.0.2.10",
+          "ipInterfaces": [
+            "192.0.2.10",
+            "fe80::e98b:7208:efd0:d959"
+          ],
+          "vmMetadata": null,
+          "loggedOnUsers": [],
+          "resourceAccessEvents": []
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.fileEvidence",
+          "createdDateTime": "2026-01-15T22:27:45.21Z",
+          "verdict": "malicious",
+          "remediationStatus": "prevented",
+          "remediationStatusDetails": null,
+          "roles": [],
+          "detailedRoles": [],
+          "tags": [],
+          "detectionStatus": "prevented",
+          "mdeDeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+          "fileDetails": {
+            "sha1": "3395856ce81f2b7382dee72602f798b642f14140",
+            "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+            "md5": "44d88612fea8a8f36de82e1278abb02f",
+            "sha256Ac": null,
+            "fileName": "eicar_test.txt",
+            "filePath": "C:\\Users\\administrator",
+            "fileSize": 68,
+            "filePublisher": null,
+            "signer": null,
+            "issuer": null
+          }
+        },
+        {
+          "@odata.type": "#microsoft.graph.security.fileEvidence",
+          "createdDateTime": "2026-01-15T22:44:57.6433333Z",
+          "verdict": "malicious",
+          "remediationStatus": "prevented",
+          "remediationStatusDetails": null,
+          "roles": [],
+          "detailedRoles": [],
+          "tags": [],
+          "detectionStatus": "prevented",
+          "mdeDeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+          "fileDetails": {
+            "sha1": "3395856ce81f2b7382dee72602f798b642f14140",
+            "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+            "md5": "44d88612fea8a8f36de82e1278abb02f",
+            "sha256Ac": null,
+            "fileName": "eicar_scd_20261126144304.txt",
+            "filePath": "C:\\Users\\administrator",
+            "fileSize": 68,
+            "filePublisher": null,
+            "signer": null,
+            "issuer": null
+          }
+        }
+      ],
+      "additionalData": {}
+    }
+  ]
+}

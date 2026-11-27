@@ -1,4 +1,6 @@
 {
+  "_provenance": "synthetic (no live trigger available): shape from the Graph error envelope",
+  "_status": 429,
   "error": {
     "code": "TooManyRequests",
     "message": "Too many requests. Throttled by the application endpoint.",

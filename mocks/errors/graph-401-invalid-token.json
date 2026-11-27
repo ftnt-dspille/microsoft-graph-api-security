@@ -1,4 +1,6 @@
 {
+  "_provenance": "synthetic (no live trigger available): shape from the Graph error envelope",
+  "_status": 401,
   "error": {
     "code": "InvalidAuthenticationToken",
     "message": "Access token validation failure. Invalid audience or expired token.",

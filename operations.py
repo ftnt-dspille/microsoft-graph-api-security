@@ -4,394 +4,260 @@
   FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
   Copyright end """
 
-from connectors.core.connector import get_logger, ConnectorError
-from requests import exceptions as req_exceptions
-from time import sleep
-from .microsoft_api_auth import MicrosoftAuth, check
-from .constant import (
-    INCIDENT,
-    STATUS,
-    CLASSIFICATION,
-    DETERMINATION,
-    ADVANCED_HUNTING,
-    TIMESPAN,
-    ALERT
-    )
 import json
+from time import sleep
+
+from pydantic import ValidationError
+from requests import exceptions as req_exceptions
+
+from connectors.core.connector import ConnectorError, get_logger
+
+from .constant import (
+    ADVANCED_HUNTING,
+    ALERT,
+    ALERT_CLASSIFICATION,
+    ALERT_STATUS,
+    CLASSIFICATION,
+    DEFAULT_RETRY_AFTER,
+    DETERMINATION,
+    INCIDENT,
+    MAX_RETRY_AFTER,
+    MAX_THROTTLE_RETRIES,
+    STATUS,
+)
+from .microsoft_api_auth import MicrosoftAuth, check
+from .typed.microsoft_graph_api_security import (
+    ExecuteApiRequestIn,
+    GetAlertIn,
+    GetAlertsIn,
+    GetIncidentIn,
+    GetIncidentsIn,
+    RunHuntingIn,
+    UpdateAlertIn,
+    UpdateIncidentIn,
+)
 
 logger = get_logger('microsoft-graph-api-security')
 
+MAX_PAGES = 500
+REQUEST_TIMEOUT = 120
 
-def api_request(method, endpoint, connector_info, config, params=None, data=None, json=None, headers={}, link=None):
+
+def _parse(model, params):
+    """Validate an operation's parameters before any network call.
+
+    Only the field location and the rule are reported, never the submitted value.
+    """
     try:
-        ms = MicrosoftAuth(config) 
-        session = ms.get_session(
-            config,
-            connector_info
-        )
-
-        if not link:
-            endpoint = ms.host + endpoint
-        if params:
-            if "$count" in params or "$search" in params:
-                session.headers["ConsistencyLevel"] = "eventual"
-
-        if data is not None or json is not None:
-            session.headers["Content-Type"] = "application/json"
-
-        retries = 0
-        max_retries = 10
-        retry_delay = 10
-
-        while retries < max_retries:
-            try:
-                response = session.request(
-                    method,
-                    endpoint,
-                    headers=headers,
-                    params=params,
-                    data=data,
-                    json=json,
-                    verify=ms.verify_ssl
-                )
-                if response.status_code == 429:
-                    retries += 1
-                    logger.warning(f'Failed to connect URL: {endpoint} with status code 429. Retrying in {retry_delay} seconds.')
-                    sleep(retry_delay)
-                    logger.debug(f'Retry count: {retries}')
-                    continue
-                if response.status_code in [200, 201, 204]:
-                    if response.text != "":
-                        return response.json()
-                    else:
-                        return True
-                elif response.status_code == 404:
-                    return response
-                else:
-                    logger.error(
-                        "Microsoft Graph request failed | "
-                        "Method=%s | URL=%s | Params=%s | Status=%s | Response=%s",
-                        method,
-                        response.url,
-                        params,
-                        response.status_code,
-                        response.text
-                    )
-                    try:
-                        err_resp = response.json()
-                        graph_error = err_resp.get("error", {})
-                        failure_msg = graph_error.get("message", response.text)
-                        error_code = graph_error.get("code", "Unknown")
-                    except ValueError:
-                        failure_msg = response.text
-                        error_code = "NonJSONResponse"
-
-                    error_msg = (
-                        "Microsoft Graph Error | "
-                        "Status={0} | Code={1} | Message={2}"
-                    ).format(
-                        response.status_code,
-                        error_code,
-                        failure_msg
-                    )
-
-                    logger.error(error_msg)
-                    raise ConnectorError(error_msg)
-            except req_exceptions.SSLError:
-                logger.error('An SSL error occurred')
-                raise ConnectorError('An SSL error occurred')
-            except req_exceptions.ConnectionError:
-                logger.error('A connection error occurred')
-                raise ConnectorError('A connection error occurred')
-            except req_exceptions.Timeout:
-                logger.error('The request timed out')
-                raise ConnectorError('The request timed out')
-            except req_exceptions.RequestException as e:
-                logger.error(f'Request exception occurred: {e}')
-                raise ConnectorError('There was an error while handling the request')
-            except Exception as err:
-                raise ConnectorError(str(err))
-        logger.error(f'Failed after {retries} retries to connect to endpoint {endpoint}')
-        raise ConnectorError(f'Failed after {retries} retries to connect to endpoint {endpoint}')
-    except Exception as err:
-        raise ConnectorError(str(err))
+        return model.model_validate(params or {})
+    except ValidationError as err:
+        problems = ['{0}: {1}'.format('.'.join(str(p) for p in e['loc']) or 'input', e['msg'])
+                    for e in err.errors()]
+        raise ConnectorError('Invalid input: ' + '; '.join(problems))
 
 
-def check_payload(payload):
-    updated_payload = {}
-    for key, value in payload.items():
-        if isinstance(value, dict):
-            nested = check_payload(value)
-            if len(nested.keys()) > 0:
-                updated_payload[key] = nested
-        elif value:
-            updated_payload[key] = value
-    return updated_payload
+def _graph_error(response):
+    try:
+        graph_error = response.json().get('error', {})
+        message = graph_error.get('message') or response.reason
+        code = graph_error.get('code') or 'Unknown'
+    except ValueError:
+        message, code = response.reason, 'NonJSONResponse'
+    return 'Microsoft Graph Error | Status={0} | Code={1} | Message={2}'.format(
+        response.status_code, code, message)
 
 
-def get_security_incidents(config, params, connector_info):
+def _retry_after(response):
+    try:
+        seconds = int(response.headers.get('Retry-After', DEFAULT_RETRY_AFTER))
+    except (TypeError, ValueError):
+        seconds = DEFAULT_RETRY_AFTER
+    return min(max(seconds, 1), MAX_RETRY_AFTER)
+
+
+def graph_request(method, path, config, connector_info, params=None, body=None, absolute=False):
+    """One Graph call with the connector's auth.
+
+    - 401: the cached token is dropped and the call is retried once with a fresh one.
+    - 429: retried up to MAX_THROTTLE_RETRIES times, honouring Retry-After.
+    - Absolute URLs (paging links) must stay on the configured Graph host, so the
+      bearer token never leaves for another host.
     """
-    Get Microsoft Graph Security Incidents
-    """
+    ms = MicrosoftAuth(config)
+    url = path if absolute else ms.host + path
+    if absolute and not url.startswith(ms.host + '/'):
+        raise ConnectorError('Refusing to follow a paging link outside the Graph host')
+    refreshed = False
+    throttled = 0
+    while True:
+        session = ms.get_session(config, connector_info)
+        headers = {}
+        if body is not None:
+            headers['Content-Type'] = 'application/json'
+        if params and '$count' in params:
+            headers['ConsistencyLevel'] = 'eventual'
+        try:
+            response = session.request(method, url, params=None if absolute else params,
+                                       json=body, headers=headers, verify=ms.verify_ssl,
+                                       timeout=REQUEST_TIMEOUT)
+        except req_exceptions.SSLError:
+            raise ConnectorError('An SSL error occurred')
+        except req_exceptions.ConnectionError:
+            raise ConnectorError('A connection error occurred')
+        except req_exceptions.Timeout:
+            raise ConnectorError('The request timed out')
+        except req_exceptions.RequestException:
+            raise ConnectorError('There was an error while handling the request')
 
-    requested_top = params.get("top")
-    get_all_records = params.get("getAllRecords", False)
-
-    query_params = {
-        "$skip": params.get("skip"),
-        "$filter": params.get("filter"),
-        "$orderby": params.get("orderBy")
-    }
-
-    # Only use $top when GET ALL RECORDS is NOT selected.
-    if requested_top:
-        query_params["$top"] = min(int(requested_top), 50)
-
-    # Only include count if explicitly requested.
-    if params.get("includeCount"):
-        query_params["$count"] = "true"
-
-    if params.get("expandAlerts"):
-        query_params["$expand"] = "alerts"
-
-    query_params = check_payload(query_params)
-
-    logger.error(
-        "Get Security Incidents | params=%s | query_params=%s",
-        params,
-        query_params
-    )
-    logger.debug(
-        "Get Security Incidents Query Parameters: {}".format(query_params)
-    )
-    response = api_request(
-        "GET",
-        INCIDENT,
-        connector_info,
-        config,
-        params=query_params
-    )
-    if get_all_records:
-        return fetch_all_records(
-            response,
-            connector_info,
-            config
-        )
-
-    return response
+        if response.status_code == 401 and not refreshed:
+            refreshed = True
+            config.pop('accessToken', None)
+            logger.info('Graph answered 401; refreshing the access token once')
+            continue
+        if response.status_code == 429 and throttled < MAX_THROTTLE_RETRIES:
+            throttled += 1
+            delay = _retry_after(response)
+            logger.warning('Graph throttled the request (429); retry %s in %s s', throttled, delay)
+            sleep(delay)
+            continue
+        if response.status_code in (200, 201, 202, 204):
+            return response.json() if response.content else True
+        message = _graph_error(response)
+        logger.error(message)
+        raise ConnectorError(message)
 
 
-def fetch_all_records(response, connector_info, config):
-    """
-    Fetch all Microsoft Graph Security Incidents
-    by following @odata.nextLink.
-    """
-
-    result = dict(response)
-    result["value"] = list(response.get("value", []))
-
-    next_link = response.get("@odata.nextLink")
-    seen_links = set()
-
-    while next_link:
-        if next_link in seen_links:
-            logger.error("Pagination loop detected. Repeated nectLink: %s", next_link)
-
-            break
-
-        seen_links.add(next_link)
-
-        logger.info("Fetching next page: %s", len(seen_links) + 1)
-
-        response = api_request(
-            "GET",
-            next_link,
-            connector_info,
-            config,
-            link=True
-        )
-
-        records = response.get("value", [])
-
-        logger.debug(
-            "Fetched {} records".format(len(records))
-        )
-        result["value"].extend(records)
-        next_link = response.get("@odata.nextLink")
-
-    logger.debug(
-        "Total records fetched: {}".format(
-            len(result["value"])
-        )
-    )
-
-    result.pop("@odata.nextLink", None)
-
+def _collect_pages(first, config, connector_info):
+    """Follow @odata.nextLink to the end and merge the ``value`` arrays."""
+    result = dict(first)
+    result['value'] = list(first.get('value', []))
+    link = first.get('@odata.nextLink')
+    seen = set()
+    pages = 1
+    while link:
+        if link in seen or pages >= MAX_PAGES:
+            raise ConnectorError('Paging stopped: a link repeated or the page limit was reached')
+        seen.add(link)
+        page = graph_request('GET', link, config, connector_info, absolute=True)
+        pages += 1
+        result['value'].extend(page.get('value', []))
+        link = page.get('@odata.nextLink')
+    result.pop('@odata.nextLink', None)
     return result
 
 
+def _csv(value):
+    return [item.strip() for item in value.split(',') if item.strip()] if value else None
+
+
+def _clean(payload):
+    return {k: v for k, v in payload.items() if v not in (None, '', [])}
+
+
+def get_security_incidents(config, params, connector_info):
+    inp = _parse(GetIncidentsIn, params)
+    query = _clean({
+        '$skip': inp.skip,
+        '$filter': inp.filter,
+        '$orderby': inp.orderBy,
+        '$top': None if inp.getAllRecords or not inp.top else min(inp.top, 50),
+        '$count': 'true' if inp.includeCount else None,
+        '$expand': 'alerts' if inp.expandAlerts else None,
+    })
+    response = graph_request('GET', INCIDENT, config, connector_info, params=query or None)
+    if inp.getAllRecords:
+        return _collect_pages(response, config, connector_info)
+    return response
+
+
+def get_security_incident(config, params, connector_info):
+    inp = _parse(GetIncidentIn, params)
+    query = {'$expand': 'alerts'} if inp.expandAlerts else None
+    return graph_request('GET', '{0}/{1}'.format(INCIDENT, inp.incidentID), config, connector_info,
+                         params=query)
+
+
+def update_security_incident(config, params, connector_info):
+    inp = _parse(UpdateIncidentIn, params)
+    payload = _clean({
+        'status': STATUS.get(inp.status) if inp.status else None,
+        'assignedTo': inp.assignedTo,
+        'classification': CLASSIFICATION.get(inp.classification) if inp.classification else None,
+        'determination': DETERMINATION.get(inp.determination) if inp.determination else None,
+        'customTags': _csv(inp.customTags),
+        'resolvingComment': inp.resolvingComment,
+    })
+    if not payload:
+        raise ConnectorError('Nothing to update: set at least one field besides the incident ID')
+    return graph_request('PATCH', '{0}/{1}'.format(INCIDENT, inp.incidentID), config, connector_info,
+                         body=payload)
+
+
 def get_security_alerts(config, params, connector_info):
-    """
-    Get Microsoft Graph Security Alerts (alerts_v2)
-    """
-    get_all_records = params.get("getAllRecords", False)
-    query_params = {
-        "$top": params.get("top"),
-        "$skip": params.get("skip"),
-        "$filter": params.get("filter")
-    }
-
-    if params.get("includeCount"):
-        query_params["$count"] = "true"
-
-    query_params = check_payload(query_params)
-    logger.debug(
-        "Get Security Alerts Query Parameters: {}".format(query_params)
-    )
-    response = api_request(
-        "GET",
-        ALERT,
-        connector_info,
-        config,
-        params=query_params
-    )
-
-    if get_all_records:
-        return fetch_all_records(response, connector_info, config)
+    inp = _parse(GetAlertsIn, params)
+    query = _clean({
+        '$top': None if inp.getAllRecords or not inp.top else inp.top,
+        '$skip': inp.skip,
+        '$filter': inp.filter,
+        '$count': 'true' if inp.includeCount else None,
+    })
+    response = graph_request('GET', ALERT, config, connector_info, params=query or None)
+    if inp.getAllRecords:
+        return _collect_pages(response, config, connector_info)
     return response
 
 
 def get_security_alert(config, params, connector_info):
-    """
-    Get Microsoft Graph Security Alert (alerts_v2)
-    """
-    endpoint = "{}/{}".format(
-        ALERT,
-        params.get("alertID")
-    )
-
-    response = api_request(
-        "GET",
-        endpoint,
-        connector_info,
-        config
-    )
-
-    return response
-
-
-def run_advanced_hunting(config, params, connector_info):
-    """
-    Execute Microsoft Graph Advanced Hunting Query
-    """
-    payload = {
-        "Query": params.get("query"),
-        "Timespan": TIMESPAN.get(params.get("timespan"))
-    }
-
-    payload = check_payload(payload)
-
-    logger.debug(
-        "Advanced Hunting Payload: {}".format(payload)
-    )
-    response = api_request(
-        "POST",
-        ADVANCED_HUNTING,
-        connector_info,
-        config,
-        data=json.dumps(payload)
-    )
-
-    return response
-
-
-def update_security_incident(config, params, connector_info):
-    """
-    Update Microsoft Graph Security Incident
-    """
-    endpoint = "{}/{}".format(
-        INCIDENT,
-        params.get("incidentID")
-    )
-    custom_tags = None
-    if params.get("customTags"):
-        custom_tags = [
-            tag.strip()
-            for tag in params.get("customTags").split(",")
-            if tag.strip()
-        ]
-    payload = {
-        "status": STATUS.get(params.get("status")),
-        "assignedTo": params.get("assignedTo"),
-        "classification": CLASSIFICATION.get(params.get("classification")),
-        "determination": DETERMINATION.get(params.get("determination")),
-        "resolvingComment": params.get("resolvingComment"),
-        "customTags": custom_tags
-    }
-    payload = check_payload(payload)
-    logger.debug(
-        "Update Security Incident Payload: {}".format(payload)
-    )
-    response = api_request(
-        "PATCH",
-        endpoint,
-        connector_info,
-        config,
-        data=json.dumps(payload)
-    )
-    return response
+    inp = _parse(GetAlertIn, params)
+    return graph_request('GET', '{0}/{1}'.format(ALERT, inp.alertID), config, connector_info)
 
 
 def update_security_alert(config, params, connector_info):
-    """
-    Update Microsoft Graph Security Alert (alerts_v2)
-    """
-    endpoint = "{}/{}".format(
-        ALERT,
-        params.get("alertID")
-    )
+    inp = _parse(UpdateAlertIn, params)
+    payload = _clean({
+        'status': ALERT_STATUS.get(inp.status) if inp.status else None,
+        'assignedTo': inp.assignedTo,
+        'classification': ALERT_CLASSIFICATION.get(inp.classification) if inp.classification else None,
+        'determination': DETERMINATION.get(inp.determination) if inp.determination else None,
+    })
+    if not payload:
+        raise ConnectorError('Nothing to update: set at least one field besides the alert ID')
+    return graph_request('PATCH', '{0}/{1}'.format(ALERT, inp.alertID), config, connector_info,
+                         body=payload)
 
-    payload = {
-        "assignedTo": params.get("assignedTo"),
-        "classification": CLASSIFICATION.get(params.get("classification")),
-        "determination": DETERMINATION.get(params.get("determination")),
-        "status": STATUS.get(params.get("status"))
-    }
 
-    payload = check_payload(payload)
+def run_advanced_hunting(config, params, connector_info):
+    inp = _parse(RunHuntingIn, params)
+    return graph_request('POST', ADVANCED_HUNTING, config, connector_info,
+                         body={'Query': inp.query})
 
-    logger.debug(
-        "Update Security Alert Payload: {}".format(payload)
-    )
 
-    response = api_request(
-        "PATCH",
-        endpoint,
-        connector_info,
-        config,
-        data=json.dumps(payload)
-    )
-
-    return response
+def execute_api_request(config, params, connector_info):
+    inp = _parse(ExecuteApiRequestIn, params)
+    body = inp.body
+    if isinstance(body, str):
+        try:
+            body = json.loads(body)
+        except ValueError:
+            raise ConnectorError('Body must be valid JSON')
+    return graph_request(inp.method, inp.endpoint, config, connector_info,
+                         params=inp.params or None, body=body)
 
 
 def _check_health(config, connector_info):
     if check(config, connector_info):
-        response = get_security_incidents(
-            config,
-            {"top": 1},
-            connector_info=connector_info
-        )
-
-        if response:
-            return True
+        get_security_incidents(config, {'top': 1}, connector_info=connector_info)
+        return True
     return False
 
 
 operations = {
-    "get_security_incidents": get_security_incidents,
-    "get_security_alert": get_security_alert,
-    "get_security_alerts": get_security_alerts,
-    "update_security_incident": update_security_incident,
-    "run_advanced_hunting": run_advanced_hunting
+    'get_security_incidents': get_security_incidents,
+    'get_security_incident': get_security_incident,
+    'update_security_incident': update_security_incident,
+    'get_security_alerts': get_security_alerts,
+    'get_security_alert': get_security_alert,
+    'update_security_alert': update_security_alert,
+    'run_advanced_hunting': run_advanced_hunting,
+    'execute_api_request': execute_api_request,
 }
