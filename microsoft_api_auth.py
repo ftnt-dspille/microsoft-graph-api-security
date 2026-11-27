@@ -21,7 +21,7 @@ from .constant import (
 )
 
 
-logger = get_logger('microsoft-graph-api-security')
+logger = get_logger('microsoft-graph-api-security-v2')
 
 CONFIG_SUPPORTS_TOKEN = True
 REFRESH_TOKEN_FLAG = False

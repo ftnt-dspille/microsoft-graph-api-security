@@ -15,7 +15,7 @@ from mocks import MOCK_FIXTURES, load_mock
 from tools import sdk_stubs
 
 REPO = Path(__file__).resolve().parents[1]
-CONNECTOR = "microsoft-graph-api-security"
+CONNECTOR = "microsoft-graph-api-security-v2"
 
 
 def _info_ops() -> set[str]:

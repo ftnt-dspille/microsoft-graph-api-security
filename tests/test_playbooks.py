@@ -8,7 +8,7 @@ import yaml
 from fsr_playbooks.connectors.contract import check_mock_results, load_operation_models
 
 REPO = Path(__file__).resolve().parents[1]
-CONNECTOR = "microsoft-graph-api-security"
+CONNECTOR = "microsoft-graph-api-security-v2"
 
 
 def _doc():

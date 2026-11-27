@@ -26,7 +26,9 @@ sys.path.insert(0, str(REPO))
 from typed.microsoft_graph_api_security import OPERATION_MODELS  # noqa: E402
 
 INFO = REPO / "info.json"
-VERSION = "2.0.1"
+VERSION = "3.0.0"
+NAME = "microsoft-graph-api-security-v2"
+LABEL = "Microsoft Graph API Security v2"
 
 #: op -> (title, description, category)
 OPS: dict[str, tuple[str, str, str]] = {
@@ -110,6 +112,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true", help="fail if info.json is stale")
     args = parser.parse_args(argv)
     info = json.loads(INFO.read_text())
+    info["name"] = NAME
+    info["label"] = LABEL
     info["version"] = VERSION
     info["operations"] = build_operations()
     rendered = json.dumps(info, indent=2, ensure_ascii=False) + "\n"

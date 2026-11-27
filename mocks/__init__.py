@@ -1,4 +1,4 @@
-"""Mock fixtures for the microsoft-graph-api-security connector (2.0.0).
+"""Mock fixtures for the microsoft-graph-api-security-v2 connector (2.0.0).
 
 A connector step's ``mock_result`` is returned verbatim under ``--mock``, so
 each success fixture is the op's raw return payload (the Graph JSON body, or

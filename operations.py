@@ -37,7 +37,7 @@ from .typed.microsoft_graph_api_security import (
     UpdateIncidentIn,
 )
 
-logger = get_logger('microsoft-graph-api-security')
+logger = get_logger('microsoft-graph-api-security-v2')
 
 MAX_PAGES = 500
 REQUEST_TIMEOUT = 120

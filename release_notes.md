@@ -1,5 +1,10 @@
 # Release notes
 
+## 3.0.0
+
+- Renamed the connector to `microsoft-graph-api-security-v2` (label "Microsoft Graph API Security v2"). It was `microsoft-graph-api-security`. Install `microsoft-graph-api-security-v2` alongside `microsoft-graph-api-security`: this is a separate connector, not an upgrade in place, and `microsoft-graph-api-security` and its configurations are left as they are.
+- Sample playbooks moved to the collection "rosoft Graph Security v2 - 3.0.0", so they do not overwrite the `microsoft-graph-api-security` playbooks.
+
 ## 2.0.1
 
 - Fixed: numeric ids (FortiSOAR renders "1" as the integer 1) were rejected with "Input should be a valid string". Id inputs now accept numbers. Found in a live playbook run.

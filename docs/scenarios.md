@@ -1,4 +1,4 @@
-# microsoft-graph-api-security: sample playbooks
+# microsoft-graph-api-security-v2: sample playbooks
 
 `playbooks/playbooks.yaml` (compiled to `playbooks/playbooks.json` by
 `playbooks/build.py`) ships one use-case playbook, **Triage Graph Security

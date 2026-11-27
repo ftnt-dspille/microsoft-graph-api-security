@@ -1,4 +1,4 @@
-"""Typed input and output models for the microsoft-graph-api-security connector (2.0.0).
+"""Typed input and output models for the microsoft-graph-api-security-v2 connector (2.0.0).
 
 ``OPERATION_MODELS`` maps every registered operation to ``(input, output)``,
 the tuple form ``fsr_playbooks.connectors.contract.load_operation_models``
@@ -10,7 +10,7 @@ Graph surface (all v1.0): ``/security/alerts_v2``, ``/security/incidents`` and
 ``/security/runHuntingQuery``. The beta advanced-hunting path and the
 ``/security/tiIndicators`` submit endpoint are not used: Microsoft retired the
 tiIndicators API in April 2026, and indicator submission now lives on the
-Defender for Endpoint indicators API (microsoft-365-defender ``submit_indicator``).
+Defender for Endpoint indicators API (microsoft-365-defender-v2 ``submit_indicator``).
 """
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Live-capture Graph security fixtures for microsoft-graph-api-security (2.0.0).
+"""Live-capture Graph security fixtures for microsoft-graph-api-security-v2 (2.0.0).
 
 Runs the connector's real operation code (loaded by path through
 ``tools/sdk_stubs.py``) against the tenant, one call per operation plus the
@@ -215,7 +215,7 @@ def run_errors(ops, connector_info, errors: dict[str, str]) -> None:
 def main() -> int:
     pkg = sdk_stubs.install()  # noqa: F841
     ops = sdk_stubs.module("operations")
-    connector_info = {"connector_name": "microsoft-graph-api-security", "connector_version": "2.0.0",
+    connector_info = {"connector_name": "microsoft-graph-api-security-v2", "connector_version": "3.0.0",
                       "config_id": "capture"}
     results = run_cases(ops, connector_info)
     errors: dict[str, str] = {}

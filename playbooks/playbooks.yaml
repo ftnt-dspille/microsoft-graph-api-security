@@ -1,4 +1,4 @@
-# Sample playbooks for the microsoft-graph-api-security connector (2.0.0).
+# Sample playbooks for the microsoft-graph-api-security-v2 connector (2.0.0).
 #
 # The YAML is the source of truth; playbooks/build.py compiles it with fsrpb
 # into playbooks.json. Every connector step carries a mock_result (a sanitised
@@ -22,14 +22,14 @@
 # permissions SecurityIncident.ReadWrite.All, SecurityAlert.ReadWrite.All and
 # ThreatHunting.Read.All (admin consent).
 
-collection: Sample - Microsoft Graph Security - 2.0.0
+collection: Sample - Microsoft Graph Security v2 - 3.0.0
 description: >-
   Sample playbooks for the "Microsoft Graph Security" connector. Clone them into
   your own collection before editing: the sample collection is replaced on a
   connector upgrade or delete.
 visible: true
 tags:
-  - microsoft-graph-api-security
+  - microsoft-graph-api-security-v2
   - Microsoft
   - security
 
@@ -67,7 +67,7 @@ playbooks:
 
       - name: Get Incident
         type: connector
-        connector: microsoft-graph-api-security
+        connector: microsoft-graph-api-security-v2
         operation: get_security_incident
         config: ''
         ignore_errors: true
@@ -129,7 +129,7 @@ playbooks:
 
       - name: Claim Incident
         type: connector
-        connector: microsoft-graph-api-security
+        connector: microsoft-graph-api-security-v2
         operation: update_security_incident
         config: ''
         ignore_errors: true
@@ -148,7 +148,7 @@ playbooks:
 
       - name: Hunt Alert Table
         type: connector
-        connector: microsoft-graph-api-security
+        connector: microsoft-graph-api-security-v2
         operation: run_advanced_hunting
         config: ''
         ignore_errors: true
@@ -204,7 +204,7 @@ playbooks:
 
       - name: Escalate First Alert
         type: connector
-        connector: microsoft-graph-api-security
+        connector: microsoft-graph-api-security-v2
         operation: update_security_alert
         config: ''
         ignore_errors: true

@@ -44,7 +44,7 @@ def config():
 
 @pytest.fixture
 def connector_info():
-    return {"connector_name": "microsoft-graph-api-security", "connector_version": "2.0.1",
+    return {"connector_name": "microsoft-graph-api-security-v2", "connector_version": "3.0.0",
             "config_id": "cfg-test"}
 
 
