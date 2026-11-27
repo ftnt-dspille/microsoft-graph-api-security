@@ -1,5 +1,9 @@
 # Release notes
 
+## 2.0.1
+
+- Fixed: numeric ids (FortiSOAR renders "1" as the integer 1) were rejected with "Input should be a valid string". Id inputs now accept numbers. Found in a live playbook run.
+
 ## 2.0.0
 
 - Advanced hunting moved from the beta path to the supported v1.0 `runHuntingQuery` endpoint. Requires the ThreatHunting.Read.All application permission. The `timespan` parameter is removed: the v1.0 request body takes only the query.
