@@ -1,0 +1,125 @@
+{
+  "connector": "microsoft-graph-api-security-v2",
+  "version": "4.0.1",
+  "entries": [
+    {
+      "op": "branch:escalated",
+      "version": "4.0.1",
+      "status": "finished",
+      "ref": "499890",
+      "note": "Triage Graph Security Incident"
+    },
+    {
+      "op": "branch:no_hunt_hits",
+      "version": "4.0.1",
+      "status": "finished",
+      "ref": "499892",
+      "note": "Triage Graph Security Incident"
+    },
+    {
+      "op": "branch:hunt_failed",
+      "version": "4.0.1",
+      "status": "finished with error",
+      "ref": "499893",
+      "note": "Triage Graph Security Incident"
+    },
+    {
+      "op": "branch:incident_not_found",
+      "version": "4.0.1",
+      "status": "finished with error",
+      "ref": "499894",
+      "note": "Triage Graph Security Incident"
+    },
+    {
+      "op": "branch:already_resolved",
+      "version": "4.0.1",
+      "status": "finished",
+      "ref": "499905",
+      "note": "Triage Graph Security Incident"
+    },
+    {
+      "op": "get_security_incidents",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "2 cases; error cases: none"
+    },
+    {
+      "op": "get_security_incident",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "2 cases; error cases: Error:404"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "2 cases; error cases: Error:error"
+    },
+    {
+      "op": "get_security_alerts",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "1 cases; error cases: none"
+    },
+    {
+      "op": "get_security_alert",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "2 cases; error cases: Error:404"
+    },
+    {
+      "op": "update_security_alert",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "1 cases; error cases: none"
+    },
+    {
+      "op": "add_alert_comment",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "2 cases; error cases: Error:404"
+    },
+    {
+      "op": "run_advanced_hunting",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "2 cases; error cases: Error:400"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "4 cases; error cases: Error:400, Error:404, Error:error"
+    },
+    {
+      "op": "list_incident_choices",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "1 cases; error cases: none"
+    },
+    {
+      "op": "list_alert_choices",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "1 cases; error cases: none"
+    },
+    {
+      "op": "list_assignable_users",
+      "version": "4.0.1",
+      "status": "Success",
+      "ref": "direct",
+      "note": "1 cases; error cases: none"
+    }
+  ]
+}
