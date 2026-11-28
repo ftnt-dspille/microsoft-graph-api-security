@@ -15,8 +15,9 @@
 #   incident_id   an id that is absent -> incident_not_found
 #   incident      status resolved      -> already_resolved (no change is made)
 #   hunt_query    "AlertInfo | where AlertId == '0' | take 5"  -> no_hunt_hits
-#   hunt_query    "DeviceInfo | take 1"  -> hunt_failed (the table is unresolved
-#                 on licences without the device tables; the step is ignore_errors)
+#   hunt_query    "NoSuchTable | take 1"  -> hunt_failed (Graph cannot resolve the
+#                 table, 400; the step is ignore_errors). DeviceInfo used to be the
+#                 example here, but it resolves on a tenant with the device tables.
 #
 # Requires the connector configured with the Microsoft Graph application
 # permissions SecurityIncident.ReadWrite.All, SecurityAlert.ReadWrite.All and
@@ -155,7 +156,7 @@ playbooks:
         next: Hunt Outcome
         comment: >-
           Advanced hunting through Graph v1.0 runHuntingQuery. A query the tenant
-          cannot resolve (for example DeviceInfo without the device tables) fails
+          cannot resolve (for example an unknown table name) fails
           here and is ignored, so the hunt_failed branch can report it.
         params:
           query: "{{ vars.hunt_query }}"

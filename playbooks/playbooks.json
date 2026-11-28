@@ -37,7 +37,7 @@
             "hunt_query"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795816127,
+          "lastModifyDate": 1795873115,
           "collection": "/api/3/workflow_collections/df9746b1-689f-5cf8-9328-8e4705964956",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/cd766719-5d48-5007-920a-5201977b6b61",
@@ -694,7 +694,7 @@
             {
               "@type": "WorkflowGroup",
               "name": "Note: Hunt Alert Table",
-              "description": "Advanced hunting through Graph v1.0 runHuntingQuery. A query the tenant cannot resolve (for example DeviceInfo without the device tables) fails here and is ignored, so the hunt_failed branch can report it.",
+              "description": "Advanced hunting through Graph v1.0 runHuntingQuery. A query the tenant cannot resolve (for example an unknown table name) fails here and is ignored, so the hunt_failed branch can report it.",
               "type": "note",
               "isCollapsed": false,
               "hasTriggerStep": false,
