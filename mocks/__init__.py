@@ -31,6 +31,9 @@ MOCK_FIXTURES: dict[str, str] = {
     "add_alert_comment": "microsoft_graph_api_security/add_alert_comment.json",
     "run_advanced_hunting": "microsoft_graph_api_security/run_advanced_hunting.json",
     "execute_api_request": "microsoft_graph_api_security/execute_api_request.json",
+    "list_incident_choices": "microsoft_graph_api_security/list_incident_choices.json",
+    "list_alert_choices": "microsoft_graph_api_security/list_alert_choices.json",
+    "list_assignable_users": "microsoft_graph_api_security/list_assignable_users.json",
 }
 
 #: Graph error envelopes, keyed by the status they represent.

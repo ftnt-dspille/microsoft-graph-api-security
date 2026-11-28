@@ -14,12 +14,28 @@ Defender for Endpoint indicators API (microsoft-365-defender-v2 ``submit_indicat
 """
 from __future__ import annotations
 
+import re
 from typing import Annotated, Any, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, RootModel, StringConstraints, model_validator
+from pydantic import (BaseModel, BeforeValidator, ConfigDict, Field, RootModel, StringConstraints,
+                      model_validator)
 
-# A Graph entity id, safe to splice into a URL path (no slash, no dot segments).
-EntityId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_\-]{1,160}$")]
+_PICK_ID = re.compile(r"\[([^\[\]\s]+)\]\s*$")
+
+
+def _pick_id(value: Any) -> Any:
+    """The incident and alert dropdowns submit 'Name [id]'; a bare id (what playbooks pass) is kept."""
+    if isinstance(value, str):
+        found = _PICK_ID.search(value.strip())
+        if found:
+            return found.group(1)
+    return value
+
+
+# A Graph entity id, safe to splice into a URL path (no slash, no dot segments). A dropdown value
+# 'Name [id]' is reduced to the id first.
+EntityId = Annotated[str, BeforeValidator(_pick_id),
+                     StringConstraints(pattern=r"^[A-Za-z0-9_\-]{1,160}$")]
 GraphPath = Annotated[str, StringConstraints(pattern=r"^/(v1\.0|beta)/[A-Za-z0-9_\-/.$=(),'\"%:+ ]*$",
                                               max_length=2000)]
 
@@ -144,6 +160,14 @@ HuntingTimespan = Literal["Last 1 Hour", "Last 6 Hours", "Last 12 Hours", "Last 
 HttpMethod = Literal["GET", "POST", "PATCH", "PUT", "DELETE"]
 
 
+class NoIn(_In):
+    """Dropdown sources take no input from the playbook."""
+
+
+class ChoiceList(RootModel[list[str]]):
+    """What a dropdown source returns: the values the form offers, as plain strings."""
+
+
 class GetIncidentsIn(_In):
     top: Optional[int] = Field(None, ge=1)
     skip: Optional[int] = Field(None, ge=0)
@@ -219,6 +243,10 @@ OPERATION_MODELS: dict[str, tuple[type[BaseModel], type[Any]]] = {
     "add_alert_comment": (AddAlertCommentIn, AlertCommentsPage),
     "run_advanced_hunting": (RunHuntingIn, HuntingResult),
     "execute_api_request": (ExecuteApiRequestIn, GenericResponse),
+    # Dropdown sources (hidden from the palette): the values the form offers.
+    "list_incident_choices": (NoIn, ChoiceList),
+    "list_alert_choices": (NoIn, ChoiceList),
+    "list_assignable_users": (NoIn, ChoiceList),
 }
 
 __all__ = [
@@ -226,5 +254,5 @@ __all__ = [
     "Alert", "AlertComment", "AlertCommentsPage", "Incident", "IncidentsPage", "AlertsPage", "HuntingResult",
     "NoContent", "GenericResponse",
     "GetIncidentsIn", "GetIncidentIn", "UpdateIncidentIn", "GetAlertsIn", "GetAlertIn",
-    "UpdateAlertIn", "AddAlertCommentIn", "RunHuntingIn", "ExecuteApiRequestIn",
+    "UpdateAlertIn", "AddAlertCommentIn", "RunHuntingIn", "ExecuteApiRequestIn", "NoIn", "ChoiceList",
 ]

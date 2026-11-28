@@ -1,3 +1,10 @@
+## 4.0.1
+
+- Dropdowns from the tenant: the incident ID fields list the most recently updated incidents, the alert ID fields list the first page of alerts (both as Name [id]), and the Assigned To fields list the tenant's users. Fed by the hidden operations List Incident Choices, List Alert Choices and List Assignable Users.
+- A dropdown value 'Name [id]' is reduced to the id before the request; a bare id from a playbook works as before.
+- Conditional fields: Top is shown only when Get All Records is off, and Resolving Comment only when Status is Resolved.
+- Status, Classification and Determination are fixed-choice selects (unchanged).
+
 # Release notes
 
 ## 4.0.0

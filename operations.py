@@ -252,6 +252,39 @@ def execute_api_request(config, params, connector_info):
                          params=inp.params or None, body=body)
 
 
+PICK_PAGE = 50
+PICK_USER_PAGE = 999
+
+
+def _labelled(response, label_key):
+    """'Label [id]' for each entity, so the dropdown shows a name and submits the id."""
+    values = response.get('value', []) if isinstance(response, dict) else []
+    return ['{0} [{1}]'.format(item.get(label_key) or item['id'], item['id'])
+            for item in values if isinstance(item, dict) and item.get('id')]
+
+
+def list_incident_choices(config, params, connector_info):
+    """Dropdown source for the incident ID fields: the most recently updated incidents."""
+    response = graph_request('GET', INCIDENT, config, connector_info,
+                             params={'$top': PICK_PAGE, '$orderby': 'lastUpdateDateTime desc'})
+    return _labelled(response, 'displayName')
+
+
+def list_alert_choices(config, params, connector_info):
+    """Dropdown source for the alert ID fields: the first page of alerts (alerts_v2)."""
+    response = graph_request('GET', ALERT, config, connector_info, params={'$top': PICK_PAGE})
+    return _labelled(response, 'title')
+
+
+def list_assignable_users(config, params, connector_info):
+    """Dropdown source for Assigned To: the tenant's user principal names (one page)."""
+    response = graph_request('GET', '/v1.0/users', config, connector_info,
+                             params={'$select': 'userPrincipalName', '$top': PICK_USER_PAGE})
+    values = response.get('value', []) if isinstance(response, dict) else []
+    names = {u.get('userPrincipalName') for u in values if isinstance(u, dict) and u.get('userPrincipalName')}
+    return sorted(names, key=str.lower)
+
+
 def _check_health(config, connector_info):
     if check(config, connector_info):
         get_security_incidents(config, {'top': 1}, connector_info=connector_info)
@@ -269,4 +302,7 @@ operations = {
     'add_alert_comment': add_alert_comment,
     'run_advanced_hunting': run_advanced_hunting,
     'execute_api_request': execute_api_request,
+    'list_incident_choices': list_incident_choices,
+    'list_alert_choices': list_alert_choices,
+    'list_assignable_users': list_assignable_users,
 }

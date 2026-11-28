@@ -98,6 +98,8 @@ class FakeGraph:
             if "DeviceInfo" in str((body or {}).get("Query", "")):
                 return FakeResponse(400, load_error_fixture("graph-400-hunting-table"))
             return FakeResponse(200, load_mock("run_advanced_hunting"))
+        if path == "/v1.0/users" and method == "GET":
+            return FakeResponse(200, {"value": [{"userPrincipalName": u} for u in load_mock("list_assignable_users")]})
         if path == "/v1.0/deviceManagement/managedDevices":
             return FakeResponse(403, load_error_fixture("graph-403-forbidden"))
         if path.startswith("/beta/") and method in ("PATCH", "POST", "PUT"):
@@ -107,8 +109,12 @@ class FakeGraph:
         return FakeResponse(404, load_error_fixture("graph-404-not-found"))
 
     def _page(self, mock: dict, query: dict, kind: str) -> FakeResponse:
-        """Serve the captured page; with a skiptoken, serve the second page; the first page links to it."""
+        """Serve the captured page; with a skiptoken, serve the second page; the first page links to it.
+        A request with $top (a dropdown source) gets its page whole, with no link."""
         items = list(mock.get("value", []))
+        if "$top" in query and "$skiptoken" not in query:
+            return FakeResponse(200, {"@odata.context": mock.get("@odata.context"),
+                                      "value": items[:int(query["$top"])]})
         if "$skiptoken" in query:
             return FakeResponse(200, {"@odata.context": mock.get("@odata.context"),
                                       "value": items[-1:]})

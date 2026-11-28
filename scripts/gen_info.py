@@ -26,7 +26,7 @@ sys.path.insert(0, str(REPO))
 from typed.microsoft_graph_api_security import OPERATION_MODELS  # noqa: E402
 
 INFO = REPO / "info.json"
-VERSION = "4.0.0"
+VERSION = "4.0.1"
 NAME = "microsoft-graph-api-security-v2"
 LABEL = "Microsoft Graph API Security v2"
 
@@ -41,6 +41,31 @@ OPS: dict[str, tuple[str, str, str]] = {
     "add_alert_comment": ("Add Alert Comment", "Adds a comment to an alert (alerts_v2) in Microsoft Defender XDR. Ported from microsoft-graph_dev add_comment_on_security_alert.", "investigation"),
     "run_advanced_hunting": ("Run Advanced Hunting Query", "Runs a KQL advanced hunting query through Microsoft Graph (v1.0 runHuntingQuery). Requires the ThreatHunting.Read.All application permission.", "investigation"),
     "execute_api_request": ("Execute Graph API Request", "Calls any Microsoft Graph v1.0 or beta path with the connector's own authentication. Use for endpoints that have no dedicated operation.", "investigation"),
+    "list_incident_choices": ("List Incident Choices", "Lists the most recently updated incidents as 'Name [id]' for the incident dropdowns.", "investigation"),
+    "list_alert_choices": ("List Alert Choices", "Lists the first page of alerts as 'Title [id]' for the alert dropdowns.", "investigation"),
+    "list_assignable_users": ("List Assignable Users", "Lists the tenant's user principal names for the Assigned To dropdowns.", "investigation"),
+}
+
+#: Dropdown sources: hidden from the playbook palette, called by the form (apiOperation).
+HIDDEN = {"list_incident_choices", "list_alert_choices", "list_assignable_users"}
+
+#: (operation, parameter) -> the dropdown source that fills it.
+DYNAMIC: dict[tuple[str, str], str] = {
+    ("get_security_incident", "incidentID"): "list_incident_choices",
+    ("update_security_incident", "incidentID"): "list_incident_choices",
+    ("update_security_incident", "assignedTo"): "list_assignable_users",
+    ("get_security_alert", "alertID"): "list_alert_choices",
+    ("update_security_alert", "alertID"): "list_alert_choices",
+    ("update_security_alert", "assignedTo"): "list_assignable_users",
+    ("add_alert_comment", "alertID"): "list_alert_choices",
+}
+
+#: (operation, parent parameter) -> {parent value: [child parameters shown for that value]}.
+#: A child moves out of the flat list into the parent's onchange block.
+CONDITIONAL: dict[tuple[str, str], dict[str, list[str]]] = {
+    ("get_security_incidents", "getAllRecords"): {"false": ["top"]},
+    ("get_security_alerts", "getAllRecords"): {"false": ["top"]},
+    ("update_security_incident", "status"): {"Resolved": ["resolvingComment"]},
 }
 
 _SCALAR = {str: "text", int: "number", bool: "checkbox"}
@@ -90,21 +115,48 @@ _TITLES = {
 }
 
 
+def _parameters(op: str, inp: type) -> list[dict[str, Any]]:
+    params = [_parameter(n, f) for n, f in inp.model_fields.items()]
+    for prm in params:
+        source = DYNAMIC.get((op, prm["name"]))
+        if source:
+            prm["type"] = "select"
+            prm["apiOperation"] = source
+            prm["value"] = ""
+    for (cop, parent), branches in CONDITIONAL.items():
+        if cop != op:
+            continue
+        owner = next(prm for prm in params if prm["name"] == parent)
+        onchange: dict[str, list[dict[str, Any]]] = {}
+        for value, children in branches.items():
+            shown = []
+            for child in children:
+                found = next(prm for prm in params if prm["name"] == child)
+                params.remove(found)
+                shown.append(found)
+            onchange[value] = shown
+        owner["onchange"] = onchange
+    return params
+
+
 def build_operations() -> list[dict[str, Any]]:
     ops = []
     for op, (inp, _out) in OPERATION_MODELS.items():
         if op not in OPS:
             raise SystemExit("no title for operation " + op)
         title, description, category = OPS[op]
-        ops.append({
+        entry: dict[str, Any] = {
             "title": title,
             "description": description,
             "operation": op,
             "category": category,
             "annotation": op,
-            "parameters": [_parameter(n, f) for n, f in inp.model_fields.items()],
+            "parameters": _parameters(op, inp),
             "open": False,
-        })
+        }
+        if op in HIDDEN:
+            entry["visible"] = False
+        ops.append(entry)
     return ops
 
 

@@ -255,3 +255,58 @@ def test_the_live_403_fixture_is_the_one_the_fake_serves(fake, config, connector
     fake.queue(FakeResponse(403, {k: v for k, v in fixture.items() if not k.startswith("_")}))
     with pytest.raises(ConnectorError, match="Status=403"):
         ops.get_security_alerts(config, {"top": 1}, connector_info)
+
+
+# --- 4.0.1: dropdown sources, 'Name [id]' values, conditional fields ----------------------------
+
+def test_incident_choices_are_name_and_id_and_read_the_latest_first(fake, config, connector_info, ops):
+    out = ops.list_incident_choices(config, {}, connector_info)
+    assert out and all(v.endswith("]") and " [" in v for v in out)
+    call = _calls(fake, "GET")[-1]
+    assert call["params"]["$top"] == 50 and "lastUpdateDateTime" in call["params"]["$orderby"]
+
+
+def test_alert_choices_are_title_and_id(fake, config, connector_info, ops):
+    out = ops.list_alert_choices(config, {}, connector_info)
+    assert out and all(v.endswith("]") and " [" in v for v in out)
+
+
+def test_assignable_users_are_the_upns_from_the_tenant(fake, config, connector_info, ops):
+    assert ops.list_assignable_users(config, {}, connector_info) == load_mock("list_assignable_users")
+    assert _calls(fake, "GET")[-1]["params"]["$select"] == "userPrincipalName"
+
+
+def test_picker_refused_by_graph_is_a_connector_error(fake, config, connector_info, ops):
+    fake.queue_error("graph-403-forbidden", 403)
+    with pytest.raises(ConnectorError):
+        ops.list_assignable_users(config, {}, connector_info)
+
+
+@pytest.mark.parametrize("op,params,path", [
+    ("get_security_incident", {"incidentID": "Admin confirmed [1001]"}, "/v1.0/security/incidents/1001"),
+    ("update_security_incident", {"incidentID": "1002 [1002]", "status": "Active"}, "/v1.0/security/incidents/1002"),
+    ("get_security_alert", {"alertID": "Some alert [1009]"}, "/v1.0/security/alerts_v2/1009"),
+    ("add_alert_comment", {"alertID": "Some alert [1010]", "comment": "note"}, "/v1.0/security/alerts_v2/1010/comments"),
+])
+def test_dropdown_value_is_reduced_to_the_id_before_the_request(fake, config, connector_info, ops, op, params, path):
+    getattr(ops, op)(config, params, connector_info)
+    assert fake.calls[-1]["url"].endswith(path)
+
+
+def test_bare_id_from_a_playbook_still_works(fake, config, connector_info, ops):
+    ops.get_security_alert(config, {"alertID": "1009"}, connector_info)
+    assert fake.calls[-1]["url"].endswith("/v1.0/security/alerts_v2/1009")
+
+
+def test_dropdowns_and_conditionals_are_declared_in_info_json():
+    from conftest import load_info
+    ops = {o["operation"]: o for o in load_info()["operations"]}
+    for hidden in ("list_incident_choices", "list_alert_choices", "list_assignable_users"):
+        assert ops[hidden]["visible"] is False
+    params = {(o, p["name"]): p for o, spec in ops.items() for p in spec["parameters"]}
+    assert params[("update_security_incident", "incidentID")]["apiOperation"] == "list_incident_choices"
+    assert params[("update_security_alert", "assignedTo")]["apiOperation"] == "list_assignable_users"
+    status = params[("update_security_incident", "status")]
+    assert [c["name"] for c in status["onchange"]["Resolved"]] == ["resolvingComment"]
+    assert ("update_security_incident", "resolvingComment") not in params  # shown only under Resolved
+    assert [c["name"] for c in params[("get_security_incidents", "getAllRecords")]["onchange"]["false"]] == ["top"]

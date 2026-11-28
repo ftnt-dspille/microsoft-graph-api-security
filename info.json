@@ -1,6 +1,6 @@
 {
   "name": "microsoft-graph-api-security-v2",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "label": "Microsoft Graph API Security v2",
   "description": "Microsoft Graph API security connector for managing MS XDR security incidents and alerts via MS Graph API.",
   "publisher": "Nikitha Nagwan",
@@ -155,16 +155,6 @@
       "annotation": "get_security_incidents",
       "parameters": [
         {
-          "title": "Top",
-          "name": "top",
-          "required": false,
-          "visible": true,
-          "editable": true,
-          "value": null,
-          "tooltip": "top",
-          "type": "number"
-        },
-        {
           "title": "Skip",
           "name": "skip",
           "required": false,
@@ -222,7 +212,21 @@
           "editable": true,
           "value": null,
           "tooltip": "getAllRecords",
-          "type": "checkbox"
+          "type": "checkbox",
+          "onchange": {
+            "false": [
+              {
+                "title": "Top",
+                "name": "top",
+                "required": false,
+                "visible": true,
+                "editable": true,
+                "value": null,
+                "tooltip": "top",
+                "type": "number"
+              }
+            ]
+          }
         }
       ],
       "open": false
@@ -240,9 +244,10 @@
           "required": true,
           "visible": true,
           "editable": true,
-          "value": null,
+          "value": "",
           "tooltip": "incidentID",
-          "type": "text"
+          "type": "select",
+          "apiOperation": "list_incident_choices"
         },
         {
           "title": "Expand Alerts",
@@ -270,9 +275,10 @@
           "required": true,
           "visible": true,
           "editable": true,
-          "value": null,
+          "value": "",
           "tooltip": "incidentID",
-          "type": "text"
+          "type": "select",
+          "apiOperation": "list_incident_choices"
         },
         {
           "title": "Status",
@@ -287,7 +293,21 @@
             "Active",
             "InProgress",
             "Resolved"
-          ]
+          ],
+          "onchange": {
+            "Resolved": [
+              {
+                "title": "Resolving Comment",
+                "name": "resolvingComment",
+                "required": false,
+                "visible": true,
+                "editable": true,
+                "value": null,
+                "tooltip": "resolvingComment",
+                "type": "text"
+              }
+            ]
+          }
         },
         {
           "title": "Assigned To",
@@ -295,9 +315,10 @@
           "required": false,
           "visible": true,
           "editable": true,
-          "value": null,
+          "value": "",
           "tooltip": "assignedTo",
-          "type": "text"
+          "type": "select",
+          "apiOperation": "list_assignable_users"
         },
         {
           "title": "Classification",
@@ -353,16 +374,6 @@
           "value": null,
           "tooltip": "customTags",
           "type": "text"
-        },
-        {
-          "title": "Resolving Comment",
-          "name": "resolvingComment",
-          "required": false,
-          "visible": true,
-          "editable": true,
-          "value": null,
-          "tooltip": "resolvingComment",
-          "type": "text"
         }
       ],
       "open": false
@@ -374,16 +385,6 @@
       "category": "investigation",
       "annotation": "get_security_alerts",
       "parameters": [
-        {
-          "title": "Top",
-          "name": "top",
-          "required": false,
-          "visible": true,
-          "editable": true,
-          "value": null,
-          "tooltip": "top",
-          "type": "number"
-        },
         {
           "title": "Skip",
           "name": "skip",
@@ -422,7 +423,21 @@
           "editable": true,
           "value": null,
           "tooltip": "getAllRecords",
-          "type": "checkbox"
+          "type": "checkbox",
+          "onchange": {
+            "false": [
+              {
+                "title": "Top",
+                "name": "top",
+                "required": false,
+                "visible": true,
+                "editable": true,
+                "value": null,
+                "tooltip": "top",
+                "type": "number"
+              }
+            ]
+          }
         }
       ],
       "open": false
@@ -440,9 +455,10 @@
           "required": true,
           "visible": true,
           "editable": true,
-          "value": null,
+          "value": "",
           "tooltip": "alertID",
-          "type": "text"
+          "type": "select",
+          "apiOperation": "list_alert_choices"
         }
       ],
       "open": false
@@ -460,9 +476,10 @@
           "required": true,
           "visible": true,
           "editable": true,
-          "value": null,
+          "value": "",
           "tooltip": "alertID",
-          "type": "text"
+          "type": "select",
+          "apiOperation": "list_alert_choices"
         },
         {
           "title": "Status",
@@ -485,9 +502,10 @@
           "required": false,
           "visible": true,
           "editable": true,
-          "value": null,
+          "value": "",
           "tooltip": "assignedTo",
-          "type": "text"
+          "type": "select",
+          "apiOperation": "list_assignable_users"
         },
         {
           "title": "Classification",
@@ -549,9 +567,10 @@
           "required": true,
           "visible": true,
           "editable": true,
-          "value": null,
+          "value": "",
           "tooltip": "alertID",
-          "type": "text"
+          "type": "select",
+          "apiOperation": "list_alert_choices"
         },
         {
           "title": "Comment",
@@ -642,6 +661,36 @@
         }
       ],
       "open": false
+    },
+    {
+      "title": "List Incident Choices",
+      "description": "Lists the most recently updated incidents as 'Name [id]' for the incident dropdowns.",
+      "operation": "list_incident_choices",
+      "category": "investigation",
+      "annotation": "list_incident_choices",
+      "parameters": [],
+      "open": false,
+      "visible": false
+    },
+    {
+      "title": "List Alert Choices",
+      "description": "Lists the first page of alerts as 'Title [id]' for the alert dropdowns.",
+      "operation": "list_alert_choices",
+      "category": "investigation",
+      "annotation": "list_alert_choices",
+      "parameters": [],
+      "open": false,
+      "visible": false
+    },
+    {
+      "title": "List Assignable Users",
+      "description": "Lists the tenant's user principal names for the Assigned To dropdowns.",
+      "operation": "list_assignable_users",
+      "category": "investigation",
+      "annotation": "list_assignable_users",
+      "parameters": [],
+      "open": false,
+      "visible": false
     }
   ],
   "ingestion_modes": [
