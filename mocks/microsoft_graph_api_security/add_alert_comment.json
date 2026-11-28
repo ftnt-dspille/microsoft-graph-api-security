@@ -1,0 +1,15 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('alert-id')/comments",
+  "value": [
+    {
+      "comment": "Phishing report triaged by the lab playbook.",
+      "createdByDisplayName": "Analyst One",
+      "createdDateTime": "2026-01-15T00:00:00.0000000Z"
+    },
+    {
+      "comment": "Lab verification comment.",
+      "createdByDisplayName": "Analyst One",
+      "createdDateTime": "2026-01-15T00:00:00.0000000Z"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "microsoft-graph-api-security-v2",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "label": "Microsoft Graph API Security v2",
   "description": "Microsoft Graph API security connector for managing MS XDR security incidents and alerts via MS Graph API.",
   "publisher": "Nikitha Nagwan",
@@ -532,6 +532,36 @@
             "Unknown",
             "Security personnel"
           ]
+        }
+      ],
+      "open": false
+    },
+    {
+      "title": "Add Alert Comment",
+      "description": "Adds a comment to an alert (alerts_v2) in Microsoft Defender XDR. Ported from microsoft-graph_dev add_comment_on_security_alert.",
+      "operation": "add_alert_comment",
+      "category": "investigation",
+      "annotation": "add_alert_comment",
+      "parameters": [
+        {
+          "title": "Alert ID",
+          "name": "alertID",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "alertID",
+          "type": "text"
+        },
+        {
+          "title": "Comment",
+          "name": "comment",
+          "required": true,
+          "visible": true,
+          "editable": true,
+          "value": null,
+          "tooltip": "comment",
+          "type": "text"
         }
       ],
       "open": false

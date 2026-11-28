@@ -1,5 +1,11 @@
 # Release notes
 
+## 4.0.0
+
+- New operation: Add Alert Comment (`add_alert_comment`) on alerts_v2 (`POST /v1.0/security/alerts_v2/{id}/comments`). Ported from microsoft-graph_dev `add_comment_on_security_alert`, which called the same endpoint. Graph answers with the alert's comment collection (`value`), not a single entity, and the output model follows that shape.
+- Parity check against microsoft-graph_dev: alert get, list and update already used alerts_v2 here; incident list, advanced hunting (v1.0 runHuntingQuery) and the generic request are the same surface. Only the comment operation was missing. The legacy v1 `/security/alerts` path is not ported.
+- Operation parameters, output models and mocks are generated and checked as before.
+
 ## 3.0.0
 
 - Renamed the connector to `microsoft-graph-api-security-v2` (label "Microsoft Graph API Security v2"). It was `microsoft-graph-api-security`. Install `microsoft-graph-api-security-v2` alongside `microsoft-graph-api-security`: this is a separate connector, not an upgrade in place, and `microsoft-graph-api-security` and its configurations are left as they are.

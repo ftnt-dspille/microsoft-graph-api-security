@@ -82,6 +82,8 @@ class FakeGraph:
             return self._page(load_mock("get_security_alerts"), query, "alerts_v2")
         if path.startswith("/v1.0/security/alerts_v2/") and method == "GET":
             return FakeResponse(200, load_mock("get_security_alert"))
+        if path.startswith("/v1.0/security/alerts_v2/") and path.endswith("/comments") and method == "POST":
+            return FakeResponse(201, load_mock("add_alert_comment"))
         if path.startswith("/v1.0/security/alerts_v2/") and method == "PATCH":
             return FakeResponse(200, load_mock("update_security_alert"))
         if path.endswith("/security/incidents") and method == "GET":

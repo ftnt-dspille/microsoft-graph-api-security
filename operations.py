@@ -29,6 +29,7 @@ from .microsoft_api_auth import MicrosoftAuth, check
 from .typed.microsoft_graph_api_security import (
     ExecuteApiRequestIn,
     GetAlertIn,
+    AddAlertCommentIn,
     GetAlertsIn,
     GetIncidentIn,
     GetIncidentsIn,
@@ -226,6 +227,13 @@ def update_security_alert(config, params, connector_info):
                          body=payload)
 
 
+def add_alert_comment(config, params, connector_info):
+    inp = _parse(AddAlertCommentIn, params)
+    return graph_request('POST', '{0}/{1}/comments'.format(ALERT, inp.alertID), config, connector_info,
+                         body={'@odata.type': 'microsoft.graph.security.alertComment',
+                               'comment': inp.comment})
+
+
 def run_advanced_hunting(config, params, connector_info):
     inp = _parse(RunHuntingIn, params)
     return graph_request('POST', ADVANCED_HUNTING, config, connector_info,
@@ -258,6 +266,7 @@ operations = {
     'get_security_alerts': get_security_alerts,
     'get_security_alert': get_security_alert,
     'update_security_alert': update_security_alert,
+    'add_alert_comment': add_alert_comment,
     'run_advanced_hunting': run_advanced_hunting,
     'execute_api_request': execute_api_request,
 }

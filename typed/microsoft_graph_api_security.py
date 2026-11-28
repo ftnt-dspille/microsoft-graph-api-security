@@ -101,6 +101,21 @@ class HuntingResult(_Out):
     results: list[dict[str, Any]] = []
 
 
+class AlertComment(_Out):
+    """One comment on an alert, as listed in the comments collection."""
+
+    comment: Optional[str] = None
+    createdByDisplayName: Optional[str] = None
+    createdDateTime: Optional[str] = None
+
+
+class AlertCommentsPage(_Out):
+    """POST .../alerts_v2/{id}/comments answers with the alert's comment collection (not a single entity)."""
+
+    context: Optional[str] = Field(None, alias="@odata.context")
+    value: list[AlertComment] = []
+
+
 class NoContent(RootModel[Any]):
     """A PATCH that answers 204 yields ``True`` from the connector; a 200 echoes the entity."""
 
@@ -174,6 +189,11 @@ class UpdateAlertIn(_In):
     determination: Optional[IncidentDetermination] = None
 
 
+class AddAlertCommentIn(_In):
+    alertID: EntityId
+    comment: str = Field(..., min_length=1, max_length=2000)
+
+
 class RunHuntingIn(_In):
     query: str = Field(..., min_length=1, max_length=30000)
 
@@ -196,14 +216,15 @@ OPERATION_MODELS: dict[str, tuple[type[BaseModel], type[Any]]] = {
     "get_security_alerts": (GetAlertsIn, AlertsPage),
     "get_security_alert": (GetAlertIn, Alert),
     "update_security_alert": (UpdateAlertIn, NoContent),
+    "add_alert_comment": (AddAlertCommentIn, AlertCommentsPage),
     "run_advanced_hunting": (RunHuntingIn, HuntingResult),
     "execute_api_request": (ExecuteApiRequestIn, GenericResponse),
 }
 
 __all__ = [
     "OPERATION_MODELS",
-    "Alert", "Incident", "IncidentsPage", "AlertsPage", "HuntingResult",
+    "Alert", "AlertComment", "AlertCommentsPage", "Incident", "IncidentsPage", "AlertsPage", "HuntingResult",
     "NoContent", "GenericResponse",
     "GetIncidentsIn", "GetIncidentIn", "UpdateIncidentIn", "GetAlertsIn", "GetAlertIn",
-    "UpdateAlertIn", "RunHuntingIn", "ExecuteApiRequestIn",
+    "UpdateAlertIn", "AddAlertCommentIn", "RunHuntingIn", "ExecuteApiRequestIn",
 ]

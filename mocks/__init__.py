@@ -28,6 +28,7 @@ MOCK_FIXTURES: dict[str, str] = {
     "get_security_alerts": "microsoft_graph_api_security/get_security_alerts.json",
     "get_security_alert": "microsoft_graph_api_security/get_security_alert.json",
     "update_security_alert": "microsoft_graph_api_security/update_security_alert.json",
+    "add_alert_comment": "microsoft_graph_api_security/add_alert_comment.json",
     "run_advanced_hunting": "microsoft_graph_api_security/run_advanced_hunting.json",
     "execute_api_request": "microsoft_graph_api_security/execute_api_request.json",
 }

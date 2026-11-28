@@ -22,6 +22,8 @@ def _calls(fake, method):
     ("execute_api_request", {"method": "GET", "endpoint": "https://evil.example/v1.0/x"}),
     ("execute_api_request", {"method": "GET", "endpoint": "/v2.0/security"}),
     ("get_security_alerts", {"top": 0}),
+    ("add_alert_comment", {"alertID": "../x", "comment": "hi"}),
+    ("add_alert_comment", {"alertID": "a1", "comment": ""}),
 ])
 def test_invalid_input_is_refused_before_any_request(fake, config, connector_info, ops, op, params):
     with pytest.raises(ConnectorError, match="Invalid input"):
@@ -120,6 +122,36 @@ def test_update_alert_maps_status_and_classification(fake, config, connector_inf
     assert call["method"] == "PATCH" and call["url"].endswith("/v1.0/security/alerts_v2/a1")
     assert call["json"] == {"status": "inProgress", "classification": "falsePositive",
                             "assignedTo": "soc@contoso.example"}
+
+
+# --- alert comments (ported from microsoft-graph_dev add_comment_on_security_alert) ---
+
+def test_add_alert_comment_posts_alertcomment_to_alerts_v2(fake, config, connector_info, ops):
+    out = ops.add_alert_comment(config, {"alertID": "da7_1", "comment": "Escalated to tier 2"}, connector_info)
+    call = fake.calls[-1]
+    assert call["method"] == "POST"
+    assert call["url"].endswith("/v1.0/security/alerts_v2/da7_1/comments")
+    assert call["json"] == {"@odata.type": "microsoft.graph.security.alertComment",
+                            "comment": "Escalated to tier 2"}
+    assert out["value"][-1]["comment"]
+
+
+def test_add_alert_comment_404_is_raised(fake, config, connector_info, ops):
+    fake.queue_error("graph-404-not-found", 404)
+    with pytest.raises(ConnectorError, match="Status=404"):
+        ops.add_alert_comment(config, {"alertID": "missing", "comment": "x"}, connector_info)
+
+
+def test_add_alert_comment_403_is_raised(fake, config, connector_info, ops):
+    fake.queue_error("graph-403-forbidden", 403)
+    with pytest.raises(ConnectorError, match="Status=403"):
+        ops.add_alert_comment(config, {"alertID": "da7_1", "comment": "x"}, connector_info)
+
+
+def test_add_alert_comment_429_is_retried(fake, config, connector_info, ops, no_sleep):
+    fake.queue_error("graph-429-throttled", 429, headers={"Retry-After": "3"})
+    out = ops.add_alert_comment(config, {"alertID": "da7_1", "comment": "x"}, connector_info)
+    assert out["value"] and no_sleep == [3]
 
 
 # --- hunting ------------------------------------------------------------------

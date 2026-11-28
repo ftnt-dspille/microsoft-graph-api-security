@@ -26,7 +26,7 @@ sys.path.insert(0, str(REPO))
 from typed.microsoft_graph_api_security import OPERATION_MODELS  # noqa: E402
 
 INFO = REPO / "info.json"
-VERSION = "3.0.0"
+VERSION = "4.0.0"
 NAME = "microsoft-graph-api-security-v2"
 LABEL = "Microsoft Graph API Security v2"
 
@@ -38,6 +38,7 @@ OPS: dict[str, tuple[str, str, str]] = {
     "get_security_alerts": ("Get Security Alerts", "Lists alerts (alerts_v2) from Microsoft Graph, with optional OData filter and paging.", "investigation"),
     "get_security_alert": ("Get Security Alert", "Fetches one alert (alerts_v2) by ID.", "investigation"),
     "update_security_alert": ("Update Security Alert", "Updates the status, owner, classification or determination of an alert (alerts_v2).", "investigation"),
+    "add_alert_comment": ("Add Alert Comment", "Adds a comment to an alert (alerts_v2) in Microsoft Defender XDR. Ported from microsoft-graph_dev add_comment_on_security_alert.", "investigation"),
     "run_advanced_hunting": ("Run Advanced Hunting Query", "Runs a KQL advanced hunting query through Microsoft Graph (v1.0 runHuntingQuery). Requires the ThreatHunting.Read.All application permission.", "investigation"),
     "execute_api_request": ("Execute Graph API Request", "Calls any Microsoft Graph v1.0 or beta path with the connector's own authentication. Use for endpoints that have no dedicated operation.", "investigation"),
 }
@@ -85,7 +86,7 @@ _TITLES = {
     "includeCount": "Include Count", "getAllRecords": "Get All Records", "orderBy": "Order By",
     "top": "Top", "skip": "Skip", "filter": "Filter", "query": "Query", "timespan": "Timespan",
     "method": "Method", "endpoint": "Endpoint", "params": "Query Parameters", "body": "Body",
-    "status": "Status", "classification": "Classification", "determination": "Determination",
+    "comment": "Comment", "status": "Status", "classification": "Classification", "determination": "Determination",
 }
 
 

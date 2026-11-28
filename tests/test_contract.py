@@ -59,7 +59,7 @@ def test_every_mock_validates_through_its_output_model():
         for op in MOCK_FIXTURES]}]}
     violations, checked = check_mock_results(doc, specs)
     assert violations == []
-    assert checked == len(MOCK_FIXTURES) == 8
+    assert checked == len(MOCK_FIXTURES) == 9
 
 
 def test_client_boundary_calls_exist():
