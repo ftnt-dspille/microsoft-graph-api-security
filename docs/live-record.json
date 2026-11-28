@@ -20,15 +20,15 @@
       "op": "branch:hunt_failed",
       "version": "4.0.1",
       "status": "finished with error",
-      "ref": "499893",
-      "note": "Triage Graph Security Incident"
+      "ref": "502883",
+      "note": "Triage Graph Security Incident: re-run on 4.0.1 with step detail. The incident was reopened for the run and restored to resolved after. Path: Get Incident, Incident Found, Claim Incident, Hunt Alert Table, Hunt Outcome, Hunt Failed, End Hunt Failed. The error is the Hunt Alert Table step (Graph 400: table not resolved), which is ignore_errors by design, so the run is marked finished with error."
     },
     {
       "op": "branch:incident_not_found",
       "version": "4.0.1",
       "status": "finished with error",
-      "ref": "499894",
-      "note": "Triage Graph Security Incident"
+      "ref": "502882",
+      "note": "Triage Graph Security Incident: re-run on 4.0.1 with step detail. Path: Get Incident, Incident Found, Incident Not Found, End Not Found. The error is the Get Incident step: Graph returns 400 BadRequest (Invalid Incident Id), not 404, for an id that does not exist. The step is ignore_errors by design, so the run is marked finished with error."
     },
     {
       "op": "branch:already_resolved",
