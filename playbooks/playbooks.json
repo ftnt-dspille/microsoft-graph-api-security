@@ -37,7 +37,7 @@
             "hunt_query"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795884741,
+          "lastModifyDate": 1795906318,
           "collection": "/api/3/workflow_collections/c8335898-e1f0-5f8f-9803-e761c07cc88c",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/fccc9d31-f164-5532-8051-bba5a30240d4",
@@ -104,7 +104,7 @@
               "name": "Resolve Inputs",
               "description": null,
               "arguments": {
-                "analyst": "{{ vars.input.params.analyst | default('soc-analyst@contoso.example', true) }}",
+                "analyst": "{{ vars.input.params.analyst | default('soc-analyst@example.com', true) }}",
                 "hunt_query": "{{ vars.input.params.hunt_query | default('AlertInfo | take 20', true) }}"
               },
               "status": null,
@@ -121,13 +121,18 @@
               "arguments": {
                 "connector": "microsoft-graph-api-security-v2",
                 "operation": "get_security_incident",
-                "config": "",
+                "config": "8d80b243-7fc9-4334-842a-a362a859952d",
                 "ignore_errors": true,
                 "params": {
                   "incidentID": "{{ vars.input.params.incident_id }}",
                   "expandAlerts": true
                 },
-                "mock_result": "{\n  \"operation\": \"get_security_incident\",\n  \"data\": {\n    \"id\": \"1\",\n    \"displayName\": \"Sample incident\",\n    \"status\": \"inProgress\",\n    \"assignedTo\": \"soc-analyst\",\n    \"severity\": \"informational\",\n    \"classification\": \"unknown\",\n    \"determination\": \"unknown\",\n    \"alerts\": [\n      {\n        \"id\": \"da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1\",\n        \"title\": \"'EICAR_Test_File' malware was prevented\",\n        \"status\": \"inProgress\",\n        \"severity\": \"informational\",\n        \"classification\": null\n      }\n    ]\n  }\n}"
+                "mock_result": "{\n  \"operation\": \"get_security_incident\",\n  \"data\": {\n    \"id\": \"1\",\n    \"displayName\": \"Sample incident\",\n    \"status\": \"inProgress\",\n    \"assignedTo\": \"soc-analyst\",\n    \"severity\": \"informational\",\n    \"classification\": \"unknown\",\n    \"determination\": \"unknown\",\n    \"alerts\": [\n      {\n        \"id\": \"da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1\",\n        \"title\": \"'EICAR_Test_File' malware was prevented\",\n        \"status\": \"inProgress\",\n        \"severity\": \"informational\",\n        \"classification\": null\n      }\n    ]\n  }\n}",
+                "version": "4.0.1",
+                "name": "Microsoft Graph API Security v2",
+                "operationTitle": "Get Security Incident",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "380",
@@ -210,14 +215,19 @@
               "arguments": {
                 "connector": "microsoft-graph-api-security-v2",
                 "operation": "update_security_incident",
-                "config": "",
+                "config": "8d80b243-7fc9-4334-842a-a362a859952d",
                 "ignore_errors": true,
                 "params": {
                   "incidentID": "{{ vars.steps.Get_Incident.data.id }}",
                   "status": "InProgress",
                   "assignedTo": "{{ vars.analyst }}"
                 },
-                "mock_result": "{\n  \"operation\": \"update_security_incident\",\n  \"data\": {\n    \"id\": \"1\",\n    \"status\": \"inProgress\",\n    \"assignedTo\": \"soc-analyst\"\n  }\n}"
+                "mock_result": "{\n  \"operation\": \"update_security_incident\",\n  \"data\": {\n    \"id\": \"1\",\n    \"status\": \"inProgress\",\n    \"assignedTo\": \"soc-analyst\"\n  }\n}",
+                "version": "4.0.1",
+                "name": "Microsoft Graph API Security v2",
+                "operationTitle": "Update Security Incident",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "640",
@@ -233,12 +243,17 @@
               "arguments": {
                 "connector": "microsoft-graph-api-security-v2",
                 "operation": "run_advanced_hunting",
-                "config": "",
+                "config": "8d80b243-7fc9-4334-842a-a362a859952d",
                 "ignore_errors": true,
                 "params": {
                   "query": "{{ vars.hunt_query }}"
                 },
-                "mock_result": "{\n  \"operation\": \"run_advanced_hunting\",\n  \"data\": {\n    \"schema\": [\n      {\n        \"name\": \"AlertId\",\n        \"type\": \"String\"\n      },\n      {\n        \"name\": \"Title\",\n        \"type\": \"String\"\n      }\n    ],\n    \"results\": [\n      {\n        \"AlertId\": \"da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1\",\n        \"Title\": \"'EICAR_Test_File' malware was prevented\"\n      }\n    ]\n  }\n}"
+                "mock_result": "{\n  \"operation\": \"run_advanced_hunting\",\n  \"data\": {\n    \"schema\": [\n      {\n        \"name\": \"AlertId\",\n        \"type\": \"String\"\n      },\n      {\n        \"name\": \"Title\",\n        \"type\": \"String\"\n      }\n    ],\n    \"results\": [\n      {\n        \"AlertId\": \"da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1\",\n        \"Title\": \"'EICAR_Test_File' malware was prevented\"\n      }\n    ]\n  }\n}",
+                "version": "4.0.1",
+                "name": "Microsoft Graph API Security v2",
+                "operationTitle": "Run Advanced Hunting Query",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "770",
@@ -321,13 +336,18 @@
               "arguments": {
                 "connector": "microsoft-graph-api-security-v2",
                 "operation": "update_security_alert",
-                "config": "",
+                "config": "8d80b243-7fc9-4334-842a-a362a859952d",
                 "ignore_errors": true,
                 "params": {
                   "alertID": "{{ vars.steps.Get_Incident.data.alerts[0].id }}",
                   "status": "In Progress"
                 },
-                "mock_result": "{\n  \"operation\": \"update_security_alert\",\n  \"data\": {\n    \"id\": \"da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1\",\n    \"status\": \"inProgress\"\n  }\n}"
+                "mock_result": "{\n  \"operation\": \"update_security_alert\",\n  \"data\": {\n    \"id\": \"da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1\",\n    \"status\": \"inProgress\"\n  }\n}",
+                "version": "4.0.1",
+                "name": "Microsoft Graph API Security v2",
+                "operationTitle": "Update Security Alert",
+                "step_variables": [],
+                "pickFromTenant": false
               },
               "status": null,
               "top": "1030",
@@ -362,7 +382,7 @@
                 "operation": "no_op",
                 "config": "",
                 "params": {},
-                "version": "3.7.2",
+                "version": "3.7.3",
                 "name": "Utilities",
                 "operationTitle": "Utils: No Operation",
                 "step_variables": [],
@@ -384,7 +404,7 @@
                 "operation": "no_op",
                 "config": "",
                 "params": {},
-                "version": "3.7.2",
+                "version": "3.7.3",
                 "name": "Utilities",
                 "operationTitle": "Utils: No Operation",
                 "step_variables": [],
@@ -406,7 +426,7 @@
                 "operation": "no_op",
                 "config": "",
                 "params": {},
-                "version": "3.7.2",
+                "version": "3.7.3",
                 "name": "Utilities",
                 "operationTitle": "Utils: No Operation",
                 "step_variables": [],
@@ -428,7 +448,7 @@
                 "operation": "no_op",
                 "config": "",
                 "params": {},
-                "version": "3.7.2",
+                "version": "3.7.3",
                 "name": "Utilities",
                 "operationTitle": "Utils: No Operation",
                 "step_variables": [],
@@ -450,7 +470,7 @@
                 "operation": "no_op",
                 "config": "",
                 "params": {},
-                "version": "3.7.2",
+                "version": "3.7.3",
                 "name": "Utilities",
                 "operationTitle": "Utils: No Operation",
                 "step_variables": [],

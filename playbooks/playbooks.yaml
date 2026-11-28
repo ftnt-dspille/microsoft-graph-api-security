@@ -63,7 +63,7 @@ playbooks:
         type: set_variable
         next: Get Incident
         vars:
-          analyst: "{{ vars.input.params.analyst | default('soc-analyst@contoso.example', true) }}"
+          analyst: "{{ vars.input.params.analyst | default('soc-analyst@example.com', true) }}"
           hunt_query: "{{ vars.input.params.hunt_query | default('AlertInfo | take 20', true) }}"
 
       - name: Get Incident
