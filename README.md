@@ -23,15 +23,32 @@ and a read-only generic Graph call for security resources. Application permissio
    365 flags within minutes (see the `mail` option of `tools/live_sweep.py` in the Defender for Office 365
    connector, or `tools/seed_mailboxes.py` in microsoft-graph-mail). For endpoint alerts, use the Defender
    EICAR step in the microsoft-365-defender README.
-6. Offline tests: `python3 -m venv .venv`, `uv pip install --python .venv/bin/python -r requirements-dev.txt`,
-   then `.venv/bin/python -m pytest -q`. The suite runs against a loopback Graph fake and checks models,
-   mocks and playbooks, without a tenant.
-7. Live runs: `tools/capture_graph_security.py` captures fixtures through the installed connector;
-   `tools/live_sweep.py` runs the operations and records results in `docs/live-record.json`. The
-   playbook "Triage Graph Security Incident" has five branches; `docs/scenarios.md` lists them.
-8. Known limits. The "hunt failed" and "incident not found" branches recorded `finished with error` and
-   need a re-record with step detail before they are trusted. `add_alert_comment` and the 4.0.x changes have
-   no live run on record. Advanced hunting over device tables returned "Failed to resolve table" in the lab
-   (see the microsoft-365-defender README for the licence note).
+6. Offline tests: `make test`. The suite runs against a loopback Graph fake and checks models, mocks and
+   playbooks, without a tenant.
+7. Live runs: `make live` runs `live.yaml` through the shared live-test harness and writes
+   `docs/live-record.json`. The playbook "Triage Graph Security Incident" has five branches, all in
+   `live.yaml`; `docs/scenarios.md` lists them. `tools/capture_graph_security.py` captures the fixtures in
+   `mocks/` through the installed connector.
+8. Known limits. The "hunt failed" and "incident not found" branches end `finished with error` by design:
+   their hunt and Get Incident steps are ignore_errors. `live.yaml` expects that status and checks the end
+   step. Advanced hunting over device tables returned "Failed to resolve table" in the lab (see the
+   microsoft-365-defender README for the licence note).
+
+### Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No tenant call.
+- `make seed INSTANCE=<alias> GRAPH_SECURITY_PROTECTED_PREFIXES=<prefixes> LIVE_ENV=<envrun file>`: read-only. Resolves the EICAR test alert, its incident,
+  the first alert of that incident and a resolved incident into `scratch/seed.json` (gitignored). It records the
+  incident's original status and owner once, so a re-run never stores a reopened state as the original. It
+  refuses a protected analyst prefix. `GRAPH_SECURITY_PROTECTED_PREFIXES` is required (the comma-separated prefixes of the accounts that are never written to).
+- `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: runs `live.yaml`. Each branch that claims the test
+  incident reopens it first and restores the alert, owner and status afterwards, even when the branch fails.
+  Needs the playbook reference catalog copy at `.cache/fsr_reference.db` (gitignored; a copy made with
+  `fsrpb warmup`).
+- `make setup PYFSR=<pyfsr checkout>`: installs the pyfsr checkout that carries `pyfsr.connector_live` (on the first
+  setup, or after deleting `.venv/.installed`). The
+  live targets stop with a message if it is missing.
+
+The live record (`docs/live-record.json`) holds no timestamps, box names, object ids or secrets.
 
 If the framework pin in `requirements-dev.txt` cannot be fetched from git (the pinned `fsrpb` line failed in our check), install the other requirements, then the framework package from a local checkout: `uv pip install --python .venv/bin/python <framework-checkout>/packaging/fsr_playbooks`.

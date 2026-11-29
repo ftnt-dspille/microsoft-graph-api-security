@@ -9,7 +9,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Graph Security v2 - 4.0.0",
+      "name": "Sample - Microsoft Graph Security v2 - 4.0.1",
       "description": "Sample playbooks for the \"Microsoft Graph Security\" connector. Clone them into your own collection before editing: the sample collection is replaced on a connector upgrade or delete.",
       "visible": true,
       "image": null,

@@ -1,125 +1,328 @@
 {
   "connector": "microsoft-graph-api-security-v2",
   "version": "4.0.1",
-  "entries": [
+  "ops_total": 33,
+  "ops": [
     {
-      "op": "branch:escalated",
+      "op": "get_security_incidents",
       "version": "4.0.1",
-      "status": "finished",
-      "ref": "499890",
-      "note": "Triage Graph Security Incident"
-    },
-    {
-      "op": "branch:no_hunt_hits",
-      "version": "4.0.1",
-      "status": "finished",
-      "ref": "499892",
-      "note": "Triage Graph Security Incident"
-    },
-    {
-      "op": "branch:hunt_failed",
-      "version": "4.0.1",
-      "status": "finished with error",
-      "ref": "502883",
-      "note": "Triage Graph Security Incident: re-run on 4.0.1 with step detail. The incident was reopened for the run and restored to resolved after. Path: Get Incident, Incident Found, Claim Incident, Hunt Alert Table, Hunt Outcome, Hunt Failed, End Hunt Failed. The error is the Hunt Alert Table step (Graph 400: table not resolved), which is ignore_errors by design, so the run is marked finished with error."
-    },
-    {
-      "op": "branch:incident_not_found",
-      "version": "4.0.1",
-      "status": "finished with error",
-      "ref": "502882",
-      "note": "Triage Graph Security Incident: re-run on 4.0.1 with step detail. Path: Get Incident, Incident Found, Incident Not Found, End Not Found. The error is the Get Incident step: Graph returns 400 BadRequest (Invalid Incident Id), not 404, for an id that does not exist. The step is ignore_errors by design, so the run is marked finished with error."
-    },
-    {
-      "op": "branch:already_resolved",
-      "version": "4.0.1",
-      "status": "finished",
-      "ref": "499905",
-      "note": "Triage Graph Security Incident"
+      "status": "ok",
+      "note": null,
+      "ref": "op:1",
+      "id": "get_security_incidents_top"
     },
     {
       "op": "get_security_incidents",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "2 cases; error cases: none"
+      "status": "ok",
+      "note": null,
+      "ref": "op:2",
+      "id": "get_security_incidents_active"
     },
     {
       "op": "get_security_incident",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "2 cases; error cases: Error:404"
+      "status": "ok",
+      "note": null,
+      "ref": "op:3",
+      "id": "get_security_incident_eicar"
+    },
+    {
+      "op": "get_security_incident",
+      "version": "4.0.1",
+      "status": "expected-error",
+      "note": "404 for an id that is not on the tenant is an expected refusal",
+      "ref": "op:4",
+      "id": "get_security_incident_missing"
     },
     {
       "op": "update_security_incident",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "2 cases; error cases: Error:error"
+      "status": "ok",
+      "note": "echoes the current status of the test incident",
+      "ref": "op:5",
+      "id": "update_security_incident_status"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.1",
+      "status": "expected-error",
+      "note": "refused before any request: no field to update",
+      "ref": "op:6",
+      "id": "update_security_incident_no_fields"
     },
     {
       "op": "get_security_alerts",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "1 cases; error cases: none"
+      "status": "ok",
+      "note": null,
+      "ref": "op:7",
+      "id": "get_security_alerts_top"
     },
     {
       "op": "get_security_alert",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "2 cases; error cases: Error:404"
+      "status": "ok",
+      "note": null,
+      "ref": "op:8",
+      "id": "get_security_alert_eicar"
+    },
+    {
+      "op": "get_security_alert",
+      "version": "4.0.1",
+      "status": "expected-error",
+      "note": "404 is an expected refusal",
+      "ref": "op:9",
+      "id": "get_security_alert_missing"
     },
     {
       "op": "update_security_alert",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "1 cases; error cases: none"
+      "status": "ok",
+      "note": "echoes the current status of the test alert",
+      "ref": "op:10",
+      "id": "update_security_alert_status"
     },
     {
       "op": "add_alert_comment",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "2 cases; error cases: Error:404"
+      "status": "ok",
+      "note": "one comment per run on the EICAR test alert",
+      "ref": "op:11",
+      "id": "add_alert_comment_eicar"
+    },
+    {
+      "op": "add_alert_comment",
+      "version": "4.0.1",
+      "status": "expected-error",
+      "note": "404 is an expected refusal",
+      "ref": "op:12",
+      "id": "add_alert_comment_missing"
     },
     {
       "op": "run_advanced_hunting",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "2 cases; error cases: Error:400"
+      "status": "ok",
+      "note": null,
+      "ref": "op:13",
+      "id": "run_advanced_hunting_alerts"
+    },
+    {
+      "op": "run_advanced_hunting",
+      "version": "4.0.1",
+      "status": "expected-error",
+      "note": "400 table not resolved is an expected refusal",
+      "ref": "op:14",
+      "id": "run_advanced_hunting_unknown_table"
     },
     {
       "op": "execute_api_request",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "4 cases; error cases: Error:400, Error:404, Error:error"
+      "status": "ok",
+      "note": null,
+      "ref": "op:15",
+      "id": "execute_api_request_alerts_v2"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "4.0.1",
+      "status": "expected-error",
+      "note": "404 is an expected refusal",
+      "ref": "op:16",
+      "id": "execute_api_request_alert_missing"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "4.0.1",
+      "status": "expected-error",
+      "note": "400 is an expected refusal",
+      "ref": "op:17",
+      "id": "execute_api_request_unknown_path"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "4.0.1",
+      "status": "expected-error",
+      "note": "refused before any request: absolute URLs are not allowed",
+      "ref": "op:18",
+      "id": "execute_api_request_external_url"
     },
     {
       "op": "list_incident_choices",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "1 cases; error cases: none"
+      "status": "ok",
+      "note": "dropdown",
+      "ref": "op:19"
     },
     {
       "op": "list_alert_choices",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "1 cases; error cases: none"
+      "status": "ok",
+      "note": "dropdown",
+      "ref": "op:20"
     },
     {
       "op": "list_assignable_users",
       "version": "4.0.1",
-      "status": "Success",
-      "ref": "direct",
-      "note": "1 cases; error cases: none"
+      "status": "ok",
+      "note": "dropdown",
+      "ref": "op:21"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:22",
+      "id": "escalated.before.1"
+    },
+    {
+      "op": "update_security_alert",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:23",
+      "id": "escalated.after.1"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:24",
+      "id": "escalated.after.2"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:25",
+      "id": "escalated.after.3"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:26",
+      "id": "no_hunt_hits.before.1"
+    },
+    {
+      "op": "update_security_alert",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:27",
+      "id": "no_hunt_hits.after.1"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:28",
+      "id": "no_hunt_hits.after.2"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:29",
+      "id": "no_hunt_hits.after.3"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:30",
+      "id": "hunt_failed.before.1"
+    },
+    {
+      "op": "update_security_alert",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:31",
+      "id": "hunt_failed.after.1"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:32",
+      "id": "hunt_failed.after.2"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:33",
+      "id": "hunt_failed.after.3"
+    }
+  ],
+  "branches": [
+    {
+      "branch": "escalated",
+      "version": "4.0.1",
+      "status": "finished",
+      "expected_outcome": "escalated",
+      "result": "live",
+      "ref": "run:1"
+    },
+    {
+      "branch": "no_hunt_hits",
+      "version": "4.0.1",
+      "status": "finished",
+      "expected_outcome": "no_hunt_hits",
+      "result": "live",
+      "ref": "run:2"
+    },
+    {
+      "branch": "hunt_failed",
+      "version": "4.0.1",
+      "status": "finished with error",
+      "expected_outcome": "hunt_failed",
+      "result": "live",
+      "ref": "run:3"
+    },
+    {
+      "branch": "incident_not_found",
+      "version": "4.0.1",
+      "status": "finished with error",
+      "expected_outcome": "incident_not_found",
+      "result": "live",
+      "ref": "run:4"
+    },
+    {
+      "branch": "already_resolved",
+      "version": "4.0.1",
+      "status": "finished",
+      "expected_outcome": "already_resolved",
+      "result": "live",
+      "ref": "run:5"
+    }
+  ],
+  "not_live_testable": [
+    {
+      "item": "401 invalid token, AADSTS 700016 app not found and AADSTS 7000215 invalid secret",
+      "reason": "needs a configuration with a wrong client secret or a missing app; the lab configuration on the box is the only one. The shapes are labelled error mocks in mocks/errors/, and tests/test_operations.py checks the error mapping offline"
+    },
+    {
+      "item": "429 throttled",
+      "reason": "Graph throttling cannot be provoked on demand on the lab tenant. mocks/errors/graph-429-throttled.json is labelled synthetic"
+    },
+    {
+      "item": "403 without the Defender scopes, under a second configuration",
+      "reason": "the lab app holds ThreatHunting.Read.All, SecurityIncident.ReadWrite.All and SecurityAlert.ReadWrite.All, so a live 403 needs a second app without them; the labelled 403 mock covers the shape"
+    },
+    {
+      "item": "advanced hunting over device tables (DeviceInfo and similar)",
+      "reason": "the lab tenant lacks the Defender for Endpoint P2 licence mode, so device tables return 'Failed to resolve table'. The NoSuchTable branch (hunt_failed) covers the unresolved-table path"
     }
   ]
 }

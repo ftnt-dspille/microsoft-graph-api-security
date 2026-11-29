@@ -1,0 +1,164 @@
+# Live test for microsoft-graph-api-security-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). Credentials come from the app registration on the
+# box configuration ("M365 Lab"). The designated test incident, its alert and the resolved
+# incident come from scratch/seed.json, written read-only by `make seed`. The analyst is the
+# M365_TEST_USER_UPN environment value. No tenant value is in this file.
+#
+# Writes touch only the designated EICAR test alert and incident. Each branch that claims the
+# incident reopens it first and restores the alert, the owner and the status afterwards
+# (the after steps run even when the branch fails).
+connector: microsoft-graph-api-security-v2
+config: "M365 Lab"
+playbooks:
+  source: playbooks/playbooks.yaml
+  fsrpb_db: .cache/fsr_reference.db
+ops:
+  - op: get_security_incidents
+    id: get_security_incidents_top
+    params: {top: 5}
+  - op: get_security_incidents
+    id: get_security_incidents_active
+    params: {top: 5, getAllRecords: true, filter: "status ne 'resolved'"}
+  - op: get_security_incident
+    id: get_security_incident_eicar
+    params: {incidentID: "${seed:eicar_incident_id}", expandAlerts: true}
+  - op: get_security_incident
+    id: get_security_incident_missing
+    params: {incidentID: "0000000000"}
+    expect: error
+    note: "404 for an id that is not on the tenant is an expected refusal"
+  - op: update_security_incident
+    id: update_security_incident_status
+    params: {incidentID: "${seed:eicar_incident_id}", status: "${seed:eicar_incident_status}"}
+    note: "echoes the current status of the test incident"
+  - op: update_security_incident
+    id: update_security_incident_no_fields
+    params: {incidentID: "${seed:eicar_incident_id}"}
+    expect: error
+    note: "refused before any request: no field to update"
+  - op: get_security_alerts
+    id: get_security_alerts_top
+    params: {top: 5}
+  - op: get_security_alert
+    id: get_security_alert_eicar
+    params: {alertID: "${seed:eicar_alert_id}"}
+  - op: get_security_alert
+    id: get_security_alert_missing
+    params: {alertID: "0000000000"}
+    expect: error
+    note: "404 is an expected refusal"
+  - op: update_security_alert
+    id: update_security_alert_status
+    params: {alertID: "${seed:eicar_alert_id}", status: "${seed:eicar_alert_status}"}
+    note: "echoes the current status of the test alert"
+  - op: add_alert_comment
+    id: add_alert_comment_eicar
+    params: {alertID: "${seed:eicar_alert_id}", comment: "Live harness probe"}
+    note: "one comment per run on the EICAR test alert"
+  - op: add_alert_comment
+    id: add_alert_comment_missing
+    params: {alertID: "0000000000", comment: "probe"}
+    expect: error
+    note: "404 is an expected refusal"
+  - op: run_advanced_hunting
+    id: run_advanced_hunting_alerts
+    params: {query: "AlertInfo | take 1"}
+  - op: run_advanced_hunting
+    id: run_advanced_hunting_unknown_table
+    params: {query: "NoSuchTable | take 1"}
+    expect: error
+    note: "400 table not resolved is an expected refusal"
+  - op: execute_api_request
+    id: execute_api_request_alerts_v2
+    params: {method: GET, endpoint: /v1.0/security/alerts_v2, params: {"$top": 1}}
+  - op: execute_api_request
+    id: execute_api_request_alert_missing
+    params: {method: GET, endpoint: /v1.0/security/alerts_v2/0000000000}
+    expect: error
+    note: "404 is an expected refusal"
+  - op: execute_api_request
+    id: execute_api_request_unknown_path
+    params: {method: GET, endpoint: /v1.0/security/doesNotExist}
+    expect: error
+    note: "400 is an expected refusal"
+  - op: execute_api_request
+    id: execute_api_request_external_url
+    params: {method: GET, endpoint: "https://example.invalid/x"}
+    expect: error
+    note: "refused before any request: absolute URLs are not allowed"
+  - op: list_incident_choices
+    id: list_incident_choices
+    params: {}
+    note: "dropdown"
+  - op: list_alert_choices
+    id: list_alert_choices
+    params: {}
+    note: "dropdown"
+  - op: list_assignable_users
+    id: list_assignable_users
+    params: {}
+    note: "dropdown"
+branches:
+  # Reopen the test incident for the claim, then put back the alert, the owner and the status.
+  - name: escalated
+    playbook: "Triage Graph Security Incident"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.1"
+    before: &reopen_test_incident
+      - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", status: Active}}
+    env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
+    after: &restore_test_incident
+      - {op: update_security_alert, params: {alertID: "${seed:eicar_orig_first_alert_id}", status: "${seed:eicar_orig_first_alert_status}"}}
+      - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", assignedTo: "${seed:eicar_orig_assigned_to}"}}
+      - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", status: "${seed:eicar_orig_incident_status}"}}
+    expect_status: finished
+    expect_step: "End Escalated"
+    expect_outcome: escalated
+    timeout: 420
+  - name: no_hunt_hits
+    playbook: "Triage Graph Security Incident"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.1"
+    before: *reopen_test_incident
+    env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "AlertInfo | where AlertId == '0' | take 5", analyst: "${M365_TEST_USER_UPN}"}
+    after: *restore_test_incident
+    expect_status: finished
+    expect_step: "End No Hunt Hits"
+    expect_outcome: no_hunt_hits
+    timeout: 420
+  - name: hunt_failed
+    playbook: "Triage Graph Security Incident"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.1"
+    before: *reopen_test_incident
+    env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "NoSuchTable | take 1", analyst: "${M365_TEST_USER_UPN}"}
+    after: *restore_test_incident
+    # The hunt step is ignore_errors by design, so the run ends "finished with error".
+    expect_status: "finished with error"
+    expect_step: "End Hunt Failed"
+    expect_outcome: hunt_failed
+    timeout: 420
+  - name: incident_not_found
+    playbook: "Triage Graph Security Incident"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.1"
+    env: {incident_id: "0000000000", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
+    # The Get Incident step is ignore_errors by design (Graph answers 400 for an unknown id), so the run
+    # ends "finished with error". Nothing is claimed, so no restore is needed.
+    expect_status: "finished with error"
+    expect_step: "End Not Found"
+    expect_outcome: incident_not_found
+    timeout: 420
+  - name: already_resolved
+    playbook: "Triage Graph Security Incident"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.1"
+    env: {incident_id: "${seed:resolved_incident_id}", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
+    expect_status: finished
+    expect_step: "End Already Resolved"
+    expect_outcome: already_resolved
+    timeout: 420
+not_live_testable:
+  - item: "401 invalid token, AADSTS 700016 app not found and AADSTS 7000215 invalid secret"
+    reason: "needs a configuration with a wrong client secret or a missing app; the lab configuration on the box is the only one. The shapes are labelled error mocks in mocks/errors/, and tests/test_operations.py checks the error mapping offline"
+  - item: "429 throttled"
+    reason: "Graph throttling cannot be provoked on demand on the lab tenant. mocks/errors/graph-429-throttled.json is labelled synthetic"
+  - item: "403 without the Defender scopes, under a second configuration"
+    reason: "the lab app holds ThreatHunting.Read.All, SecurityIncident.ReadWrite.All and SecurityAlert.ReadWrite.All, so a live 403 needs a second app without them; the labelled 403 mock covers the shape"
+  - item: "advanced hunting over device tables (DeviceInfo and similar)"
+    reason: "the lab tenant lacks the Defender for Endpoint P2 licence mode, so device tables return 'Failed to resolve table'. The NoSuchTable branch (hunt_failed) covers the unresolved-table path"
