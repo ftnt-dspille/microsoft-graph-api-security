@@ -49,7 +49,7 @@
       ],
       "alerts": [
         {
-          "id": "da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1",
+          "id": "00000000-0000-0000-0000-000000000000_1",
           "providerAlertId": "7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1",
           "incidentId": "1",
           "status": "inProgress",
@@ -69,7 +69,7 @@
             "Malware"
           ],
           "assignedTo": "soc-analyst",
-          "alertWebUrl": "https://security.microsoft.com/alerts/da7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1?tid=00000000-0000-0000-0000-000000000000",
+          "alertWebUrl": "https://security.microsoft.com/alerts/00000000-0000-0000-0000-000000000000_1?tid=00000000-0000-0000-0000-000000000000",
           "incidentWebUrl": "https://security.microsoft.com/incident2/1/overview?tid=00000000-0000-0000-0000-000000000000",
           "actorDisplayName": null,
           "threatDisplayName": "Virus:DOS/EICAR_Test_File",

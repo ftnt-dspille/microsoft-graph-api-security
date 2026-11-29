@@ -90,6 +90,30 @@ def _sync_collection_version(doc, info_path):
     return doc
 
 
+def _clear_box_config(doc):
+    """Blank connector-step ``config`` values that are box configuration UUIDs.
+
+    The compiler fills a connector step's ``config`` from the box it compiled
+    against. A box-specific UUID must never ship in the tracked JSON, so every
+    such value is set back to the empty string (the step then uses the box's
+    default configuration at import time, as the authored YAML intends).
+    """
+    uuid_re = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+
+    def walk(node):
+        if isinstance(node, dict):
+            if isinstance(node.get("config"), str) and uuid_re.match(node["config"]):
+                node["config"] = ""
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(doc)
+    return doc
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--fsrpb", default="fsrpb", help="path to the fsrpb executable")
@@ -121,6 +145,7 @@ def main():
 
     doc = json.loads(JSON_OUT.read_text())
     doc = _sync_collection_version(doc, args.info)
+    doc = _clear_box_config(doc)
     doc = _freeze_timestamps(doc)
     JSON_OUT.write_text(json.dumps(doc, indent=2) + "\n")
 
