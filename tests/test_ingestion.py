@@ -313,10 +313,6 @@ def test_mapping_preview_returns_a_sample_without_writing():
     assert decision["conditions"][1]["next"] == "Configuration"
 
 
-# The generator needs the framework's window_from fix (fix/ingestion-window-from, dedc3533). The pinned fsrpb in
-# requirements-dev.txt predates it and still reads the watermark from a var its own step sets. Strict xfail: once the
-# pin carries the fix, this XPASSes and fails, so the marker is removed with the pin bump.
-@pytest.mark.xfail(strict=True, reason="pinned fsrpb predates the window_from fix (dedc3533); bump the pin, then drop this")
 def test_committed_yaml_matches_the_generator():
     pytest.importorskip("fsr_playbooks.ingestion_template")
     import ingestion_spec  # noqa: E402

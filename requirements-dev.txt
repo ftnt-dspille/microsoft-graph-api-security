@@ -1,4 +1,4 @@
-fsrpb @ git+https://github.com/ftnt-dspille/fsr-playbook-framework.git@8c9b1990d3a388979a31519c2cf5edafa27aa159
+fsrpb @ git+https://github.com/ftnt-dspille/fsr-playbook-framework.git@dedc353328c8a259b57ff2ea57c8d0c2f9821c25
 pytest
 pyyaml
 pydantic
