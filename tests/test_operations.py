@@ -144,6 +144,7 @@ def test_add_alert_comment_404_is_raised(fake, config, connector_info, ops):
 
 def test_add_alert_comment_403_is_raised(fake, config, connector_info, ops):
     fake.queue_error("graph-403-forbidden", 403)
+    fake.queue_error("graph-403-forbidden", 403)  # a 403 naming missing roles is retried once with a fresh token
     with pytest.raises(ConnectorError, match="Status=403"):
         ops.add_alert_comment(config, {"alertID": "da7_1", "comment": "x"}, connector_info)
 
@@ -199,6 +200,31 @@ def test_token_is_cached_across_calls(fake, config, connector_info, ops):
     assert fake.token_calls == 1
 
 
+def test_403_missing_scope_refreshes_the_token_once(fake, config, connector_info, ops):
+    # A token obtained before a consent change lacks the new permission: Graph says so with a 403.
+    ops.get_security_alert(config, {"alertID": "a"}, connector_info)
+    fake.queue(FakeResponse(403, {"error": {"code": "Forbidden", "message": (
+        "You cannot perform the requested operation, required scopes are missing in the token.")}}))
+    out = ops.get_security_alert(config, {"alertID": "a"}, connector_info)
+    assert out["id"]
+    assert fake.token_calls == 2
+
+
+def test_403_missing_application_roles_refreshes_the_token_once(fake, config, connector_info, ops):
+    ops.get_security_alert(config, {"alertID": "a"}, connector_info)
+    fake.queue(FakeResponse(403, {"error": {"code": "Forbidden", "message": "Missing application roles. API required roles: ThreatHunting.Read.All"}}))
+    out = ops.get_security_alert(config, {"alertID": "a"}, connector_info)
+    assert out["id"]
+    assert fake.token_calls == 2
+
+
+def test_403_without_a_missing_scope_is_not_retried(fake, config, connector_info, ops):
+    fake.queue(FakeResponse(403, {"error": {"code": "Forbidden", "message": "Insufficient privileges to complete the operation."}}))
+    with pytest.raises(ConnectorError):
+        ops.get_security_alert(config, {"alertID": "a"}, connector_info)
+    assert fake.token_calls == 1
+
+
 def test_401_refreshes_the_token_once_and_retries(fake, config, connector_info, ops):
     ops.get_security_alert(config, {"alertID": "a"}, connector_info)
     fake.queue_error("graph-401-invalid-token", 401)
@@ -237,6 +263,7 @@ def test_404_is_raised_as_a_connector_error(fake, config, connector_info, ops):
 
 def test_403_is_raised_with_the_graph_code(fake, config, connector_info, ops):
     fake.queue_error("graph-403-forbidden", 403)
+    fake.queue_error("graph-403-forbidden", 403)  # a 403 naming missing roles is retried once with a fresh token
     with pytest.raises(ConnectorError, match="Status=403"):
         ops.get_security_alerts(config, {"top": 1}, connector_info)
 

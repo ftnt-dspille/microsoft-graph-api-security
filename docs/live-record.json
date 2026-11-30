@@ -1,11 +1,11 @@
 {
   "connector": "microsoft-graph-api-security-v2",
-  "version": "4.0.1",
-  "ops_total": 33,
+  "version": "4.0.4",
+  "ops_total": 32,
   "ops": [
     {
       "op": "get_security_incidents",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": null,
       "ref": "op:1",
@@ -13,7 +13,7 @@
     },
     {
       "op": "get_security_incidents",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": null,
       "ref": "op:2",
@@ -21,7 +21,7 @@
     },
     {
       "op": "get_security_incident",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": null,
       "ref": "op:3",
@@ -29,15 +29,17 @@
     },
     {
       "op": "get_security_incident",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "expected-error",
       "note": "404 for an id that is not on the tenant is an expected refusal",
       "ref": "op:4",
-      "id": "get_security_incident_missing"
+      "id": "get_security_incident_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Microsoft Graph Error | Status=404 | Code=ResourceNotFound | Message=Incident 0000000000 was not found Connector :: <token>.0.4"
     },
     {
       "op": "update_security_incident",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": "echoes the current status of the test incident",
       "ref": "op:5",
@@ -45,15 +47,17 @@
     },
     {
       "op": "update_security_incident",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "expected-error",
       "note": "refused before any request: no field to update",
       "ref": "op:6",
-      "id": "update_security_incident_no_fields"
+      "id": "update_security_incident_no_fields",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Nothing to update: set at least one field besides the incident ID Connector :: <token>.0.4"
     },
     {
       "op": "get_security_alerts",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": null,
       "ref": "op:7",
@@ -61,7 +65,7 @@
     },
     {
       "op": "get_security_alert",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": null,
       "ref": "op:8",
@@ -69,15 +73,17 @@
     },
     {
       "op": "get_security_alert",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "expected-error",
       "note": "404 is an expected refusal",
       "ref": "op:9",
-      "id": "get_security_alert_missing"
+      "id": "get_security_alert_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Microsoft Graph Error | Status=404 | Code=ResourceNotFound | Message=Alert 0000000000 was not found Connector :: <token>.0.4"
     },
     {
       "op": "update_security_alert",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": "echoes the current status of the test alert",
       "ref": "op:10",
@@ -85,7 +91,7 @@
     },
     {
       "op": "add_alert_comment",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": "one comment per run on the EICAR test alert",
       "ref": "op:11",
@@ -93,31 +99,35 @@
     },
     {
       "op": "add_alert_comment",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "expected-error",
       "note": "404 is an expected refusal",
       "ref": "op:12",
-      "id": "add_alert_comment_missing"
+      "id": "add_alert_comment_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Microsoft Graph Error | Status=404 | Code=ResourceNotFound | Message=Alert 0000000000 was not found. Connector :: <token>.0.4"
     },
     {
       "op": "run_advanced_hunting",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
-      "note": null,
-      "ref": "op:13",
+      "note": "success: ThreatHunting.Read.All is assigned to the lab app and AlertInfo resolves",
+      "ref": "op:1",
       "id": "run_advanced_hunting_alerts"
     },
     {
       "op": "run_advanced_hunting",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "expected-error",
-      "note": "400 table not resolved is an expected refusal",
-      "ref": "op:14",
-      "id": "run_advanced_hunting_unknown_table"
+      "note": "an unknown table is a 400 semantic error",
+      "ref": "op:2",
+      "id": "run_advanced_hunting_unknown_table",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Microsoft Graph Error | Status=400 | Code=BadRequest | Message='take' operator: Failed to resolve table or column expression named 'NoSuchTable'. Fix semantic errors in your query. Connector..."
     },
     {
       "op": "execute_api_request",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": null,
       "ref": "op:15",
@@ -125,150 +135,172 @@
     },
     {
       "op": "execute_api_request",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "expected-error",
       "note": "404 is an expected refusal",
       "ref": "op:16",
-      "id": "execute_api_request_alert_missing"
+      "id": "execute_api_request_alert_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Microsoft Graph Error | Status=404 | Code=ResourceNotFound | Message=Alert 0000000000 was not found Connector :: <token>.0.4"
     },
     {
       "op": "execute_api_request",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "expected-error",
       "note": "400 is an expected refusal",
-      "ref": "op:17",
-      "id": "execute_api_request_unknown_path"
+      "ref": "op:3",
+      "id": "execute_api_request_unknown_path",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Microsoft Graph Error | Status=400 | Code=BadRequest | Message=Resource not found for the segment 'doesNotExist'. Connector :: <token>.0.4"
     },
     {
       "op": "execute_api_request",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "expected-error",
       "note": "refused before any request: absolute URLs are not allowed",
-      "ref": "op:18",
-      "id": "execute_api_request_external_url"
+      "ref": "op:4",
+      "id": "execute_api_request_external_url",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Invalid input: endpoint: String should match pattern '^/(v1\\.0|beta)/[A-Za-z0-9_\\-/.$=(),'\\\"%:+ ]*$' Connector :: <token>.0.4"
     },
     {
       "op": "list_incident_choices",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:19"
     },
     {
       "op": "list_alert_choices",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:20"
     },
     {
       "op": "list_assignable_users",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:21"
     },
     {
       "op": "update_security_incident",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": null,
       "ref": "op:22",
-      "id": "escalated.before.1"
-    },
-    {
-      "op": "update_security_alert",
-      "version": "4.0.1",
-      "status": "ok",
-      "note": null,
-      "ref": "op:23",
-      "id": "escalated.after.1"
-    },
-    {
-      "op": "update_security_incident",
-      "version": "4.0.1",
-      "status": "ok",
-      "note": null,
-      "ref": "op:24",
-      "id": "escalated.after.2"
-    },
-    {
-      "op": "update_security_incident",
-      "version": "4.0.1",
-      "status": "ok",
-      "note": null,
-      "ref": "op:25",
-      "id": "escalated.after.3"
-    },
-    {
-      "op": "update_security_incident",
-      "version": "4.0.1",
-      "status": "ok",
-      "note": null,
-      "ref": "op:26",
-      "id": "no_hunt_hits.before.1"
-    },
-    {
-      "op": "update_security_alert",
-      "version": "4.0.1",
-      "status": "ok",
-      "note": null,
-      "ref": "op:27",
-      "id": "no_hunt_hits.after.1"
-    },
-    {
-      "op": "update_security_incident",
-      "version": "4.0.1",
-      "status": "ok",
-      "note": null,
-      "ref": "op:28",
-      "id": "no_hunt_hits.after.2"
-    },
-    {
-      "op": "update_security_incident",
-      "version": "4.0.1",
-      "status": "ok",
-      "note": null,
-      "ref": "op:29",
-      "id": "no_hunt_hits.after.3"
-    },
-    {
-      "op": "update_security_incident",
-      "version": "4.0.1",
-      "status": "ok",
-      "note": null,
-      "ref": "op:30",
       "id": "hunt_failed.before.1"
     },
     {
       "op": "update_security_alert",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": null,
-      "ref": "op:31",
+      "ref": "op:23",
       "id": "hunt_failed.after.1"
     },
     {
       "op": "update_security_incident",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": null,
-      "ref": "op:32",
+      "ref": "op:24",
       "id": "hunt_failed.after.2"
     },
     {
       "op": "update_security_incident",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "ok",
       "note": null,
-      "ref": "op:33",
+      "ref": "op:25",
       "id": "hunt_failed.after.3"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.4",
+      "status": "ok",
+      "note": null,
+      "ref": "op:5",
+      "id": "escalated.before.1"
+    },
+    {
+      "op": "update_security_alert",
+      "version": "4.0.4",
+      "status": "ok",
+      "note": null,
+      "ref": "op:6",
+      "id": "escalated.after.1"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.4",
+      "status": "ok",
+      "note": null,
+      "ref": "op:7",
+      "id": "escalated.after.2"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.4",
+      "status": "ok",
+      "note": null,
+      "ref": "op:8",
+      "id": "escalated.after.3"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.4",
+      "status": "ok",
+      "note": null,
+      "ref": "op:9",
+      "id": "no_hunt_hits.before.1"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.4",
+      "status": "ok",
+      "note": null,
+      "ref": "op:10",
+      "id": "no_hunt_hits.after.1"
+    },
+    {
+      "op": "update_security_incident",
+      "version": "4.0.4",
+      "status": "ok",
+      "note": null,
+      "ref": "op:11",
+      "id": "no_hunt_hits.after.2"
     }
   ],
   "branches": [
     {
+      "branch": "hunt_failed",
+      "version": "4.0.4",
+      "status": "finished with error",
+      "expected_outcome": "hunt_failed",
+      "result": "live",
+      "ref": "run:1"
+    },
+    {
+      "branch": "incident_not_found",
+      "version": "4.0.4",
+      "status": "finished with error",
+      "expected_outcome": "incident_not_found",
+      "result": "live",
+      "ref": "run:2"
+    },
+    {
+      "branch": "already_resolved",
+      "version": "4.0.4",
+      "status": "finished",
+      "expected_outcome": "already_resolved",
+      "result": "live",
+      "ref": "run:3"
+    },
+    {
       "branch": "escalated",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "finished",
       "expected_outcome": "escalated",
       "result": "live",
@@ -276,35 +308,11 @@
     },
     {
       "branch": "no_hunt_hits",
-      "version": "4.0.1",
+      "version": "4.0.4",
       "status": "finished",
       "expected_outcome": "no_hunt_hits",
       "result": "live",
       "ref": "run:2"
-    },
-    {
-      "branch": "hunt_failed",
-      "version": "4.0.1",
-      "status": "finished with error",
-      "expected_outcome": "hunt_failed",
-      "result": "live",
-      "ref": "run:3"
-    },
-    {
-      "branch": "incident_not_found",
-      "version": "4.0.1",
-      "status": "finished with error",
-      "expected_outcome": "incident_not_found",
-      "result": "live",
-      "ref": "run:4"
-    },
-    {
-      "branch": "already_resolved",
-      "version": "4.0.1",
-      "status": "finished",
-      "expected_outcome": "already_resolved",
-      "result": "live",
-      "ref": "run:5"
     }
   ],
   "not_live_testable": [

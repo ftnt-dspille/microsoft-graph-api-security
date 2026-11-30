@@ -1,3 +1,11 @@
+## 4.0.4
+
+- A 403 that says the app lacks application roles ("Missing application roles") is also retried once with a fresh token, the same as the other missing-scope 403s.
+
+## 4.0.3
+
+- A 403 that names missing scopes or roles (a token obtained before a consent change) refreshes the access token once and retries once. A 403 without that reason is not retried.
+
 ## 4.0.2
 
 - Data Ingestion Wizard (scheduled): `ingestion_supported` is true. The collection "Sample - Microsoft Graph API Security v2 Ingestion - 4.0.2" pulls alerts with `get_security_alerts` (alerts_v2, `lastUpdateDateTime` filter, all pages) and writes each one as a FortiSOAR alert keyed on the Graph alert id. The watermark moves only after the alerts are written, and a window of 500 or more alerts fails the run. Status and state are create-only, so triage in FortiSOAR is kept; the description carries the vendor status, so a later refresh shows Defender's change. Severity maps informational and low to Low, medium to Medium, high to High, anything else to Medium. The schedule is created disabled.

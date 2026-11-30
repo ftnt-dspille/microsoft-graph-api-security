@@ -26,6 +26,7 @@ ops:
     id: get_security_incident_missing
     params: {incidentID: "0000000000"}
     expect: error
+    expect_error: {status: 400, contains: "Status=404"}
     note: "404 for an id that is not on the tenant is an expected refusal"
   - op: update_security_incident
     id: update_security_incident_status
@@ -35,6 +36,7 @@ ops:
     id: update_security_incident_no_fields
     params: {incidentID: "${seed:eicar_incident_id}"}
     expect: error
+    expect_error: {status: 400, contains: "Nothing to update"}
     note: "refused before any request: no field to update"
   - op: get_security_alerts
     id: get_security_alerts_top
@@ -46,6 +48,7 @@ ops:
     id: get_security_alert_missing
     params: {alertID: "0000000000"}
     expect: error
+    expect_error: {status: 400, contains: "Status=404"}
     note: "404 is an expected refusal"
   - op: update_security_alert
     id: update_security_alert_status
@@ -59,15 +62,18 @@ ops:
     id: add_alert_comment_missing
     params: {alertID: "0000000000", comment: "probe"}
     expect: error
+    expect_error: {status: 400, contains: "Status=404"}
     note: "404 is an expected refusal"
   - op: run_advanced_hunting
     id: run_advanced_hunting_alerts
     params: {query: "AlertInfo | take 1"}
+    note: "success: ThreatHunting.Read.All is assigned to the lab app and AlertInfo resolves"
   - op: run_advanced_hunting
     id: run_advanced_hunting_unknown_table
     params: {query: "NoSuchTable | take 1"}
     expect: error
-    note: "400 table not resolved is an expected refusal"
+    expect_error: {status: 400, contains: "Failed to resolve"}
+    note: "an unknown table is a 400 semantic error"
   - op: execute_api_request
     id: execute_api_request_alerts_v2
     params: {method: GET, endpoint: /v1.0/security/alerts_v2, params: {"$top": 1}}
@@ -75,16 +81,19 @@ ops:
     id: execute_api_request_alert_missing
     params: {method: GET, endpoint: /v1.0/security/alerts_v2/0000000000}
     expect: error
+    expect_error: {status: 400, contains: "Status=404"}
     note: "404 is an expected refusal"
   - op: execute_api_request
     id: execute_api_request_unknown_path
     params: {method: GET, endpoint: /v1.0/security/doesNotExist}
     expect: error
+    expect_error: {status: 400, contains: "Resource not found"}
     note: "400 is an expected refusal"
   - op: execute_api_request
     id: execute_api_request_external_url
     params: {method: GET, endpoint: "https://example.invalid/x"}
     expect: error
+    expect_error: {status: 400, contains: "String should match pattern"}
     note: "refused before any request: absolute URLs are not allowed"
   - op: list_incident_choices
     id: list_incident_choices
@@ -99,37 +108,16 @@ ops:
     params: {}
     note: "dropdown"
 branches:
-  # Reopen the test incident for the claim, then put back the alert, the owner and the status.
-  - name: escalated
+  - name: hunt_failed
     playbook: "Triage Graph Security Incident"
-    collection: "Sample - Microsoft Graph Security v2 - 4.0.1"
-    before: &reopen_test_incident
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.4"
+    before:
       - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", status: Active}}
-    env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
-    after: &restore_test_incident
+    env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "NoSuchTable | take 1", analyst: "${M365_TEST_USER_UPN}"}
+    after:
       - {op: update_security_alert, params: {alertID: "${seed:eicar_orig_first_alert_id}", status: "${seed:eicar_orig_first_alert_status}"}}
       - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", assignedTo: "${seed:eicar_orig_assigned_to}"}}
       - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", status: "${seed:eicar_orig_incident_status}"}}
-    expect_status: finished
-    expect_step: "End Escalated"
-    expect_outcome: escalated
-    timeout: 420
-  - name: no_hunt_hits
-    playbook: "Triage Graph Security Incident"
-    collection: "Sample - Microsoft Graph Security v2 - 4.0.1"
-    before: *reopen_test_incident
-    env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "AlertInfo | where AlertId == '0' | take 5", analyst: "${M365_TEST_USER_UPN}"}
-    after: *restore_test_incident
-    expect_status: finished
-    expect_step: "End No Hunt Hits"
-    expect_outcome: no_hunt_hits
-    timeout: 420
-  - name: hunt_failed
-    playbook: "Triage Graph Security Incident"
-    collection: "Sample - Microsoft Graph Security v2 - 4.0.1"
-    before: *reopen_test_incident
-    env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "NoSuchTable | take 1", analyst: "${M365_TEST_USER_UPN}"}
-    after: *restore_test_incident
     # The hunt step is ignore_errors by design, so the run ends "finished with error".
     expect_status: "finished with error"
     expect_step: "End Hunt Failed"
@@ -137,7 +125,7 @@ branches:
     timeout: 420
   - name: incident_not_found
     playbook: "Triage Graph Security Incident"
-    collection: "Sample - Microsoft Graph Security v2 - 4.0.1"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.4"
     env: {incident_id: "0000000000", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
     # The Get Incident step is ignore_errors by design (Graph answers 400 for an unknown id), so the run
     # ends "finished with error". Nothing is claimed, so no restore is needed.
@@ -147,11 +135,38 @@ branches:
     timeout: 420
   - name: already_resolved
     playbook: "Triage Graph Security Incident"
-    collection: "Sample - Microsoft Graph Security v2 - 4.0.1"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.4"
     env: {incident_id: "${seed:resolved_incident_id}", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
     expect_status: finished
     expect_step: "End Already Resolved"
     expect_outcome: already_resolved
+    timeout: 420
+  - name: escalated
+    playbook: "Triage Graph Security Incident"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.4"
+    before:
+      - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", status: Active}}
+    env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
+    after:
+      - {op: update_security_alert, params: {alertID: "${seed:eicar_orig_first_alert_id}", status: "${seed:eicar_orig_first_alert_status}"}}
+      - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", assignedTo: "${seed:eicar_orig_assigned_to}"}}
+      - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", status: "${seed:eicar_orig_incident_status}"}}
+    expect_status: finished
+    expect_step: "End Escalated"
+    expect_outcome: escalated
+    timeout: 420
+  - name: no_hunt_hits
+    playbook: "Triage Graph Security Incident"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.4"
+    before:
+      - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", status: Active}}
+    env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "AlertInfo | where Title == 'No Such Alert Title Exists Anywhere' | take 20", analyst: "${M365_TEST_USER_UPN}"}
+    after:
+      - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", assignedTo: "${seed:eicar_orig_assigned_to}"}}
+      - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", status: "${seed:eicar_orig_incident_status}"}}
+    expect_status: finished
+    expect_step: "End No Hunt Hits"
+    expect_outcome: no_hunt_hits
     timeout: 420
 not_live_testable:
   - item: "401 invalid token, AADSTS 700016 app not found and AADSTS 7000215 invalid secret"

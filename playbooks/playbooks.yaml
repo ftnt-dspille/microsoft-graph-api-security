@@ -23,7 +23,7 @@
 # permissions SecurityIncident.ReadWrite.All, SecurityAlert.ReadWrite.All and
 # ThreatHunting.Read.All (admin consent).
 
-collection: Sample - Microsoft Graph Security v2 - 4.0.1
+collection: Sample - Microsoft Graph Security v2 - 4.0.4
 description: >-
   Sample playbooks for the "Microsoft Graph Security" connector. Clone them into
   your own collection before editing: the sample collection is replaced on a

@@ -36,7 +36,7 @@ and a read-only generic Graph call for security resources. Application permissio
 
 ## Data ingestion (Data Ingestion Wizard)
 
-`playbooks/ingestion.yaml` is the wizard collection "Sample - Microsoft Graph API Security v2 Ingestion - 4.0.2". It
+`playbooks/ingestion.yaml` is the wizard collection "Sample - Microsoft Graph API Security v2 Ingestion - 4.0.4". It
 pulls Graph security alerts with `get_security_alerts` (alerts_v2, `lastUpdateDateTime` filter, all pages) and writes
 each one as a FortiSOAR alert keyed on the Graph alert `id` (the sourceId):
 

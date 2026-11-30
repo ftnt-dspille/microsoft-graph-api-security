@@ -27,9 +27,8 @@ def test_record_counts_every_op_row():
     assert record["ops_total"] == len(record["ops"])
 
 
-# The tracked record is the 4.0.1 live evidence. 4.0.2 adds the ingestion collection and changes no operation, but
-# the evidence has to be re-captured on a box before this is claimed. Strict xfail: the record's refresh XPASSes it.
-@pytest.mark.xfail(strict=True, reason="live record is 4.0.1 evidence; re-run make live on a 4.0.2 box, then drop this")
+# The tracked record is the 4.0.4 live evidence (re-captured when the ThreatHunting grant
+# landed and the missing-scope 403 retry shipped); the harness merges partial re-runs into it.
 def test_record_is_at_the_current_version():
     assert _record()["version"] == _info()["version"]
 
@@ -57,7 +56,6 @@ def test_every_triage_branch_ran_live_as_declared_in_live_yaml():
         assert row["status"] == declared[name].get("expect_status", "finished"), name
 
 
-@pytest.mark.xfail(strict=True, reason="branch rows are 4.0.1 evidence; re-run make live on a 4.0.2 box, then drop this")
 def test_every_triage_branch_row_is_at_the_current_version():
     for row in _record()["branches"]:
         assert row["version"] == _info()["version"], row["branch"]
