@@ -1,3 +1,8 @@
+## 4.0.2
+
+- Data Ingestion Wizard (scheduled): `ingestion_supported` is true. The collection "Sample - Microsoft Graph API Security v2 Ingestion - 4.0.2" pulls alerts with `get_security_alerts` (alerts_v2, `lastUpdateDateTime` filter, all pages) and writes each one as a FortiSOAR alert keyed on the Graph alert id. The watermark moves only after the alerts are written, and a window of 500 or more alerts fails the run. Status and state are create-only, so triage in FortiSOAR is kept; the description carries the vendor status, so a later refresh shows Defender's change. Severity maps informational and low to Low, medium to Medium, high to High, anything else to Medium. The schedule is created disabled.
+- No change to the operations, their parameters or their outputs.
+
 ## 4.0.1
 
 - Dropdowns from the tenant: the incident ID fields list the most recently updated incidents, the alert ID fields list the first page of alerts (both as Name [id]), and the Assigned To fields list the tenant's users. Fed by the hidden operations List Incident Choices, List Alert Choices and List Assignable Users.

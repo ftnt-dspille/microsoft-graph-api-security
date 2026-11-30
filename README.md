@@ -34,6 +34,30 @@ and a read-only generic Graph call for security resources. Application permissio
    step. Advanced hunting over device tables returned "Failed to resolve table" in the lab (see the
    microsoft-365-defender README for the licence note).
 
+## Data ingestion (Data Ingestion Wizard)
+
+`playbooks/ingestion.yaml` is the wizard collection "Sample - Microsoft Graph API Security v2 Ingestion - 4.0.2". It
+pulls Graph security alerts with `get_security_alerts` (alerts_v2, `lastUpdateDateTime` filter, all pages) and writes
+each one as a FortiSOAR alert keyed on the Graph alert `id` (the sourceId):
+
+- the watermark (last pull time) advances only after the alerts are written, and a window of 500 or more alerts
+  fails the run instead of skipping records;
+- an alert updated later changes its record in place (no duplicate); status and state are set on create and never
+  reset by a later pull, so analyst triage is kept. The description carries the vendor status, so a refresh shows
+  the change Defender made;
+- severity maps informational and low to Low, medium to Medium, high to High; anything else is Medium;
+- the schedule is created disabled.
+
+The collection is generated, not hand-edited: `playbooks/ingestion_spec.py` builds it from
+`fsr_playbooks.ingestion_template` in the framework repo, replacing the template's REST stand-in Fetch step with the
+`get_security_alerts` operation. Regenerate with the framework's interpreter, then `python3 playbooks/build.py`, which
+compiles both YAML sources into `playbooks/playbooks.json` and pins the connector's steps to `info.json`'s version
+with no box configuration IDs (`pyfsr.connector_live.pin_own_connector` and `strip_box_config_ids`).
+
+Setup on a box (idempotent, schedule left disabled): `make ingestion-setup INSTANCE=<alias> LIVE_ENV=<envrun file>`.
+Enable the schedule in the Data Ingestion screen when a poller is wanted. The live proof: `make ingestion INSTANCE=<alias>
+LIVE_ENV=<envrun file>` (first pull, re-pull, an in-place vendor status change, and the mapping preview).
+
 ### Make targets
 
 - `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No tenant call.
