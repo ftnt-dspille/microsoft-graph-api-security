@@ -138,7 +138,7 @@ class Harness:
         self.check_setup()
         if "--c3c4" in sys.argv:
             self.check_in_place(self.by_source_id(self.alerts()))
-            self.check_preview(self.alerts(), self.watermark())
+            self.check_preview()
             return self.finish()
 
         before = self.alerts()
@@ -177,7 +177,7 @@ class Harness:
                    expected_new=len(new_graph), watermark_before=wm1, watermark_after=wm2)
 
         self.check_in_place(by2)
-        self.check_preview(after2, wm2)
+        self.check_preview()
         return self.finish()
 
     def check_setup(self) -> None:
@@ -248,8 +248,14 @@ class Harness:
         self.check("C3 restore: Graph alert is back at its baseline status", reread == baseline_raw,
                    alert=target, baseline=baseline_raw, reads=reads)
 
-    def check_preview(self, alerts_before: list[dict], wm_before: str | None) -> None:
-        """Data Mapping preview: the ingest playbook fired with request.env_setup (the Sentinel method)."""
+    def check_preview(self) -> None:
+        """Data Mapping preview: the ingest playbook fired with request.env_setup (the Sentinel method).
+
+        Reads its own before-state: C3's real ingest run legitimately advances the watermark
+        between C2 and C4, so a value captured earlier would blame that move on the preview.
+        """
+        alerts_before = self.alerts()
+        wm_before = self.watermark()
         ing = self.status.playbooks.ingest.uuid
         resp = self.c.post(f"/api/triggers/1/notrigger/{ing}", data={"request": {"env_setup": True}})
         tid = resp.get("task_id") or (resp.get("task_ids") or [None])[0]
@@ -284,6 +290,7 @@ def main() -> int:
     from pyfsr.instances import InstanceRegistry
 
     client = InstanceRegistry.load().client(alias)
+    client.timeout = int(os.environ.get("FSR_TIMEOUT", "180"))  # the 30s default times out on a busy box
     return Harness(client, os.environ.get("LIVE_CONFIG", "M365 Lab")).run()
 
 
