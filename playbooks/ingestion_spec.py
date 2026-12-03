@@ -75,6 +75,19 @@ def build_spec() -> IngestionSpec:
         severity_field="severity",
         severity_map={"informational": "Low", "low": "Low", "medium": "Medium", "high": "High"},
         default_severity="Medium",
+        # The category is a MITRE stage name (Persistence, CredentialAccess seen); Malware
+        # routes onto its own AlertType item, the stage names onto the generic MITRE ATT&CK
+        # item, anything else onto the platform default (Other / Unknown).
+        type_field="category",
+        type_map={"malware": "Malware", "persistence": "MITRE ATT&CK",
+                  "credentialaccess": "MITRE ATT&CK"},
+        # The Graph alert lifecycle moves (new, inProgress, resolved); status follows it on
+        # update and the analyst state stays create-only, so triage is never reset.
+        status_field="status",
+        status_map={"new": "Open", "inprogress": "Investigating", "resolved": "Closed"},
+        # graphsec- keeps these sourceIds distinct from the other Graph-alert-sourced
+        # connectors (FortiSOAR alerts.sourceId is unique across sources).
+        source_id_prefix="graphsec-",
         sample_record=SAMPLE_ALERT,
         backfill_days=7,
         max_items=500,

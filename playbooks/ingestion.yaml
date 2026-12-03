@@ -270,6 +270,11 @@ playbooks:
       severity_map: '{''informational'': {{ ''Severity'' | picklist(''Low'') }}, ''low'': {{ ''Severity''
         | picklist(''Low'') }}, ''medium'': {{ ''Severity'' | picklist(''Medium'') }}, ''high'': {{ ''Severity''
         | picklist(''High'') }}}'
+      type_map: '{''malware'': {{ ''AlertType'' | picklist(''Malware'') }}, ''persistence'': {{ ''AlertType''
+        | picklist(''MITRE ATT&CK'') }}, ''credentialaccess'': {{ ''AlertType'' | picklist(''MITRE ATT&CK'')
+        }}}'
+      status_map: '{''new'': {{ ''AlertStatus'' | picklist(''Open'') }}, ''inprogress'': {{ ''AlertStatus''
+        | picklist(''Investigating'') }}, ''resolved'': {{ ''AlertStatus'' | picklist(''Closed'') }}}'
     next: Create Record
   - name: Create Record
     type: create_record
@@ -285,18 +290,21 @@ playbooks:
     fields:
       name: '{{ vars.item.title | default(''Untitled alert'') | truncate(250) }}'
       source: Microsoft Graph API Security v2
-      sourceId: '{{ vars.item.id | string }}'
+      sourceId: graphsec-{{ vars.item.id | string }}
       severity: '{{ ((vars.item.severity) | default('''') | string | lower | resolveRange(vars.severity_map))
         or (''Severity'' | picklist(''Medium'')) }}'
       description: Microsoft Graph security alert {{ vars.item.id | default('unknown') | e }} from {{
         vars.item.serviceSource | default('unknown') | e }}, vendor status {{ vars.item.status | default('unknown')
         | e }}.
       sourcedata: '{{ vars.item | toJSON }}'
+      type: '{{ ((vars.item.category) | default('''') | string | lower | resolveRange(vars.type_map))
+        or (''AlertType'' | picklist(''Other / Unknown'')) }}'
+      status: '{{ ((vars.item.status) | default('''') | string | lower | resolveRange(vars.status_map))
+        or (''AlertStatus'' | picklist(''Open'')) }}'
       state: '{{ "AlertState" | picklist("New") }}'
-      status: '{{ "AlertStatus" | picklist("Open") }}'
       __replace: 'true'
-      __fieldsToUpdate: '{{ [''name'', ''source'', ''sourceId'', ''severity'', ''description'', ''sourcedata'']
-        }}'
+      __fieldsToUpdate: '{{ [''name'', ''source'', ''sourceId'', ''severity'', ''description'', ''sourcedata'',
+        ''type'', ''status''] }}'
     next: Update Last Pull Time
   - name: Update Last Pull Time
     type: connector

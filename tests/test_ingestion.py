@@ -115,14 +115,16 @@ def test_fetch_mock_validates_against_the_operation_output_model():
     assert checked >= 1
 
 
-def test_create_record_upserts_alerts_on_the_alert_id_and_keeps_triage_fields_create_only():
+def test_create_record_upserts_alerts_on_the_prefixed_alert_id_and_keeps_state_create_only():
     step = _step(INGEST, "Create Record")
     assert step["module"] == "alerts"
     assert step["is_upsert"] is True
     fields = step["fields"]
-    assert fields["sourceId"] == "{{ vars.item.id | string }}"
+    # graphsec- keeps these sourceIds distinct from the other Graph-alert-sourced connectors
+    assert fields["sourceId"] == "graphsec-{{ vars.item.id | string }}"
     update = ast.literal_eval(fields["__fieldsToUpdate"].strip()[2:-2].strip())
-    assert "state" not in update and "status" not in update
+    assert "state" not in update  # the analyst's triage state is never reset
+    assert "status" in update  # the vendor alert lifecycle follows the source
     assert {"name", "severity", "description"} <= set(update)
 
 
@@ -231,9 +233,9 @@ def test_missing_severity_falls_back_to_medium():
     assert _render(raw, vars={"item": {"id": "x"}, "severity_map": _severity_map()}) == "Medium"
 
 
-def test_source_id_is_the_graph_alert_id_as_text():
+def test_source_id_is_the_prefixed_graph_alert_id():
     raw = _step(INGEST, "Create Record")["fields"]["sourceId"]
-    assert _render(raw, vars={"item": SAMPLE}) == SAMPLE["id"]
+    assert _render(raw, vars={"item": SAMPLE}) == "graphsec-" + SAMPLE["id"]
 
 
 def test_name_is_the_title_truncated_and_description_carries_the_vendor_status():
