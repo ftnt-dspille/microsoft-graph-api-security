@@ -1,3 +1,20 @@
+---
+title: 'Field mapping: graph-api-security ingestion to SOAR alerts'
+category: connectors
+status: reference
+source: hand-written
+topics:
+- field-mapping
+- ingestion
+- data-ingestion
+- alerts
+- graph-api-security
+summary: 'What the graph-api-security ingestion playbook maps into the FortiSOAR alerts
+  module: mapped fields with the approved type/status maps and sourceId prefixes,
+  the full unmapped vendor-field inventory preserved in sourcedata, and the mapping
+  decisions.'
+---
+
 # Field mapping: Microsoft Graph API Security v2 → SOAR alerts
 
 What the data-ingestion playbook maps from Microsoft Graph `alerts_v2` into the
