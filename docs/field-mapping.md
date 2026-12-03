@@ -11,19 +11,19 @@ appliance (37 alerts, 114 distinct keys); the ingestion spec is
 | SOAR field | Vendor source | Notes |
 |---|---|---|
 | `name` | `title` | truncated to 250 chars; "Untitled alert" when absent |
-| `sourceId` | `id` | natural upsert key. **No source prefix** — bare Graph alert id; a `source_id_prefix` template field is pending (entra uses `entra-`, MDO uses `mdo-`) |
+| `sourceId` | `id` | natural upsert key. **No source prefix**: bare Graph alert id; a `source_id_prefix` template field is pending (entra uses `entra-`, MDO uses `mdo-`) |
 | `source` | connector label | "Microsoft Graph API Security v2" |
 | `severity` | `severity` | resolveRange picklist map: `informational→Low, low→Low, medium→Medium, high→High`; unmapped values → Medium |
 | `description` | composed | alert id, `serviceSource`, vendor `status` |
-| `sourcedata` | full alert JSON | the complete vendor payload — the authoritative record of everything below |
-| `state` | — | create-only `New` (AlertState); never reset on update, so analyst triage survives re-pulls |
-| `status` | — | create-only `Open` (AlertStatus). **Vendor `status` is NOT mapped** — see decisions |
-| `type` | — | **NOT mapped** — lands on the platform default "Other / Unknown". See decisions |
+| `sourcedata` | full alert JSON | the complete vendor payload: the authoritative record of everything below |
+| `state` | (none) | create-only `New` (AlertState); never reset on update, so analyst triage survives re-pulls |
+| `status` | (none) | create-only `Open` (AlertStatus). **Vendor `status` is NOT mapped**: see decisions |
+| `type` | (none) | **NOT mapped**: lands on the platform default "Other / Unknown". See decisions |
 
 ## Unmapped vendor fields (all preserved in `sourcedata`)
 
 - **Vendor lifecycle**: `status`, `classification` (None / falsePositive / informationalExpectedActivity), `determination`, `remediationStatus`, `remediationStatusDetails`, `resolvedDateTime`, `assignedTo`, `comments[]`
-- **Entities / evidence**: `evidence[]` — per-entity `fileDetails` (`fileName`, `filePublisher`, `sha1`, `sha256`, `md5`, `signer`), `ipAddress`/`lastIpAddress`/`lastExternalIpAddress`, `userAccount` (`accountName`, `userPrincipalName`, `userSid`, `azureAdUserId`), `hostName`/`deviceDnsName`/`azureAdDeviceId`/`vmMetadata`, `countryLetterCode`, `roles[]`, `detailedRoles[]`
+- **Entities / evidence**: `evidence[]`: per-entity `fileDetails` (`fileName`, `filePublisher`, `sha1`, `sha256`, `md5`, `signer`), `ipAddress`/`lastIpAddress`/`lastExternalIpAddress`, `userAccount` (`accountName`, `userPrincipalName`, `userSid`, `azureAdUserId`), `hostName`/`deviceDnsName`/`azureAdDeviceId`/`vmMetadata`, `countryLetterCode`, `roles[]`, `detailedRoles[]`
 - **ATT&CK**: `mitreTechniques[]`
 - **Graph/Sentinel detection metadata**: `serviceSource`, `detectionSource`, `detectionStatus`, `detectorId`, `providerAlertId`, `SystemAlertId`, `Intent`, `categories[]`, `category`, `systemTags[]`, `tags[]`, `customDetails`, `additionalData`
 - **Navigation / context**: `alertWebUrl`, `incidentWebUrl`, `incidentId`, `tenantId`, `WorkspaceId`/`WorkspaceName`, analytic-rule provenance (`Analytic Rule Name/Ids`, `Query`, `Query Period`, `Trigger Operator/Threshold`)
@@ -38,7 +38,7 @@ mapping.
 ## Decisions pending
 
 1. **`type`**: real `category` values seen are Persistence (24), CredentialAccess (12),
-   Malware (1) — MITRE-stage names. `Malware` maps to the AlertType item directly;
+   Malware (1): MITRE-stage names. `Malware` maps to the AlertType item directly;
    Persistence/CredentialAccess have no clean equivalent (candidates: map to the
    generic `MITRE ATT&CK` item, or fall back to Other / Unknown).
 2. **`status`**: vendor status moves (Graph lifecycle) while SOAR alerts stay Open.
