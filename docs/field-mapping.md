@@ -11,18 +11,18 @@ appliance (37 alerts, 114 distinct keys); the ingestion spec is
 | SOAR field | Vendor source | Notes |
 |---|---|---|
 | `name` | `title` | truncated to 250 chars; "Untitled alert" when absent |
-| `sourceId` | `id` | natural upsert key. **No source prefix**: bare Graph alert id; a `source_id_prefix` template field is pending (entra uses `entra-`, MDO uses `mdo-`) |
+| `sourceId` | `id` | natural upsert key with an explicit `graphsec-` prefix (bare Graph alert ids collide with the same ids landing from other Graph-alert-sourced connectors) |
 | `source` | connector label | "Microsoft Graph API Security v2" |
 | `severity` | `severity` | resolveRange picklist map: `informational→Low, low→Low, medium→Medium, high→High`; unmapped values → Medium |
 | `description` | composed | alert id, `serviceSource`, vendor `status` |
 | `sourcedata` | full alert JSON | the complete vendor payload: the authoritative record of everything below |
 | `state` | (none) | create-only `New` (AlertState); never reset on update, so analyst triage survives re-pulls |
-| `status` | (none) | create-only `Open` (AlertStatus). **Vendor `status` is NOT mapped**: see decisions |
-| `type` | (none) | **NOT mapped**: lands on the platform default "Other / Unknown". See decisions |
+| `status` | `status` | resolveRange picklist map: `new→Open, inProgress→Investigating, resolved→Closed`; unmapped values → Open. In `__fieldsToUpdate`, so every re-pull refreshes it |
+| `type` | `category` | resolveRange picklist map: `malware→Malware, persistence→MITRE ATT&CK, credentialaccess→MITRE ATT&CK`; unmapped values → "Other / Unknown" |
 
 ## Unmapped vendor fields (all preserved in `sourcedata`)
 
-- **Vendor lifecycle**: `status`, `classification` (None / falsePositive / informationalExpectedActivity), `determination`, `remediationStatus`, `remediationStatusDetails`, `resolvedDateTime`, `assignedTo`, `comments[]`
+- **Vendor lifecycle**: `classification` (None / falsePositive / informationalExpectedActivity), `determination`, `remediationStatus`, `remediationStatusDetails`, `resolvedDateTime`, `assignedTo`, `comments[]`. `status` is mapped (see above); the rest stay here
 - **Entities / evidence**: `evidence[]`: per-entity `fileDetails` (`fileName`, `filePublisher`, `sha1`, `sha256`, `md5`, `signer`), `ipAddress`/`lastIpAddress`/`lastExternalIpAddress`, `userAccount` (`accountName`, `userPrincipalName`, `userSid`, `azureAdUserId`), `hostName`/`deviceDnsName`/`azureAdDeviceId`/`vmMetadata`, `countryLetterCode`, `roles[]`, `detailedRoles[]`
 - **ATT&CK**: `mitreTechniques[]`
 - **Graph/Sentinel detection metadata**: `serviceSource`, `detectionSource`, `detectionStatus`, `detectorId`, `providerAlertId`, `SystemAlertId`, `Intent`, `categories[]`, `category`, `systemTags[]`, `tags[]`, `customDetails`, `additionalData`
@@ -35,14 +35,19 @@ The alerts module on this schema has no columns for any of these; they ride in
 into `description` belongs to the enrichment-before-create direction, not to this
 mapping.
 
-## Decisions pending
+## Mapping decisions (approved 2026-12-03)
 
-1. **`type`**: real `category` values seen are Persistence (24), CredentialAccess (12),
-   Malware (1): MITRE-stage names. `Malware` maps to the AlertType item directly;
-   Persistence/CredentialAccess have no clean equivalent (candidates: map to the
-   generic `MITRE ATT&CK` item, or fall back to Other / Unknown).
-2. **`status`**: vendor status moves (Graph lifecycle) while SOAR alerts stay Open.
-   Mapping `status` would propagate vendor closures; analyst `state` stays
-   create-only either way.
-3. **`sourceId` prefix**: bare ids today; the first-class `source_id_prefix` template
-   field would make them collision-proof across sources.
+1. **`type`** maps from `category`: `Malware` → the `Malware` AlertType item; the
+   MITRE stage names (`Persistence` (24 seen), `CredentialAccess` (12)) → the
+   generic `MITRE ATT&CK` item; anything else → the platform default
+   `Other / Unknown`. Implemented as `type_field="category"` + `type_map` in the
+   spec; `type` is in `__fieldsToUpdate`, so re-pulls refresh it.
+2. **`status`** follows the vendor Graph lifecycle (`new`, `inProgress`, `resolved`
+   seen): `new→Open`, `inProgress→Investigating`, `resolved→Closed`, refreshed on
+   every re-pull. Analyst `state` stays create-only, so triage is never reset.
+   Implemented as `status_field="status"` + `status_map`.
+3. **`sourceId` prefix**: `graphsec-`, via the template's first-class
+   `source_id_prefix` spec field (entra's `entra-` and MDO's `mdo-` moved onto it
+   from their `extra_fields` workarounds). Stored alerts whose sourceId is still
+   the bare Graph id are migrated in place on the appliance; the next ingest run
+   upserts on the prefixed key instead of duplicating them.
