@@ -1,4 +1,4 @@
-# Sample playbooks for the microsoft-graph-api-security-v2 connector (4.0.1).
+# Sample playbooks for the microsoft-graph-api-security-v2 connector (4.0.5).
 #
 # The YAML is the source of truth; playbooks/build.py compiles it with fsrpb
 # into playbooks.json. Every connector step carries a mock_result (a sanitised
@@ -23,7 +23,7 @@
 # permissions SecurityIncident.ReadWrite.All, SecurityAlert.ReadWrite.All and
 # ThreatHunting.Read.All (admin consent).
 
-collection: Sample - Microsoft Graph Security v2 - 4.0.4
+collection: Sample - Microsoft Graph Security v2 - 4.0.5
 description: >-
   Sample playbooks for the "Microsoft Graph Security" connector. Clone them into
   your own collection before editing: the sample collection is replaced on a
@@ -242,4 +242,248 @@ playbooks:
         type: end
 
       - name: End Escalated
+        type: end
+
+  # - Scenario (alert loop) - Acknowledge and investigate one Graph security
+  #   alert: the alert-surface complement of Triage Graph Security Incident
+  #   (which works the incident surface), and the natural pair of the ingestion
+  #   chain (which writes one FortiSOAR alert per alerts_v2 item). Given an
+  #   alert id, the alert is read, an already-resolved alert stops the run, an
+  #   open alert is acknowledged (status InProgress, owner set to the analyst),
+  #   an audit comment records the acknowledgement, and an advanced hunting
+  #   query looks for corroborating evidence. Five branches, each reachable
+  #   live by choosing the inputs:
+  #
+  #     alert_id   an id that is absent                       -> alert_not_found
+  #     alert      status resolved                            -> already_resolved (no change)
+  #     hunt_query "AlertInfo | take 20"                      -> acknowledged_with_evidence
+  #     hunt_query "AlertInfo | where AlertId == '0' | take 5" -> acknowledged_no_hits
+  #     hunt_query "NoSuchTable | take 1"                    -> acknowledged_hunt_failed
+  #                (Graph cannot resolve the table, 400; the step is ignore_errors)
+
+  - name: Acknowledge and Investigate Graph Security Alert
+    description: >-
+      Acknowledge one Microsoft Graph security alert and investigate its
+      evidence. The alert-surface complement of Triage Graph Security
+      Incident: the incident playbook claims and escalates, this one works a
+      single alert end to end, and pairs with the ingestion chain (which
+      writes one FortiSOAR alert per alerts_v2 item). The alert is read by
+      id; a resolved alert stops the run with nothing changed. Otherwise it
+      is acknowledged (status InProgress, owner set to the analyst), an
+      audit comment records the acknowledgement, and an advanced hunting
+      query runs over the alert table for corroborating evidence. Outputs:
+      outcome, alert_id, hunt_rows, acknowledged_by.
+    is_active: true
+    debug: true
+    parameters: [alert_id, analyst, hunt_query]
+    steps:
+
+      - name: Start
+        type: start
+        module: alerts
+        button_label: Acknowledge and Investigate Graph Security Alert
+        requires_record: false
+        inputVariables:
+          - {name: alert_id}
+          - {name: analyst}
+          - {name: hunt_query}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Get Alert
+        vars:
+          analyst: "{{ vars.input.params.analyst | default('soc-analyst@example.com', true) }}"
+          hunt_query: "{{ vars.input.params.hunt_query | default('AlertInfo | take 20', true) }}"
+
+      - name: Get Alert
+        type: connector
+        connector: microsoft-graph-api-security-v2
+        operation: get_security_alert
+        config: ''
+        ignore_errors: true
+        next: Alert Found
+        comment: >-
+          The alert by id. A missing alert is an error here (404) and is
+          ignored so the branch below can report it.
+        params:
+          alertID: "{{ vars.input.params.alert_id }}"
+        mock_result:
+          operation: get_security_alert
+          data:
+            id: 00000000-0000-0000-0000-000000000000_1
+            providerAlertId: 7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1
+            incidentId: "1"
+            status: new
+            severity: high
+            title: "'EICAR_Test_File' malware was prevented"
+            category: Malware
+            serviceSource: microsoftDefenderForEndpoint
+            detectionSource: antivirus
+            evidence:
+              - '@odata.type': '#microsoft.graph.security.deviceEvidence'
+                verdict: suspicious
+                remediationStatus: active
+                deviceDnsName: host01.contoso.example
+                mdeDeviceId: 0123456789abcdef0123456789abcdef01234567
+              - '@odata.type': '#microsoft.graph.security.fileEvidence'
+                verdict: malicious
+                remediationStatus: prevented
+                fileDetails:
+                  sha1: 3395856ce81f2b7382dee72602f798b642f14140
+                  sha256: 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f
+                  fileName: eicar_test.txt
+
+      - name: Alert Found
+        type: decision
+        conditions:
+          - display: Alert not returned
+            when: "{{ (vars.steps.Get_Alert.data | default(none, true)) is none }}"
+            next: Alert Not Found
+          - display: Alert already resolved
+            when: "{{ vars.steps.Get_Alert.data.status == 'resolved' }}"
+            next: Already Resolved
+          - display: Alert is open
+            default: true
+            next: Acknowledge
+
+      - name: Alert Not Found
+        type: set_variable
+        next: End Not Found
+        vars:
+          outcome: alert_not_found
+          alert_id: "{{ vars.input.params.alert_id }}"
+          hunt_rows: 0
+          acknowledged_by: ""
+
+      - name: Already Resolved
+        type: set_variable
+        next: End Already Resolved
+        vars:
+          outcome: already_resolved
+          alert_id: "{{ vars.steps.Get_Alert.data.id }}"
+          hunt_rows: 0
+          acknowledged_by: ""
+
+      - name: Acknowledge
+        type: connector
+        connector: microsoft-graph-api-security-v2
+        operation: update_security_alert
+        config: ''
+        ignore_errors: true
+        next: Audit Comment
+        comment: Moves the alert to InProgress with the analyst as owner.
+        params:
+          alertID: "{{ vars.steps.Get_Alert.data.id }}"
+          status: In Progress
+          assignedTo: "{{ vars.analyst }}"
+        mock_result:
+          operation: update_security_alert
+          data:
+            id: 00000000-0000-0000-0000-000000000000_1
+            status: inProgress
+            assignedTo: soc-analyst
+
+      - name: Audit Comment
+        type: connector
+        connector: microsoft-graph-api-security-v2
+        operation: add_alert_comment
+        config: ''
+        ignore_errors: true
+        next: Hunt Evidence
+        comment: >-
+          The audit trail on the alert itself; the comment names the analyst,
+          so the acknowledgement is visible from the Microsoft portal side.
+        params:
+          alertID: "{{ vars.steps.Get_Alert.data.id }}"
+          comment: >-
+            Acknowledged in FortiSOAR by {{ vars.analyst }}; the alert was
+            moved to InProgress and an evidence hunt follows.
+        mock_result:
+          operation: add_alert_comment
+          data:
+            value:
+              - comment: Acknowledged in FortiSOAR by soc-analyst; the alert was
+                  moved to InProgress and an evidence hunt follows.
+                createdByDisplayName: API Action
+                createdDateTime: "2026-01-15T00:00:00.0000000Z"
+
+      - name: Hunt Evidence
+        type: connector
+        connector: microsoft-graph-api-security-v2
+        operation: run_advanced_hunting
+        config: ''
+        ignore_errors: true
+        next: Hunt Outcome
+        comment: >-
+          Advanced hunting through Graph v1.0 runHuntingQuery. A query the
+          tenant cannot resolve fails here and is ignored, so the
+          hunt_failed branch can report it.
+        params:
+          query: "{{ vars.hunt_query }}"
+        mock_result:
+          operation: run_advanced_hunting
+          data:
+            schema:
+              - name: AlertId
+                type: String
+              - name: Title
+                type: String
+            results:
+              - AlertId: 00000000-0000-0000-0000-000000000000_1
+                Title: "'EICAR_Test_File' malware was prevented"
+
+      - name: Hunt Outcome
+        type: decision
+        conditions:
+          - display: Hunt did not return data
+            when: "{{ (vars.steps.Hunt_Evidence.data | default(none, true)) is none }}"
+            next: Hunt Failed
+          - display: Hunt returned rows
+            when: "{{ (vars.steps.Hunt_Evidence.data.results | default([], true)) | length > 0 }}"
+            next: Evidence Found
+          - display: Hunt returned no rows
+            default: true
+            next: No Hunt Hits
+
+      - name: Hunt Failed
+        type: set_variable
+        next: End Hunt Failed
+        vars:
+          outcome: acknowledged_hunt_failed
+          alert_id: "{{ vars.steps.Get_Alert.data.id }}"
+          hunt_rows: 0
+          acknowledged_by: "{{ vars.analyst }}"
+
+      - name: Evidence Found
+        type: set_variable
+        next: End Evidence Found
+        vars:
+          outcome: acknowledged_with_evidence
+          alert_id: "{{ vars.steps.Get_Alert.data.id }}"
+          hunt_rows: "{{ vars.steps.Hunt_Evidence.data.results | length }}"
+          acknowledged_by: "{{ vars.analyst }}"
+
+      - name: No Hunt Hits
+        type: set_variable
+        next: End No Hunt Hits
+        vars:
+          outcome: acknowledged_no_hits
+          alert_id: "{{ vars.steps.Get_Alert.data.id }}"
+          hunt_rows: 0
+          acknowledged_by: "{{ vars.analyst }}"
+
+      - name: End Not Found
+        type: end
+
+      - name: End Already Resolved
+        type: end
+
+      - name: End Hunt Failed
+        type: end
+
+      - name: End Evidence Found
+        type: end
+
+      - name: End No Hunt Hits
         type: end

@@ -26,7 +26,7 @@ sys.path.insert(0, str(REPO))
 from typed.microsoft_graph_api_security import OPERATION_MODELS  # noqa: E402
 
 INFO = REPO / "info.json"
-VERSION = "4.0.4"
+VERSION = "4.0.5"
 NAME = "microsoft-graph-api-security-v2"
 LABEL = "Microsoft Graph API Security v2"
 

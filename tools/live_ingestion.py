@@ -8,8 +8,10 @@ the outcome against Graph itself and against the alerts module:
                       last-pull-time watermark advances
   C2 re-pull          nothing new: no new alert records, no duplicates, the watermark still advances
   C3 in-place update  a changed vendor status (update_security_alert) reaches the same alert record: the
-                      description carries the new vendor status and the analyst's own status is left alone;
-                      the source status is restored and re-read afterwards
+                      alert status follows the vendor Graph lifecycle (status is in __fieldsToUpdate,
+                      docs/field-mapping.md), the description carries the new vendor status, and the
+                      analyst's own alert STATE is left alone; the source status is restored and re-read
+                      afterwards
   C4 mapping preview  the Data Mapping preview (env_setup) runs Return Sample and writes no alerts and does
                       not move the watermark
 
@@ -46,6 +48,14 @@ BACKFILL_DAYS = 7
 WAIT_S = 900
 # The vendor status values alerts_v2 reports, with the labels update_security_alert takes.
 SOURCE_LABEL = {"new": "New", "inProgress": "In Progress", "resolved": "Resolved"}
+# The spec's source_id_prefix (playbooks/ingestion_spec.py): alert sourceIds are
+# "graphsec-<graph alert id>", so every window/C2/C3 lookup joins on the prefixed key
+# while the connector's own Graph calls keep the bare alert id.
+SOURCE_ID_PREFIX = "graphsec-"
+# The spec's status_map: the vendor Graph lifecycle drives the alert status on every
+# re-pull (status is in __fieldsToUpdate, docs/field-mapping.md); the analyst's own
+# STATE is the create-only field a re-read must not reset.
+SOURCE_STATUS_TO_ALERT = {"New": "Open", "In Progress": "Investigating", "Resolved": "Closed"}
 
 
 def _now_stamp(shift_days: int = 0) -> str:
@@ -146,6 +156,7 @@ class Harness:
         wm0 = self.watermark()
         window1 = wm0 or _now_stamp(shift_days=-BACKFILL_DAYS)
         expected1 = set(self.alerts_since(window1))
+        ids_expected = {f"{SOURCE_ID_PREFIX}{i}" for i in expected1}
 
         # C1
         r1 = self.trigger_and_wait("pull")
@@ -155,8 +166,8 @@ class Harness:
         dups1 = sum(1 for v in by1.values() if len(v) > 1)
         wm1 = self.watermark()
         self.check("C1 pull creates one alert per Graph alert in the window",
-                   r1["status"] in OK_RUN and expected1 <= set(by1) and dups1 == 0
-                   and len(new1) == len(expected1 - base_ids) and wm1 is not None and (wm0 is None or wm1 > wm0),
+                   r1["status"] in OK_RUN and ids_expected <= set(by1) and dups1 == 0
+                   and len(new1) == len(ids_expected - base_ids) and wm1 is not None and (wm0 is None or wm1 > wm0),
                    run=r1["task_id"], run_status=r1["status"], graph_alerts_in_window=len(expected1),
                    alerts_before=len(before), alerts_after=len(after1), alerts_new=len(new1),
                    duplicate_source_ids=dups1, watermark_before=wm0, watermark_after=wm1, window_from=window1)
@@ -167,7 +178,7 @@ class Harness:
         r2 = self.trigger_and_wait("re-pull")
         after2 = self.alerts()
         by2 = self.by_source_id(after2)
-        new_graph = expected2 - set(by1)
+        new_graph = {f"{SOURCE_ID_PREFIX}{i}" for i in expected2} - set(by1)
         wm2 = self.watermark()
         self.check("C2 re-pull creates only genuinely new alerts, no duplicates",
                    r2["status"] in OK_RUN and len(after2) - n_before2 == len(new_graph)
@@ -185,35 +196,49 @@ class Harness:
         self.check("preflight: schedule is disabled", st.schedule_enabled is False and st.configured,
                    version=self.version, configured=st.configured, schedule_enabled=st.schedule_enabled)
 
-    def analyst_status(self) -> str:
-        """A non-default AlertStatus value read from the box (prefers Investigating), never hard-coded."""
+    def analyst_status(self, avoid: str = "") -> str:
+        """A non-default AlertStatus value read from the box (prefers Investigating), never hard-coded.
+
+        ``avoid`` is the value the vendor status mapping is about to write (C3): a differing
+        analyst pick keeps the vendor override visible, because a status that merely equals
+        the vendor-mapped one cannot prove the refresh happened. When the picklist offers no
+        alternative the vendor-mapped value is used anyway and the != test below is vacuous.
+        """
         pick = self.c.picklists.get_picklist("AlertStatus")
         values = [i.get("itemValue") for i in (getattr(pick, "picklists", None) or []) if i.get("itemValue")]
-        if "Investigating" in values:
-            return "Investigating"
-        options = [v for v in values if v != "Open"]
-        if not options:
+        preferred = [v for v in ("Investigating",) if v in values and v != avoid]
+        if preferred:
+            return preferred[0]
+        options = [v for v in values if v != "Open" and v != avoid]
+        if options:
+            return options[0]
+        fallback = [v for v in values if v != "Open"]
+        if not fallback:
             raise SystemExit(f"no non-default AlertStatus value on the box: {values}")
-        return options[0]
+        return fallback[0]
 
     def check_in_place(self, by_id: dict[str, list[dict]]) -> None:
         seed = json.loads(SEED.read_text()) if SEED.exists() else {}
         target = str(seed.get("eicar_alert_id") or "")
-        if not target or target not in by_id:
+        source_id = f"{SOURCE_ID_PREFIX}{target}"
+        if not target or source_id not in by_id:
             self.check("C3 in-place update", False, reason="no ingested seed alert to update",
                        seed_key_present=bool(target))
             return
-        rec_id = _rec_id(by_id[target][0])
-        analyst = self.analyst_status()
-        self.c.alerts.update(rec_id, {"status": analyst})
-        before = self.c.alerts.get(rec_id, resolve_picklists=True)
+        rec_id = _rec_id(by_id[source_id][0])
 
+        # The vendor baseline decides which way the lifecycle flips, and the analyst pick
+        # avoids the value it will map onto the alert, so the refresh stays provable.
         source = self.graph("get_security_alert", alertID=target)
         baseline_raw = source.get("status")
         baseline = SOURCE_LABEL.get(baseline_raw, "In Progress")
         changed = "Resolved" if baseline != "Resolved" else "In Progress"
         changed_raw = {v: k for k, v in SOURCE_LABEL.items()}[changed]
         self.evidence["c3_baseline_status"] = baseline_raw
+
+        analyst = self.analyst_status(avoid=SOURCE_STATUS_TO_ALERT[changed])
+        self.c.alerts.update(rec_id, {"status": analyst})
+        before = self.c.alerts.get(rec_id, resolve_picklists=True)
         try:
             self.graph("update_security_alert", alertID=target, status=changed)
             # Graph can answer a read before the change has propagated: poll, bounded to six reads.
@@ -222,12 +247,16 @@ class Harness:
                     break
                 time.sleep(10)
             r3 = self.trigger_and_wait("in-place update")
-            same = [a for a in self.alerts() if str(a.get("sourceId")) == target]
+            same = [a for a in self.alerts() if str(a.get("sourceId")) == source_id]
             cur = self.c.alerts.get(rec_id, resolve_picklists=True)
             desc = cur.get("description") or ""
-            self.check("C3 in-place update keeps the record, the analyst status and the state",
+            # The 2026-12-03 mapping decision (docs/field-mapping.md): the alert status
+            # follows the vendor Graph lifecycle (status is in __fieldsToUpdate), the
+            # analyst's own STATE is the create-only field a re-read must not reset.
+            self.check("C3 in-place update keeps the record, follows the vendor status, keeps the state",
                        r3["status"] in OK_RUN and len(same) == 1 and _rec_id(same[0]) == rec_id
-                       and cur.get("status") == analyst and cur.get("state") == before.get("state")
+                       and cur.get("status") == SOURCE_STATUS_TO_ALERT[changed]
+                       and cur.get("state") == before.get("state")
                        and f"vendor status {changed_raw}" in desc,
                        run=r3["task_id"], run_status=r3["status"], matching_alerts=len(same),
                        record_id_same=bool(same) and _rec_id(same[0]) == rec_id,

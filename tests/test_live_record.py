@@ -10,7 +10,9 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[1]
 RECORD = REPO / "docs" / "live-record.json"
-BRANCHES = {"escalated", "no_hunt_hits", "hunt_failed", "incident_not_found", "already_resolved"}
+BRANCHES = {"escalated", "no_hunt_hits", "hunt_failed", "incident_not_found", "already_resolved",
+            "acknowledged_with_evidence", "acknowledged_no_hits", "acknowledged_hunt_failed",
+            "alert_not_found", "alert_already_resolved"}
 PASSING_OP = {"ok", "expected-error"}
 
 
@@ -27,8 +29,8 @@ def test_record_counts_every_op_row():
     assert record["ops_total"] == len(record["ops"])
 
 
-# The tracked record is the 4.0.4 live evidence (re-captured when the ThreatHunting grant
-# landed and the missing-scope 403 retry shipped); the harness merges partial re-runs into it.
+# The tracked record is re-captured at every version bump (the harness merges partial
+# re-runs into it); the 4.0.5 re-capture also covers the alert-loop playbook's branches.
 def test_record_is_at_the_current_version():
     assert _record()["version"] == _info()["version"]
 

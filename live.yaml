@@ -110,7 +110,7 @@ ops:
 branches:
   - name: hunt_failed
     playbook: "Triage Graph Security Incident"
-    collection: "Sample - Microsoft Graph Security v2 - 4.0.4"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.5"
     before:
       - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", status: Active}}
     env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "NoSuchTable | take 1", analyst: "${M365_TEST_USER_UPN}"}
@@ -125,7 +125,7 @@ branches:
     timeout: 420
   - name: incident_not_found
     playbook: "Triage Graph Security Incident"
-    collection: "Sample - Microsoft Graph Security v2 - 4.0.4"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.5"
     env: {incident_id: "0000000000", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
     # The Get Incident step is ignore_errors by design (Graph answers 400 for an unknown id), so the run
     # ends "finished with error". Nothing is claimed, so no restore is needed.
@@ -135,7 +135,7 @@ branches:
     timeout: 420
   - name: already_resolved
     playbook: "Triage Graph Security Incident"
-    collection: "Sample - Microsoft Graph Security v2 - 4.0.4"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.5"
     env: {incident_id: "${seed:resolved_incident_id}", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
     expect_status: finished
     expect_step: "End Already Resolved"
@@ -143,7 +143,7 @@ branches:
     timeout: 420
   - name: escalated
     playbook: "Triage Graph Security Incident"
-    collection: "Sample - Microsoft Graph Security v2 - 4.0.4"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.5"
     before:
       - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", status: Active}}
     env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
@@ -157,7 +157,7 @@ branches:
     timeout: 420
   - name: no_hunt_hits
     playbook: "Triage Graph Security Incident"
-    collection: "Sample - Microsoft Graph Security v2 - 4.0.4"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.5"
     before:
       - {op: update_security_incident, params: {incidentID: "${seed:eicar_incident_id}", status: Active}}
     env: {incident_id: "${seed:eicar_incident_id}", hunt_query: "AlertInfo | where Title == 'No Such Alert Title Exists Anywhere' | take 20", analyst: "${M365_TEST_USER_UPN}"}
@@ -167,6 +167,64 @@ branches:
     expect_status: finished
     expect_step: "End No Hunt Hits"
     expect_outcome: no_hunt_hits
+    timeout: 420
+  - name: acknowledged_with_evidence
+    playbook: "Acknowledge and Investigate Graph Security Alert"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.5"
+    before:
+      - {op: update_security_alert, params: {alertID: "${seed:eicar_alert_id}", status: New}}
+    env: {alert_id: "${seed:eicar_alert_id}", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
+    after:
+      - {op: update_security_alert, params: {alertID: "${seed:eicar_alert_id}", status: "${seed:eicar_orig_first_alert_status}"}}
+      - {op: update_security_alert, params: {alertID: "${seed:eicar_alert_id}", assignedTo: "${seed:eicar_orig_alert_assigned_to}"}}
+    expect_status: finished
+    expect_step: "End Evidence Found"
+    expect_outcome: acknowledged_with_evidence
+    timeout: 420
+  - name: acknowledged_no_hits
+    playbook: "Acknowledge and Investigate Graph Security Alert"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.5"
+    before:
+      - {op: update_security_alert, params: {alertID: "${seed:eicar_alert_id}", status: New}}
+    env: {alert_id: "${seed:eicar_alert_id}", hunt_query: "AlertInfo | where Title == 'No Such Alert Title Exists Anywhere' | take 20", analyst: "${M365_TEST_USER_UPN}"}
+    after:
+      - {op: update_security_alert, params: {alertID: "${seed:eicar_alert_id}", status: "${seed:eicar_orig_first_alert_status}"}}
+      - {op: update_security_alert, params: {alertID: "${seed:eicar_alert_id}", assignedTo: "${seed:eicar_orig_alert_assigned_to}"}}
+    expect_status: finished
+    expect_step: "End No Hunt Hits"
+    expect_outcome: acknowledged_no_hits
+    timeout: 420
+  - name: acknowledged_hunt_failed
+    playbook: "Acknowledge and Investigate Graph Security Alert"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.5"
+    before:
+      - {op: update_security_alert, params: {alertID: "${seed:eicar_alert_id}", status: New}}
+    env: {alert_id: "${seed:eicar_alert_id}", hunt_query: "NoSuchTable | take 1", analyst: "${M365_TEST_USER_UPN}"}
+    after:
+      - {op: update_security_alert, params: {alertID: "${seed:eicar_alert_id}", status: "${seed:eicar_orig_first_alert_status}"}}
+      - {op: update_security_alert, params: {alertID: "${seed:eicar_alert_id}", assignedTo: "${seed:eicar_orig_alert_assigned_to}"}}
+    # The hunt step is ignore_errors by design, so the run ends "finished with error".
+    expect_status: "finished with error"
+    expect_step: "End Hunt Failed"
+    expect_outcome: acknowledged_hunt_failed
+    timeout: 420
+  - name: alert_not_found
+    playbook: "Acknowledge and Investigate Graph Security Alert"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.5"
+    env: {alert_id: "0000000000", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
+    # The Get Alert step is ignore_errors by design (Graph answers 404 for an unknown id), so the run
+    # ends "finished with error". Nothing is acknowledged, so no restore is needed.
+    expect_status: "finished with error"
+    expect_step: "End Not Found"
+    expect_outcome: alert_not_found
+    timeout: 420
+  - name: alert_already_resolved
+    playbook: "Acknowledge and Investigate Graph Security Alert"
+    collection: "Sample - Microsoft Graph Security v2 - 4.0.5"
+    env: {alert_id: "${seed:eicar_alert_id}", hunt_query: "AlertInfo | take 20", analyst: "${M365_TEST_USER_UPN}"}
+    expect_status: finished
+    expect_step: "End Already Resolved"
+    expect_outcome: already_resolved
     timeout: 420
 not_live_testable:
   - item: "401 invalid token, AADSTS 700016 app not found and AADSTS 7000215 invalid secret"

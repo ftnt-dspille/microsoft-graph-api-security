@@ -30,7 +30,8 @@ CONFIG = "M365 Lab"
 ALERT_LABEL = {"new": "New", "inProgress": "In Progress", "resolved": "Resolved"}
 INCIDENT_LABEL = {"active": "Active", "inProgress": "InProgress", "resolved": "Resolved"}
 ORIGINAL_KEYS = ("eicar_orig_incident_id", "eicar_orig_incident_status", "eicar_orig_assigned_to",
-                 "eicar_orig_first_alert_id", "eicar_orig_first_alert_status")
+                 "eicar_orig_first_alert_id", "eicar_orig_first_alert_status",
+                 "eicar_orig_alert_assigned_to")
 
 
 def _data(client, op: str, params: dict):
@@ -97,7 +98,13 @@ def main(argv: list[str] | None = None) -> int:
             "eicar_orig_assigned_to": full.get("assignedTo") or "",
             "eicar_orig_first_alert_id": first.get("id", ""),
             "eicar_orig_first_alert_status": ALERT_LABEL.get(first.get("status"), "New") if first else "",
+            "eicar_orig_alert_assigned_to": (first.get("assignedTo") if first else None) or "",
         })
+    # The 4.0.5 ack-loop branches also restore the alert's own owner; backfill the key
+    # for seeds recorded before it existed (same original incident and first alert).
+    if not seed.get("eicar_orig_alert_assigned_to") and first.get("id") == seed.get("eicar_orig_first_alert_id"):
+        seed["eicar_orig_alert_assigned_to"] = (first.get("assignedTo") or "")
+
     seed.update({
         "eicar_alert_id": eicar["id"],
         "eicar_alert_status": ALERT_LABEL.get(eicar.get("status"), "New"),

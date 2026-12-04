@@ -1,3 +1,9 @@
+# Release notes
+
+## 4.0.5
+
+- New sample playbook "Acknowledge and Investigate Graph Security Alert": the alert-surface companion of Triage Graph Security Incident and the natural pair of the ingestion chain (which writes one FortiSOAR alert per alerts_v2 item). Given an alert id, it reads the alert (a resolved alert stops the run with nothing changed), acknowledges an open alert to In Progress with the analyst as owner, leaves an audit comment naming the analyst, and runs an advanced hunting query for corroborating evidence. Five reachable branches: alert_not_found, alert_already_resolved, acknowledged_with_evidence, acknowledged_no_hits, acknowledged_hunt_failed; live.yaml declares live branch rows for each of them.
+
 ## 4.0.4
 
 - A 403 that says the app lacks application roles ("Missing application roles") is also retried once with a fresh token, the same as the other missing-scope 403s.
@@ -20,6 +26,11 @@
 
 # Release notes
 
+## 4.0.5
+
+- New sample playbook "Acknowledge and Investigate Graph Security Alert": the alert-surface companion of Triage Graph Security Incident and the natural pair of the ingestion chain (which writes one FortiSOAR alert per alerts_v2 item). Given an alert id, it reads the alert (a resolved alert stops the run with nothing changed), acknowledges an open alert to InProgress with the analyst as owner, leaves an audit comment naming the analyst, and runs an advanced hunting query for corroborating evidence. Five reachable branches: alert_not_found, already_resolved, acknowledged_with_evidence, acknowledged_no_hits, acknowledged_hunt_failed.
+
+## 4.0.4
 ## 4.0.0
 
 - New operation: Add Alert Comment (`add_alert_comment`) on alerts_v2 (`POST /v1.0/security/alerts_v2/{id}/comments`). Ported from microsoft-graph_dev `add_comment_on_security_alert`, which called the same endpoint. Graph answers with the alert's comment collection (`value`), not a single entity, and the output model follows that shape.
