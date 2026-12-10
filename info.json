@@ -229,7 +229,129 @@
           }
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "value": [
+          {
+            "id": "",
+            "tenantId": "",
+            "status": "",
+            "incidentWebUrl": "",
+            "redirectIncidentId": "",
+            "displayName": "",
+            "createdDateTime": "",
+            "lastUpdateDateTime": "",
+            "assignedTo": "",
+            "classification": "",
+            "determination": "",
+            "severity": "",
+            "customTags": [
+              ""
+            ],
+            "systemTags": [
+              ""
+            ],
+            "description": "",
+            "lastModifiedBy": "",
+            "resolvingComment": "",
+            "summary": "",
+            "priorityScore": 0,
+            "comments": [
+              {
+                "comment": "",
+                "createdByDisplayName": "",
+                "createdDateTime": ""
+              }
+            ],
+            "alerts": [
+              {
+                "id": "",
+                "providerAlertId": "",
+                "incidentId": "",
+                "status": "",
+                "severity": "",
+                "classification": "",
+                "determination": "",
+                "serviceSource": "",
+                "detectionSource": "",
+                "productName": "",
+                "detectorId": "",
+                "tenantId": "",
+                "title": "",
+                "description": "",
+                "recommendedActions": "",
+                "category": "",
+                "categories": [
+                  ""
+                ],
+                "assignedTo": "",
+                "alertWebUrl": "",
+                "incidentWebUrl": "",
+                "actorDisplayName": "",
+                "threatDisplayName": "",
+                "threatFamilyName": "",
+                "mitreTechniques": [],
+                "createdDateTime": "",
+                "lastUpdateDateTime": "",
+                "resolvedDateTime": "",
+                "firstActivityDateTime": "",
+                "lastActivityDateTime": "",
+                "systemTags": [],
+                "alertPolicyId": "",
+                "investigationState": "",
+                "comments": [
+                  {
+                    "comment": "",
+                    "createdByDisplayName": "",
+                    "createdDateTime": ""
+                  }
+                ],
+                "customDetails": {},
+                "evidence": [
+                  {
+                    "@odata.type": "",
+                    "createdDateTime": "",
+                    "verdict": "",
+                    "remediationStatus": "",
+                    "remediationStatusDetails": "",
+                    "roles": [],
+                    "detailedRoles": [
+                      ""
+                    ],
+                    "tags": [],
+                    "firstSeenDateTime": "",
+                    "mdeDeviceId": "",
+                    "azureAdDeviceId": "",
+                    "deviceDnsName": "",
+                    "hostName": "",
+                    "ntDomain": "",
+                    "dnsDomain": "",
+                    "osPlatform": "",
+                    "osBuild": 0,
+                    "version": "",
+                    "healthStatus": "",
+                    "riskScore": "",
+                    "rbacGroupId": 0,
+                    "rbacGroupName": "",
+                    "onboardingStatus": "",
+                    "defenderAvStatus": "",
+                    "lastIpAddress": "",
+                    "lastExternalIpAddress": "",
+                    "ipInterfaces": [
+                      ""
+                    ],
+                    "vmMetadata": "",
+                    "loggedOnUsers": [],
+                    "resourceAccessEvents": []
+                  }
+                ],
+                "additionalData": {}
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "title": "Get Security Incident",
@@ -260,7 +382,125 @@
           "type": "checkbox"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "id": "",
+        "tenantId": "",
+        "status": "",
+        "incidentWebUrl": "",
+        "redirectIncidentId": "",
+        "displayName": "",
+        "createdDateTime": "",
+        "lastUpdateDateTime": "",
+        "assignedTo": "",
+        "classification": "",
+        "determination": "",
+        "severity": "",
+        "customTags": [
+          ""
+        ],
+        "systemTags": [
+          ""
+        ],
+        "description": "",
+        "lastModifiedBy": "",
+        "resolvingComment": "",
+        "summary": "",
+        "priorityScore": 0,
+        "comments": [
+          {
+            "comment": "",
+            "createdByDisplayName": "",
+            "createdDateTime": ""
+          }
+        ],
+        "alerts": [
+          {
+            "id": "",
+            "providerAlertId": "",
+            "incidentId": "",
+            "status": "",
+            "severity": "",
+            "classification": "",
+            "determination": "",
+            "serviceSource": "",
+            "detectionSource": "",
+            "productName": "",
+            "detectorId": "",
+            "tenantId": "",
+            "title": "",
+            "description": "",
+            "recommendedActions": "",
+            "category": "",
+            "categories": [
+              ""
+            ],
+            "assignedTo": "",
+            "alertWebUrl": "",
+            "incidentWebUrl": "",
+            "actorDisplayName": "",
+            "threatDisplayName": "",
+            "threatFamilyName": "",
+            "mitreTechniques": [],
+            "createdDateTime": "",
+            "lastUpdateDateTime": "",
+            "resolvedDateTime": "",
+            "firstActivityDateTime": "",
+            "lastActivityDateTime": "",
+            "systemTags": [],
+            "alertPolicyId": "",
+            "investigationState": "",
+            "comments": [
+              {
+                "comment": "",
+                "createdByDisplayName": "",
+                "createdDateTime": ""
+              }
+            ],
+            "customDetails": {},
+            "evidence": [
+              {
+                "@odata.type": "",
+                "createdDateTime": "",
+                "verdict": "",
+                "remediationStatus": "",
+                "remediationStatusDetails": "",
+                "roles": [],
+                "detailedRoles": [
+                  ""
+                ],
+                "tags": [],
+                "firstSeenDateTime": "",
+                "mdeDeviceId": "",
+                "azureAdDeviceId": "",
+                "deviceDnsName": "",
+                "hostName": "",
+                "ntDomain": "",
+                "dnsDomain": "",
+                "osPlatform": "",
+                "osBuild": 0,
+                "version": "",
+                "healthStatus": "",
+                "riskScore": "",
+                "rbacGroupId": 0,
+                "rbacGroupName": "",
+                "onboardingStatus": "",
+                "defenderAvStatus": "",
+                "lastIpAddress": "",
+                "lastExternalIpAddress": "",
+                "ipInterfaces": [
+                  ""
+                ],
+                "vmMetadata": "",
+                "loggedOnUsers": [],
+                "resourceAccessEvents": []
+              }
+            ],
+            "additionalData": {}
+          }
+        ]
+      }
     },
     {
       "title": "Update Security Incident",
@@ -376,7 +616,40 @@
           "type": "text"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "id": "",
+        "tenantId": "",
+        "status": "",
+        "incidentWebUrl": "",
+        "redirectIncidentId": "",
+        "displayName": "",
+        "createdDateTime": "",
+        "lastUpdateDateTime": "",
+        "assignedTo": "",
+        "classification": "",
+        "determination": "",
+        "severity": "",
+        "customTags": [
+          ""
+        ],
+        "systemTags": [
+          ""
+        ],
+        "description": "",
+        "lastModifiedBy": "",
+        "resolvingComment": "",
+        "summary": "",
+        "priorityScore": 0,
+        "comments": [
+          {
+            "comment": "",
+            "createdByDisplayName": "",
+            "createdDateTime": ""
+          }
+        ]
+      }
     },
     {
       "title": "Get Security Alerts",
@@ -440,7 +713,95 @@
           }
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "value": [
+          {
+            "id": "",
+            "providerAlertId": "",
+            "incidentId": "",
+            "status": "",
+            "severity": "",
+            "classification": "",
+            "determination": "",
+            "serviceSource": "",
+            "detectionSource": "",
+            "productName": "",
+            "detectorId": "",
+            "tenantId": "",
+            "title": "",
+            "description": "",
+            "recommendedActions": "",
+            "category": "",
+            "categories": [
+              ""
+            ],
+            "assignedTo": "",
+            "alertWebUrl": "",
+            "incidentWebUrl": "",
+            "actorDisplayName": "",
+            "threatDisplayName": "",
+            "threatFamilyName": "",
+            "mitreTechniques": [],
+            "createdDateTime": "",
+            "lastUpdateDateTime": "",
+            "resolvedDateTime": "",
+            "firstActivityDateTime": "",
+            "lastActivityDateTime": "",
+            "systemTags": [],
+            "alertPolicyId": "",
+            "investigationState": "",
+            "comments": [
+              {
+                "comment": "",
+                "createdByDisplayName": "",
+                "createdDateTime": ""
+              }
+            ],
+            "customDetails": {},
+            "evidence": [
+              {
+                "@odata.type": "",
+                "createdDateTime": "",
+                "verdict": "",
+                "remediationStatus": "",
+                "remediationStatusDetails": "",
+                "roles": [],
+                "detailedRoles": [
+                  ""
+                ],
+                "tags": [],
+                "firstSeenDateTime": "",
+                "mdeDeviceId": "",
+                "azureAdDeviceId": "",
+                "deviceDnsName": "",
+                "hostName": "",
+                "ntDomain": "",
+                "dnsDomain": "",
+                "osPlatform": "",
+                "osBuild": 0,
+                "version": "",
+                "healthStatus": "",
+                "riskScore": "",
+                "rbacGroupId": 0,
+                "rbacGroupName": "",
+                "onboardingStatus": "",
+                "defenderAvStatus": "",
+                "lastIpAddress": "",
+                "lastExternalIpAddress": "",
+                "ipInterfaces": [
+                  ""
+                ],
+                "vmMetadata": "",
+                "loggedOnUsers": [],
+                "resourceAccessEvents": []
+              }
+            ],
+            "additionalData": {}
+          }
+        ]
+      }
     },
     {
       "title": "Get Security Alert",
@@ -461,7 +822,91 @@
           "apiOperation": "list_alert_choices"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "id": "",
+        "providerAlertId": "",
+        "incidentId": "",
+        "status": "",
+        "severity": "",
+        "classification": "",
+        "determination": "",
+        "serviceSource": "",
+        "detectionSource": "",
+        "productName": "",
+        "detectorId": "",
+        "tenantId": "",
+        "title": "",
+        "description": "",
+        "recommendedActions": "",
+        "category": "",
+        "categories": [
+          ""
+        ],
+        "assignedTo": "",
+        "alertWebUrl": "",
+        "incidentWebUrl": "",
+        "actorDisplayName": "",
+        "threatDisplayName": "",
+        "threatFamilyName": "",
+        "mitreTechniques": [],
+        "createdDateTime": "",
+        "lastUpdateDateTime": "",
+        "resolvedDateTime": "",
+        "firstActivityDateTime": "",
+        "lastActivityDateTime": "",
+        "systemTags": [],
+        "alertPolicyId": "",
+        "investigationState": "",
+        "comments": [
+          {
+            "comment": "",
+            "createdByDisplayName": "",
+            "createdDateTime": ""
+          }
+        ],
+        "customDetails": {},
+        "evidence": [
+          {
+            "@odata.type": "",
+            "createdDateTime": "",
+            "verdict": "",
+            "remediationStatus": "",
+            "remediationStatusDetails": "",
+            "roles": [],
+            "detailedRoles": [
+              ""
+            ],
+            "tags": [],
+            "firstSeenDateTime": "",
+            "mdeDeviceId": "",
+            "azureAdDeviceId": "",
+            "deviceDnsName": "",
+            "hostName": "",
+            "ntDomain": "",
+            "dnsDomain": "",
+            "osPlatform": "",
+            "osBuild": 0,
+            "version": "",
+            "healthStatus": "",
+            "riskScore": "",
+            "rbacGroupId": 0,
+            "rbacGroupName": "",
+            "onboardingStatus": "",
+            "defenderAvStatus": "",
+            "lastIpAddress": "",
+            "lastExternalIpAddress": "",
+            "ipInterfaces": [
+              ""
+            ],
+            "vmMetadata": "",
+            "loggedOnUsers": [],
+            "resourceAccessEvents": []
+          }
+        ],
+        "additionalData": {}
+      }
     },
     {
       "title": "Update Security Alert",
@@ -552,7 +997,91 @@
           ]
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "id": "",
+        "providerAlertId": "",
+        "incidentId": "",
+        "status": "",
+        "severity": "",
+        "classification": "",
+        "determination": "",
+        "serviceSource": "",
+        "detectionSource": "",
+        "productName": "",
+        "detectorId": "",
+        "tenantId": "",
+        "title": "",
+        "description": "",
+        "recommendedActions": "",
+        "category": "",
+        "categories": [
+          ""
+        ],
+        "assignedTo": "",
+        "alertWebUrl": "",
+        "incidentWebUrl": "",
+        "actorDisplayName": "",
+        "threatDisplayName": "",
+        "threatFamilyName": "",
+        "mitreTechniques": [],
+        "createdDateTime": "",
+        "lastUpdateDateTime": "",
+        "resolvedDateTime": "",
+        "firstActivityDateTime": "",
+        "lastActivityDateTime": "",
+        "systemTags": [],
+        "alertPolicyId": "",
+        "investigationState": "",
+        "comments": [
+          {
+            "comment": "",
+            "createdByDisplayName": "",
+            "createdDateTime": ""
+          }
+        ],
+        "customDetails": {},
+        "evidence": [
+          {
+            "@odata.type": "",
+            "createdDateTime": "",
+            "verdict": "",
+            "remediationStatus": "",
+            "remediationStatusDetails": "",
+            "roles": [],
+            "detailedRoles": [
+              ""
+            ],
+            "tags": [],
+            "firstSeenDateTime": "",
+            "mdeDeviceId": "",
+            "azureAdDeviceId": "",
+            "deviceDnsName": "",
+            "hostName": "",
+            "ntDomain": "",
+            "dnsDomain": "",
+            "osPlatform": "",
+            "osBuild": 0,
+            "version": "",
+            "healthStatus": "",
+            "riskScore": "",
+            "rbacGroupId": 0,
+            "rbacGroupName": "",
+            "onboardingStatus": "",
+            "defenderAvStatus": "",
+            "lastIpAddress": "",
+            "lastExternalIpAddress": "",
+            "ipInterfaces": [
+              ""
+            ],
+            "vmMetadata": "",
+            "loggedOnUsers": [],
+            "resourceAccessEvents": []
+          }
+        ],
+        "additionalData": {}
+      }
     },
     {
       "title": "Add Alert Comment",
@@ -583,7 +1112,17 @@
           "type": "text"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "value": [
+          {
+            "comment": "",
+            "createdByDisplayName": "",
+            "createdDateTime": ""
+          }
+        ]
+      }
     },
     {
       "title": "Run Advanced Hunting Query",
@@ -603,7 +1142,29 @@
           "type": "text"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "schema": [
+          {
+            "name": "",
+            "type": ""
+          }
+        ],
+        "results": [
+          {
+            "Timestamp": "",
+            "AlertId": "",
+            "Title": "",
+            "Category": "",
+            "Severity": "",
+            "ServiceSource": "",
+            "DetectionSource": "",
+            "AttackTechniques": "",
+            "SentinelWorkspaceIds": ""
+          }
+        ]
+      }
     },
     {
       "title": "Execute Graph API Request",
@@ -660,7 +1221,95 @@
           "type": "textarea"
         }
       ],
-      "open": false
+      "open": false,
+      "output_schema": {
+        "@odata.context": "",
+        "value": [
+          {
+            "id": "",
+            "providerAlertId": "",
+            "incidentId": "",
+            "status": "",
+            "severity": "",
+            "classification": "",
+            "determination": "",
+            "serviceSource": "",
+            "detectionSource": "",
+            "productName": "",
+            "detectorId": "",
+            "tenantId": "",
+            "title": "",
+            "description": "",
+            "recommendedActions": "",
+            "category": "",
+            "categories": [
+              ""
+            ],
+            "assignedTo": "",
+            "alertWebUrl": "",
+            "incidentWebUrl": "",
+            "actorDisplayName": "",
+            "threatDisplayName": "",
+            "threatFamilyName": "",
+            "mitreTechniques": [],
+            "createdDateTime": "",
+            "lastUpdateDateTime": "",
+            "resolvedDateTime": "",
+            "firstActivityDateTime": "",
+            "lastActivityDateTime": "",
+            "systemTags": [],
+            "alertPolicyId": "",
+            "investigationState": "",
+            "comments": [
+              {
+                "comment": "",
+                "createdByDisplayName": "",
+                "createdDateTime": ""
+              }
+            ],
+            "customDetails": {},
+            "evidence": [
+              {
+                "@odata.type": "",
+                "createdDateTime": "",
+                "verdict": "",
+                "remediationStatus": "",
+                "remediationStatusDetails": "",
+                "roles": [],
+                "detailedRoles": [
+                  ""
+                ],
+                "tags": [],
+                "firstSeenDateTime": "",
+                "mdeDeviceId": "",
+                "azureAdDeviceId": "",
+                "deviceDnsName": "",
+                "hostName": "",
+                "ntDomain": "",
+                "dnsDomain": "",
+                "osPlatform": "",
+                "osBuild": 0,
+                "version": "",
+                "healthStatus": "",
+                "riskScore": "",
+                "rbacGroupId": 0,
+                "rbacGroupName": "",
+                "onboardingStatus": "",
+                "defenderAvStatus": "",
+                "lastIpAddress": "",
+                "lastExternalIpAddress": "",
+                "ipInterfaces": [
+                  ""
+                ],
+                "vmMetadata": "",
+                "loggedOnUsers": [],
+                "resourceAccessEvents": []
+              }
+            ],
+            "additionalData": {}
+          }
+        ]
+      }
     },
     {
       "title": "List Incident Choices",
@@ -670,6 +1319,9 @@
       "annotation": "list_incident_choices",
       "parameters": [],
       "open": false,
+      "output_schema": [
+        ""
+      ],
       "visible": false
     },
     {
@@ -680,6 +1332,9 @@
       "annotation": "list_alert_choices",
       "parameters": [],
       "open": false,
+      "output_schema": [
+        ""
+      ],
       "visible": false
     },
     {
@@ -690,6 +1345,9 @@
       "annotation": "list_assignable_users",
       "parameters": [],
       "open": false,
+      "output_schema": [
+        ""
+      ],
       "visible": false
     }
   ],

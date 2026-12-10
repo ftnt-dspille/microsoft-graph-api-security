@@ -139,6 +139,34 @@ def _parameters(op: str, inp: type) -> list[dict[str, Any]]:
     return params
 
 
+#: Sanitised live-capture responses, one per operation (mocks/<name>.json). Their
+#: structure is turned into each operation's output_schema so the FortiSOAR field
+#: picker can map a step's result; keeping them here means the schema never drifts
+#: from the recorded response the tests run against.
+MOCKS = REPO / "mocks" / "microsoft_graph_api_security"
+
+
+def _schema_skeleton(value: Any) -> Any:
+    """A response sample reduced to its shape: scalars blanked by type, one sample
+    element kept per array. This is the output_schema format the field picker reads."""
+    if isinstance(value, dict):
+        return {k: _schema_skeleton(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_schema_skeleton(value[0])] if value else []
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, (int, float)):
+        return 0
+    return ""
+
+
+def _output_schema(op: str) -> Any | None:
+    mock = MOCKS / (op + ".json")
+    if not mock.exists():
+        return None
+    return _schema_skeleton(json.loads(mock.read_text()))
+
+
 def build_operations() -> list[dict[str, Any]]:
     ops = []
     for op, (inp, _out) in OPERATION_MODELS.items():
@@ -154,6 +182,9 @@ def build_operations() -> list[dict[str, Any]]:
             "parameters": _parameters(op, inp),
             "open": False,
         }
+        schema = _output_schema(op)
+        if schema is not None:
+            entry["output_schema"] = schema
         if op in HIDDEN:
             entry["visible"] = False
         ops.append(entry)
