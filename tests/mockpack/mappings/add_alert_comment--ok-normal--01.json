@@ -1,0 +1,409 @@
+{
+  "name": "add_alert_comment ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/alerts_v2/ID60fe685974f434/comments"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://graph.microsoft.com",
+      "request-id": "3872f239-9980-5aa3-9761-6d6f92dc94be",
+      "client-request-id": "3872f239-9980-5aa3-9761-6d6f92dc94be",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('ID60fe685974f434')/comments",
+      "value": [
+        {
+          "comment": "Defender incident 1 ('EICAR_Test_File' malware was prevented): response REJECTED at approval. The incident was left open; no IPs were blocked and no sessions were revoked. See SOAR alert /api/3/alerts/5d0df726-bebe-5c65-8d9f-3da0773670bc.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T01:04:30.8258965Z"
+        },
+        {
+          "comment": "Compromised-user response REJECTED at approval: sessions for user-555fe1b4@example.com were NOT revoked and 198.51.100.7 was NOT blocked. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T00:07:11.9488241Z"
+        },
+        {
+          "comment": "Defender incident 1 ('EICAR_Test_File' malware was prevented): response REJECTED at approval. The incident was left open; no IPs were blocked and no sessions were revoked. See SOAR alert /api/3/alerts/d472f4bd-2eb1-5a93-af61-a527d95aa6dd.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T00:05:08.5730836Z"
+        },
+        {
+          "comment": "FortiSOAR live check: Defender v2 sample reject-branch comment step (repointed from microsoft-graph-v2).",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T16:33:12.396714Z"
+        },
+        {
+          "comment": "Acknowledged in FortiSOAR by user-5c23d7ce@example.com; the alert was moved to InProgress and an evidence hunt follows.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T01:05:43.1835677Z"
+        },
+        {
+          "comment": "Acknowledged in FortiSOAR by user-5c23d7ce@example.com; the alert was moved to InProgress and an evidence hunt follows.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T01:05:30.9695926Z"
+        },
+        {
+          "comment": "Acknowledged in FortiSOAR by user-5c23d7ce@example.com; the alert was moved to InProgress and an evidence hunt follows.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T01:05:19.0976567Z"
+        },
+        {
+          "comment": "Live harness probe",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T01:03:09.9204815Z"
+        },
+        {
+          "comment": "Live harness probe",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T01:02:34.6344018Z"
+        },
+        {
+          "comment": "Compromised-user response (approved): revoked all active sessions for user-7f25c60d@example.com (risk level high) and blocked 198.51.100.7 by appending it to the Conditional Access IP named location \"Lab blocked ranges\".",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:51:15.9450902Z"
+        },
+        {
+          "comment": "Compromised-user response (approved): revoked all active sessions for user-7f25c60d@example.com (risk level high) and blocked 198.51.100.7 by appending it to the Conditional Access IP named location \"Lab blocked ranges\".",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:51:14.2938015Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved, partial): deleted 0 message(s) matching \"FS-GM-BR 20261128-192753 partial\"; 2 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:51:13.3487916Z"
+        },
+        {
+          "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-LIVE 20261130-210314 reject\" was deleted. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T21:12:08.3025633Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-LIVE 20261130-210314 approve\"; 0 deletions failed.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T21:10:17.5345349Z"
+        },
+        {
+          "comment": "Live harness probe",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T20:01:07.8040607Z"
+        },
+        {
+          "comment": "Live harness probe",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:56:40.6847757Z"
+        },
+        {
+          "comment": "Live harness probe",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:55:02.5162695Z"
+        },
+        {
+          "comment": "Compromised-user response REJECTED at approval: sessions for user-5c23d7ce@example.com were NOT revoked and 198.51.100.8 was NOT blocked. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:37:57.8264854Z"
+        },
+        {
+          "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-5c23d7ce@example.com (risk level high). 198.51.100.9 was NOT blocked - no IP named location named \"fsr-live-missing-location\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:37:43.3715979Z"
+        },
+        {
+          "comment": "Compromised-user response (approved): revoked all active sessions for user-5c23d7ce@example.com (risk level high) and blocked 198.51.100.7 by appending it to the Conditional Access IP named location \"fsr-live-scratch-location\".",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:37:23.7165477Z"
+        },
+        {
+          "comment": "Compromised-user response REJECTED at approval: sessions for user-5c23d7ce@example.com were NOT revoked and 198.51.100.8 was NOT blocked. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:30:53.6013954Z"
+        },
+        {
+          "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-5c23d7ce@example.com (risk level high). 198.51.100.9 was NOT blocked - no IP named location named \"fsr-live-missing-location\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:30:39.2925776Z"
+        },
+        {
+          "comment": "Compromised-user response (approved): revoked all active sessions for user-5c23d7ce@example.com (risk level high) and blocked 198.51.100.7 by appending it to the Conditional Access IP named location \"fsr-live-scratch-location\".",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:30:21.4996053Z"
+        },
+        {
+          "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-LIVE 20261130-124529 reject\" was deleted. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T12:52:20.3479609Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-LIVE 20261130-124529 approve\"; 0 deletions failed.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T12:50:32.1915881Z"
+        },
+        {
+          "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-LIVE 20261129-185817 reject\" was deleted. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T12:44:23.7867823Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-LIVE 20261129-185817 approve\"; 0 deletions failed.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T12:42:27.7479157Z"
+        },
+        {
+          "comment": "Compromised-user response REJECTED at approval: sessions for user-5c23d7ce@example.com were NOT revoked and 198.51.100.8 was NOT blocked. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:27:20.7351251Z"
+        },
+        {
+          "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-5c23d7ce@example.com (risk level high). 198.51.100.9 was NOT blocked - no IP named location named \"fsr-live-missing-location\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:27:03.3016017Z"
+        },
+        {
+          "comment": "Compromised-user response (approved): revoked all active sessions for user-5c23d7ce@example.com (risk level high) and blocked 198.51.100.7 by appending it to the Conditional Access IP named location \"fsr-live-scratch-location\".",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:26:45.2501004Z"
+        },
+        {
+          "comment": "Compromised-user response REJECTED at approval: sessions for user-5c23d7ce@example.com were NOT revoked and 198.51.100.8 was NOT blocked. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:21:43.0302982Z"
+        },
+        {
+          "comment": "Compromised-user response (approved): revoked all active sessions for user-5c23d7ce@example.com (risk level high) and blocked 198.51.100.7 by appending it to the Conditional Access IP named location \"fsr-live-scratch-location\".",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:11:16.4726071Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"FS-GM-LIVE 20261129-185817 partial\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:09:17.8575818Z"
+        },
+        {
+          "comment": "Live harness probe",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:06:39.3484149Z"
+        },
+        {
+          "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-LIVE 20261129-185817 reject\" was deleted. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:05:48.6259768Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-LIVE 20261129-185817 approve\"; 0 deletions failed.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:04:01.1682316Z"
+        },
+        {
+          "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-5c23d7ce@example.com (risk level high). 198.51.100.9 was NOT blocked - no IP named location named \"fsr-live-missing-location\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T18:58:26.1584693Z"
+        },
+        {
+          "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-LIVE 20261129-184934 reject\" was deleted. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T18:57:25.3250711Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-LIVE 20261129-184934 approve\"; 0 deletions failed.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T18:55:36.7575558Z"
+        },
+        {
+          "comment": "Live harness probe",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T18:54:21.7429108Z"
+        },
+        {
+          "comment": "Compromised-user response REJECTED at approval: sessions for user-5c23d7ce@example.com were NOT revoked and 198.51.100.8 was NOT blocked. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T18:47:19.8436514Z"
+        },
+        {
+          "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-5c23d7ce@example.com (risk level high). 198.51.100.7 was NOT blocked - no IP named location named \"No Such Named Location Lab\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T14:42:08.6487734Z"
+        },
+        {
+          "comment": "Compromised-user response REJECTED at approval: sessions for user-5c23d7ce@example.com were NOT revoked and 198.51.100.7 was NOT blocked. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T14:41:25.5517364Z"
+        },
+        {
+          "comment": "Compromised-user response (approved): revoked all active sessions for user-5c23d7ce@example.com (risk level high) and blocked 198.51.100.7 by appending it to the Conditional Access IP named location \"Lab blocked ranges\".",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T14:41:06.1272799Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"FS-GM-BR 20261128-194057 partial\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:46:05.5349913Z"
+        },
+        {
+          "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-BR 20261128-194057 reject\" was deleted. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:42:50.6148127Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-BR 20261128-194057 approve\"; 0 deletions failed.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:42:18.5358513Z"
+        },
+        {
+          "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-BR 20261128-192753 reject\" was deleted. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:30:22.3246684Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-BR 20261128-192753 approve\"; 0 deletions failed.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:29:50.7900472Z"
+        },
+        {
+          "comment": "Live sweep 4.0.1 probe",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:19:26.7390034Z"
+        },
+        {
+          "comment": "Live sweep 4.0.1 probe",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T19:14:05.9582498Z"
+        },
+        {
+          "comment": "Compromised-user response (approved): revoked all active sessions for user-7f25c60d@example.com (risk level high) and blocked 198.51.100.7 by appending it to the Conditional Access IP named location \"fsr-probe-respond-7725a909\".",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T17:27:21.5664926Z"
+        },
+        {
+          "comment": "Compromised-user response REJECTED at approval: sessions for user-7f25c60d@example.com were NOT revoked and 198.51.100.7 was NOT blocked. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T17:20:51.8507007Z"
+        },
+        {
+          "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-7f25c60d@example.com (risk level high). 198.51.100.7 was NOT blocked - no IP named location named \"fsr-no-such-location-7c1e\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T17:20:33.0369972Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"SCRATCH-PURGE-PARTIAL-1795886395\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T17:20:12.5056799Z"
+        },
+        {
+          "comment": "Compromised-user response (approved): revoked all active sessions for user-7f25c60d@example.com (risk level high) and blocked 198.51.100.7 by appending it to the Conditional Access IP named location \"fsr-probe-respond-1136dfaf\".",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T17:20:01.8384145Z"
+        },
+        {
+          "comment": "Phishing mail purge REJECTED at approval: no mail matching \"SCRATCH-PURGE-REJECT-1795886362\" was deleted. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T17:19:43.4900815Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"SCRATCH-PURGE-APPROVE-1795886335\"; 0 deletions failed.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T17:19:11.8628207Z"
+        },
+        {
+          "comment": "Live verification of add_alert_comment on 4.0.0",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T16:51:39.7758977Z"
+        },
+        {
+          "comment": "Lab verification comment (connector 4.0.0)",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T16:50:40.8503818Z"
+        },
+        {
+          "comment": "Phishing mail purge REJECTED at approval: no mail matching \"SCRATCH-PURGE-REJ-133449\" was deleted. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T13:36:17.4200802Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"SCRATCH-PURGE-RACE-133449\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T13:35:56.3252894Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"SCRATCH-PURGE-OK-133449\" across 2 matched message(s); 0 deletions failed.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T13:35:31.85726Z"
+        },
+        {
+          "comment": "Compromised-user response REJECTED at approval: sessions for user-5c23d7ce@example.com were NOT revoked and 198.51.100.7 was NOT blocked. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T13:35:07.6108265Z"
+        },
+        {
+          "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-5c23d7ce@example.com (risk level high). 198.51.100.7 was NOT blocked - no IP named location named \"Scratch missing location\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T13:34:57.2378705Z"
+        },
+        {
+          "comment": "Compromised-user response (approved): revoked all active sessions for user-5c23d7ce@example.com (risk level high) and blocked 198.51.100.7 by appending it to the Conditional Access IP named location \"Lab blocked ranges\".",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T13:34:11.9752007Z"
+        },
+        {
+          "comment": "Defender incident 1 ('EICAR_Test_File' malware was prevented): response REJECTED at approval. The incident was left open; no IPs were blocked and no sessions were revoked. See SOAR alert /api/3/alerts/21884a18-691d-5b0f-ac38-4031873c3b95.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T13:12:44.1343905Z"
+        },
+        {
+          "comment": "Defender incident 1 ('EICAR_Test_File' malware was prevented): response REJECTED at approval. The incident was left open; no IPs were blocked and no sessions were revoked. See SOAR alert /api/3/alerts/ad9d6293-d79a-5b5f-bb42-c1b65246f53e.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T13:09:23.2730521Z"
+        },
+        {
+          "comment": "Defender incident 1 ('EICAR_Test_File' malware was prevented): response REJECTED at approval. The incident was left open; no IPs were blocked and no sessions were revoked. See SOAR alert /api/3/alerts/befaf74d-50a9-504f-8069-fe2342cfb357.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T20:14:01.6488339Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"Your password expires today - verify now\" across 2 matched message(s); 0 deletions failed.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T22:38:38.6085935Z"
+        },
+        {
+          "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"Your password expires today - verify now\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T22:36:08.8607326Z"
+        },
+        {
+          "comment": "Phishing mail purge REJECTED at approval: no mail matching \"Your password expires today - verify now\" was deleted. The report stays with the analyst for follow-up.",
+          "createdByDisplayName": "person-29717e7e",
+          "createdDateTime": "1970-01-01T22:35:07.2253619Z"
+        },
+        {
+          "comment": "mockpack recording",
+          "createdByDisplayName": "person-47768dee",
+          "createdDateTime": "1970-01-01T13:46:25.9215953Z"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_alert_comment",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.type\":\"microsoft.graph.security.alertComment\",\"comment\":\"mockpack recording\"}"
+      }
+    }
+  },
+  "scenarioName": "add_alert_comment--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

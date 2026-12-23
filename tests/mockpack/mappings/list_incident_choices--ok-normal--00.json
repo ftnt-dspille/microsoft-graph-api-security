@@ -1,0 +1,112 @@
+{
+  "name": "list_incident_choices ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "ce93adc3-a074-59f8-a276-57290924c4ea"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_incident_choices",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 1797613260.390358,
+          "refresh_token": null
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "Admin confirmed user compromised involving one user [49]",
+          "'EICAR_Test_File' malware was prevented [1]",
+          "Admin confirmed user compromised involving one user [48]",
+          "Admin Submission Result Completed [47]",
+          "Admin Submission Result Completed [46]",
+          "Admin Submission Result Completed [44]",
+          "Admin Submission Result Completed [45]",
+          "Admin Submission Result Completed [43]",
+          "Admin confirmed user compromised involving one user [42]",
+          "Admin confirmed user compromised involving one user [41]",
+          "Admin Submission Result Completed involving one user [40]",
+          "Admin Submission Result Completed [39]",
+          "Admin Submission Result Completed involving one user [38]",
+          "Admin confirmed user compromised involving one user [37]",
+          "Admin confirmed user compromised involving one user [36]",
+          "Admin confirmed user compromised involving one user [35]",
+          "Admin confirmed user compromised involving one user [34]",
+          "Admin confirmed user compromised involving one user [33]",
+          "Admin confirmed user compromised involving one user [32]",
+          "Sentinel example: failed sign-ins from a placeholder address [26]",
+          "Sentinel example: failed sign-ins from a placeholder address [27]",
+          "Sentinel example: failed sign-ins from a placeholder address [28]",
+          "Sentinel example: failed sign-ins from a placeholder address [29]",
+          "Sentinel example: failed sign-ins from a placeholder address [30]",
+          "Sentinel example: failed sign-ins from a placeholder address [31]",
+          "Sentinel example: failed sign-ins from a placeholder address [17]",
+          "Sentinel example: failed sign-ins from a placeholder address [18]",
+          "Sentinel example: failed sign-ins from a placeholder address [20]",
+          "Sentinel example: failed sign-ins from a placeholder address [21]",
+          "Sentinel example: failed sign-ins from a placeholder address [23]",
+          "Sentinel example: failed sign-ins from a placeholder address [25]",
+          "Admin confirmed user compromised involving one user [24]",
+          "Admin confirmed user compromised involving one user [22]",
+          "Admin confirmed user compromised involving one user [19]",
+          "Admin confirmed user compromised involving one user [16]",
+          "Admin confirmed user compromised involving one user [15]",
+          "Admin confirmed user compromised involving one user [14]",
+          "Admin confirmed user compromised involving one user [13]",
+          "Admin confirmed user compromised involving one user [12]",
+          "Admin confirmed user compromised involving one user [11]",
+          "Admin confirmed user compromised involving one user [10]",
+          "Admin confirmed user compromised involving one user [7]",
+          "Admin confirmed user compromised involving one user [9]",
+          "Admin confirmed user compromised involving one user [8]",
+          "Admin confirmed user compromised involving one user [6]",
+          "Admin confirmed user compromised involving one user [5]",
+          "Admin confirmed user compromised involving one user [4]",
+          "Admin confirmed user compromised involving one user [2]",
+          "Admin confirmed user compromised involving one user [3]"
+        ],
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_incident_choices--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

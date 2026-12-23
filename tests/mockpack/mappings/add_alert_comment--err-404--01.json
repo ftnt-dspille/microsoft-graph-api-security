@@ -1,0 +1,48 @@
+{
+  "name": "add_alert_comment err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/alerts_v2/f75f9ed1-10d2-5e5c-beaf-11ce0c69ea20_1/comments"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "a22d86a2-422d-51c1-8bd8-62c523974ca6",
+      "client-request-id": "a22d86a2-422d-51c1-8bd8-62c523974ca6"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ResourceNotFound",
+        "message": "Alert f75f9ed1-10d2-5e5c-beaf-11ce0c69ea20_1 was not found.",
+        "innerError": {
+          "date": "1970-01-01T16:01:09",
+          "request-id": "a22d86a2-422d-51c1-8bd8-62c523974ca6",
+          "client-request-id": "a22d86a2-422d-51c1-8bd8-62c523974ca6"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_alert_comment",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.type\": \"microsoft.graph.security.alertComment\", \"comment\": \"mockpack probe\"}"
+      }
+    }
+  },
+  "scenarioName": "add_alert_comment--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

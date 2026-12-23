@@ -1,0 +1,67 @@
+{
+  "name": "get_security_incidents err-403 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "e4f543e4-28d2-525f-8e78-44d83a289e7f"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_security_incidents",
+      "case": "err-403",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=feae39ad-7da2-523f-84c3-555920371530&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "feae39ad-7da2-523f-84c3-555920371530",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "expiresOn": 1797613273.1663811,
+          "refresh_token": null,
+          "accessToken": "REDACTED"
+        },
+        "params": {
+          "filter": "status eq 'resolved'"
+        },
+        "variant": "403",
+        "data_class": "tenant",
+        "note": "App registration without any application role: the API answers 403 and names the roles it needs",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Microsoft Graph Error | Status=403 | Code=Forbidden | Message=Missing application roles. API required roles: SecurityIncident.Read.All,SecurityIncident.ReadWrite.All, application roles: ."
+        }
+      }
+    }
+  },
+  "scenarioName": "get_security_incidents--err-403",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

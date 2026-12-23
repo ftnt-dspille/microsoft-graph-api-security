@@ -1,0 +1,48 @@
+{
+  "name": "update_security_incident err-403 step 3",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/security/incidents/1"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "824c135d-6b86-50c9-aee4-42288c312896",
+      "client-request-id": "824c135d-6b86-50c9-aee4-42288c312896"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Forbidden",
+        "message": "Missing application roles. API required roles: SecurityIncident.ReadWrite.All, application roles: .",
+        "innerError": {
+          "date": "1970-01-01T16:01:17",
+          "request-id": "824c135d-6b86-50c9-aee4-42288c312896",
+          "client-request-id": "824c135d-6b86-50c9-aee4-42288c312896"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_security_incident",
+      "case": "err-403",
+      "step": 3,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"status\": \"resolved\"}"
+      }
+    }
+  },
+  "scenarioName": "update_security_incident--err-403",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

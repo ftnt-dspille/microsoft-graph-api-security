@@ -1,0 +1,54 @@
+{
+  "name": "execute_api_request err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/incidents",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "bogus"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "5432bcb9-d3ad-52b3-914d-c6113faa1f26",
+      "client-request-id": "5432bcb9-d3ad-52b3-914d-c6113faa1f26"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "BadRequest",
+        "message": "Invalid filter clause: Could not find a property named 'bogus' on type 'microsoft.graph.security.incident'.",
+        "innerError": {
+          "date": "1970-01-01T16:01:12",
+          "request-id": "5432bcb9-d3ad-52b3-914d-c6113faa1f26",
+          "client-request-id": "5432bcb9-d3ad-52b3-914d-c6113faa1f26"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "bogus"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

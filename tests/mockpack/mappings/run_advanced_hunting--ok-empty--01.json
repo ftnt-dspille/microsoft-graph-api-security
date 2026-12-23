@@ -1,0 +1,101 @@
+{
+  "name": "run_advanced_hunting ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/runHuntingQuery"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://graph.microsoft.com",
+      "request-id": "34dbbe57-d195-5e8b-88e2-915e4ea251da",
+      "client-request-id": "34dbbe57-d195-5e8b-88e2-915e4ea251da",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#microsoft.graph.security.huntingQueryResults",
+      "schema": [
+        {
+          "name": "Timestamp",
+          "type": "DateTime"
+        },
+        {
+          "name": "AlertId",
+          "type": "String"
+        },
+        {
+          "name": "Title",
+          "type": "String"
+        },
+        {
+          "name": "Category",
+          "type": "String"
+        },
+        {
+          "name": "Severity",
+          "type": "String"
+        },
+        {
+          "name": "ServiceSource",
+          "type": "String"
+        },
+        {
+          "name": "DetectionSource",
+          "type": "String"
+        },
+        {
+          "name": "AttackTechniques",
+          "type": "String"
+        },
+        {
+          "name": "SentinelWorkspaceIds",
+          "type": "String"
+        },
+        {
+          "name": "TenantId",
+          "type": "String"
+        },
+        {
+          "name": "Type",
+          "type": "String"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "String"
+        },
+        {
+          "name": "MachineGroup",
+          "type": "String"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "DateTime"
+        }
+      ],
+      "results": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "run_advanced_hunting",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"Query\": \"AlertInfo | where Title == 'mockpack-no-such-title' | take 1\"}"
+      }
+    }
+  },
+  "scenarioName": "run_advanced_hunting--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

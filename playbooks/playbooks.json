@@ -9,7 +9,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Graph Security v2 - 4.0.5",
+      "name": "Sample - Microsoft Graph Security v2 - 4.0.6",
       "description": "Sample playbooks for the \"Microsoft Graph Security\" connector. Clone them into your own collection before editing: the sample collection is replaced on a connector upgrade or delete.",
       "visible": true,
       "image": null,
@@ -140,7 +140,7 @@
                   "expandAlerts": true
                 },
                 "mock_result": "{\n  \"operation\": \"get_security_incident\",\n  \"data\": {\n    \"id\": \"1\",\n    \"displayName\": \"Sample incident\",\n    \"status\": \"inProgress\",\n    \"assignedTo\": \"soc-analyst\",\n    \"severity\": \"informational\",\n    \"classification\": \"unknown\",\n    \"determination\": \"unknown\",\n    \"alerts\": [\n      {\n        \"id\": \"00000000-0000-0000-0000-000000000000_1\",\n        \"title\": \"'EICAR_Test_File' malware was prevented\",\n        \"status\": \"inProgress\",\n        \"severity\": \"informational\",\n        \"classification\": null\n      }\n    ]\n  }\n}",
-                "version": "4.0.5",
+                "version": "4.0.6",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Get Security Incident",
                 "step_variables": [],
@@ -235,7 +235,7 @@
                   "assignedTo": "{{ vars.analyst }}"
                 },
                 "mock_result": "{\n  \"operation\": \"update_security_incident\",\n  \"data\": {\n    \"id\": \"1\",\n    \"status\": \"inProgress\",\n    \"assignedTo\": \"soc-analyst\"\n  }\n}",
-                "version": "4.0.5",
+                "version": "4.0.6",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Update Security Incident",
                 "step_variables": [],
@@ -261,7 +261,7 @@
                   "query": "{{ vars.hunt_query }}"
                 },
                 "mock_result": "{\n  \"operation\": \"run_advanced_hunting\",\n  \"data\": {\n    \"schema\": [\n      {\n        \"name\": \"AlertId\",\n        \"type\": \"String\"\n      },\n      {\n        \"name\": \"Title\",\n        \"type\": \"String\"\n      }\n    ],\n    \"results\": [\n      {\n        \"AlertId\": \"00000000-0000-0000-0000-000000000000_1\",\n        \"Title\": \"'EICAR_Test_File' malware was prevented\"\n      }\n    ]\n  }\n}",
-                "version": "4.0.5",
+                "version": "4.0.6",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Run Advanced Hunting Query",
                 "step_variables": [],
@@ -355,7 +355,7 @@
                   "status": "In Progress"
                 },
                 "mock_result": "{\n  \"operation\": \"update_security_alert\",\n  \"data\": {\n    \"id\": \"00000000-0000-0000-0000-000000000000_1\",\n    \"status\": \"inProgress\"\n  }\n}",
-                "version": "4.0.5",
+                "version": "4.0.6",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Update Security Alert",
                 "step_variables": [],
@@ -864,7 +864,7 @@
                   "alertID": "{{ vars.input.params.alert_id }}"
                 },
                 "mock_result": "{\n  \"operation\": \"get_security_alert\",\n  \"data\": {\n    \"id\": \"00000000-0000-0000-0000-000000000000_1\",\n    \"providerAlertId\": \"7a77bec7-4bd5-474d-8f8d-62d38cf47edb_1\",\n    \"incidentId\": \"1\",\n    \"status\": \"new\",\n    \"severity\": \"high\",\n    \"title\": \"'EICAR_Test_File' malware was prevented\",\n    \"category\": \"Malware\",\n    \"serviceSource\": \"microsoftDefenderForEndpoint\",\n    \"detectionSource\": \"antivirus\",\n    \"evidence\": [\n      {\n        \"@odata.type\": \"#microsoft.graph.security.deviceEvidence\",\n        \"verdict\": \"suspicious\",\n        \"remediationStatus\": \"active\",\n        \"deviceDnsName\": \"host01.contoso.example\",\n        \"mdeDeviceId\": \"0123456789abcdef0123456789abcdef01234567\"\n      },\n      {\n        \"@odata.type\": \"#microsoft.graph.security.fileEvidence\",\n        \"verdict\": \"malicious\",\n        \"remediationStatus\": \"prevented\",\n        \"fileDetails\": {\n          \"sha1\": \"3395856ce81f2b7382dee72602f798b642f14140\",\n          \"sha256\": \"275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f\",\n          \"fileName\": \"eicar_test.txt\"\n        }\n      }\n    ]\n  }\n}",
-                "version": "4.0.5",
+                "version": "4.0.6",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Get Security Alert",
                 "step_variables": [],
@@ -959,7 +959,7 @@
                   "assignedTo": "{{ vars.analyst }}"
                 },
                 "mock_result": "{\n  \"operation\": \"update_security_alert\",\n  \"data\": {\n    \"id\": \"00000000-0000-0000-0000-000000000000_1\",\n    \"status\": \"inProgress\",\n    \"assignedTo\": \"soc-analyst\"\n  }\n}",
-                "version": "4.0.5",
+                "version": "4.0.6",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Update Security Alert",
                 "step_variables": [],
@@ -986,7 +986,7 @@
                   "comment": "Acknowledged in FortiSOAR by {{ vars.analyst }}; the alert was moved to InProgress and an evidence hunt follows."
                 },
                 "mock_result": "{\n  \"operation\": \"add_alert_comment\",\n  \"data\": {\n    \"value\": [\n      {\n        \"comment\": \"Acknowledged in FortiSOAR by soc-analyst; the alert was moved to InProgress and an evidence hunt follows.\",\n        \"createdByDisplayName\": \"API Action\",\n        \"createdDateTime\": \"2026-01-15T00:00:00.0000000Z\"\n      }\n    ]\n  }\n}",
-                "version": "4.0.5",
+                "version": "4.0.6",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Add Alert Comment",
                 "step_variables": [],
@@ -1012,7 +1012,7 @@
                   "query": "{{ vars.hunt_query }}"
                 },
                 "mock_result": "{\n  \"operation\": \"run_advanced_hunting\",\n  \"data\": {\n    \"schema\": [\n      {\n        \"name\": \"AlertId\",\n        \"type\": \"String\"\n      },\n      {\n        \"name\": \"Title\",\n        \"type\": \"String\"\n      }\n    ],\n    \"results\": [\n      {\n        \"AlertId\": \"00000000-0000-0000-0000-000000000000_1\",\n        \"Title\": \"'EICAR_Test_File' malware was prevented\"\n      }\n    ]\n  }\n}",
-                "version": "4.0.5",
+                "version": "4.0.6",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Run Advanced Hunting Query",
                 "step_variables": [],
@@ -1473,7 +1473,7 @@
     },
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Graph API Security v2 Ingestion - 4.0.5",
+      "name": "Sample - Microsoft Graph API Security v2 Ingestion - 4.0.6",
       "description": "Data ingestion playbooks for Microsoft Graph API Security v2. Generated by fsr_playbooks.ingestion_template; clone before customising.",
       "visible": true,
       "image": null,
@@ -1842,7 +1842,7 @@
                   "getAllRecords": true
                 },
                 "mock_result": "{\n  \"operation\": \"get_security_alerts\",\n  \"data\": {\n    \"@odata.context\": \"https://graph.microsoft.com/v1.0/$metadata#Collection(alert)\",\n    \"value\": [\n      {\n        \"id\": \"00000000-0000-0000-0000-000000000001\",\n        \"title\": \"Sample alert (preview)\",\n        \"severity\": \"medium\",\n        \"status\": \"new\",\n        \"serviceSource\": \"microsoftDefenderForEndpoint\",\n        \"category\": \"Sample\",\n        \"createdDateTime\": \"2026-01-01T00:00:00Z\",\n        \"lastUpdateDateTime\": \"2026-01-01T00:00:00Z\",\n        \"description\": \"Representative alert for the Data Mapping preview.\"\n      }\n    ]\n  }\n}",
-                "version": "4.0.5",
+                "version": "4.0.6",
                 "name": "Microsoft Graph API Security v2",
                 "operationTitle": "Get Security Alerts",
                 "step_variables": [],

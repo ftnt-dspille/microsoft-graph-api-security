@@ -1,4 +1,4 @@
-# Sample playbooks for the microsoft-graph-api-security-v2 connector (4.0.5).
+# Sample playbooks for the microsoft-graph-api-security-v2 connector (4.0.6).
 #
 # The YAML is the source of truth; playbooks/build.py compiles it with fsrpb
 # into playbooks.json. Every connector step carries a mock_result (a sanitised
@@ -23,7 +23,7 @@
 # permissions SecurityIncident.ReadWrite.All, SecurityAlert.ReadWrite.All and
 # ThreatHunting.Read.All (admin consent).
 
-collection: Sample - Microsoft Graph Security v2 - 4.0.5
+collection: Sample - Microsoft Graph Security v2 - 4.0.6
 description: >-
   Sample playbooks for the "Microsoft Graph Security" connector. Clone them into
   your own collection before editing: the sample collection is replaced on a

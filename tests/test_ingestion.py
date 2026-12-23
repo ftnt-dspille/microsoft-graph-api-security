@@ -21,7 +21,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "playbooks"))
 
 CONNECTOR = "microsoft-graph-api-security-v2"
-INGEST_COLLECTION = "Sample - Microsoft Graph API Security v2 Ingestion - 4.0.5"
+INGEST_COLLECTION = "Sample - Microsoft Graph API Security v2 Ingestion - 4.0.6"
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 INIT = ">> Microsoft Graph API Security v2 > Init Macros"
 FETCH = "> Microsoft Graph API Security v2 > Fetch"

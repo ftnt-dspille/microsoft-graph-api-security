@@ -1,0 +1,125 @@
+{
+  "name": "run_advanced_hunting ok-empty step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "997c35df-6ef9-5092-8c49-07b7177d0b21"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "run_advanced_hunting",
+      "case": "ok-empty",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 1797613269.2039008,
+          "refresh_token": null
+        },
+        "params": {
+          "query": "AlertInfo | where Title == 'mockpack-no-such-title' | take 1"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Read-only query sent as POST",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#microsoft.graph.security.huntingQueryResults",
+          "schema": [
+            {
+              "name": "Timestamp",
+              "type": "DateTime"
+            },
+            {
+              "name": "AlertId",
+              "type": "String"
+            },
+            {
+              "name": "Title",
+              "type": "String"
+            },
+            {
+              "name": "Category",
+              "type": "String"
+            },
+            {
+              "name": "Severity",
+              "type": "String"
+            },
+            {
+              "name": "ServiceSource",
+              "type": "String"
+            },
+            {
+              "name": "DetectionSource",
+              "type": "String"
+            },
+            {
+              "name": "AttackTechniques",
+              "type": "String"
+            },
+            {
+              "name": "SentinelWorkspaceIds",
+              "type": "String"
+            },
+            {
+              "name": "TenantId",
+              "type": "String"
+            },
+            {
+              "name": "Type",
+              "type": "String"
+            },
+            {
+              "name": "SourceSystem",
+              "type": "String"
+            },
+            {
+              "name": "MachineGroup",
+              "type": "String"
+            },
+            {
+              "name": "TimeGenerated",
+              "type": "DateTime"
+            }
+          ],
+          "results": []
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "run_advanced_hunting--ok-empty",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

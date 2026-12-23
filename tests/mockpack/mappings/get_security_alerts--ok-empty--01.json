@@ -1,0 +1,48 @@
+{
+  "name": "get_security_alerts ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/alerts_v2",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "status eq 'new' and severity eq 'high'"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "b0d74a00-27ee-52df-ba7c-d94647b6a22a",
+      "client-request-id": "b0d74a00-27ee-52df-ba7c-d94647b6a22a",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_security_alerts",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "status eq 'new' and severity eq 'high'"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_security_alerts--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

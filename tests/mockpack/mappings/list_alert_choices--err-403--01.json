@@ -1,0 +1,54 @@
+{
+  "name": "list_alert_choices err-403 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/alerts_v2",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "50"
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "1ab24774-a0d2-51e1-bd48-d1685c6c8e36",
+      "client-request-id": "1ab24774-a0d2-51e1-bd48-d1685c6c8e36"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Forbidden",
+        "message": "Missing application roles. API required roles: SecurityAlert.Read.All,SecurityAlert.ReadWrite.All,SecurityIncident.Read.All,SecurityIncident.ReadWrite.All, application roles: .",
+        "innerError": {
+          "date": "1970-01-01T16:01:29",
+          "request-id": "1ab24774-a0d2-51e1-bd48-d1685c6c8e36",
+          "client-request-id": "1ab24774-a0d2-51e1-bd48-d1685c6c8e36"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_alert_choices",
+      "case": "err-403",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "50"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_alert_choices--err-403",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

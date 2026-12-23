@@ -1,0 +1,48 @@
+{
+  "name": "get_security_incidents ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/incidents",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "status eq 'redirected'"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "be3a39b3-e97c-579f-9e15-060c532032ff",
+      "client-request-id": "be3a39b3-e97c-579f-9e15-060c532032ff",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/incidents",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_security_incidents",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "status eq 'redirected'"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_security_incidents--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

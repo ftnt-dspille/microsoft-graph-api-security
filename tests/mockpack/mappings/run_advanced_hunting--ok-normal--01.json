@@ -1,0 +1,118 @@
+{
+  "name": "run_advanced_hunting ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/runHuntingQuery"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://graph.microsoft.com",
+      "request-id": "522f5d47-c196-5974-92e7-c06618cf774a",
+      "client-request-id": "522f5d47-c196-5974-92e7-c06618cf774a",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#microsoft.graph.security.huntingQueryResults",
+      "schema": [
+        {
+          "name": "Timestamp",
+          "type": "DateTime"
+        },
+        {
+          "name": "AlertId",
+          "type": "String"
+        },
+        {
+          "name": "Title",
+          "type": "String"
+        },
+        {
+          "name": "Category",
+          "type": "String"
+        },
+        {
+          "name": "Severity",
+          "type": "String"
+        },
+        {
+          "name": "ServiceSource",
+          "type": "String"
+        },
+        {
+          "name": "DetectionSource",
+          "type": "String"
+        },
+        {
+          "name": "AttackTechniques",
+          "type": "String"
+        },
+        {
+          "name": "SentinelWorkspaceIds",
+          "type": "String"
+        },
+        {
+          "name": "TenantId",
+          "type": "String"
+        },
+        {
+          "name": "Type",
+          "type": "String"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "String"
+        },
+        {
+          "name": "MachineGroup",
+          "type": "String"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "DateTime"
+        }
+      ],
+      "results": [
+        {
+          "Timestamp": "1970-01-01T15:49:18.2145357Z",
+          "AlertId": "ad92d59dafb3fe052dc836338556801b0a4d7c77be",
+          "Title": "Admin confirmed user compromised",
+          "Category": "Persistence",
+          "Severity": "High",
+          "ServiceSource": "AAD Identity Protection",
+          "DetectionSource": "AAD Identity Protection",
+          "AttackTechniques": "",
+          "SentinelWorkspaceIds": "",
+          "TenantId": "",
+          "Type": "AlertInfo",
+          "SourceSystem": "",
+          "MachineGroup": "",
+          "TimeGenerated": "1970-01-01T15:49:18.2145357Z"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "run_advanced_hunting",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"Query\": \"AlertInfo | take 1\"}"
+      }
+    }
+  },
+  "scenarioName": "run_advanced_hunting--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

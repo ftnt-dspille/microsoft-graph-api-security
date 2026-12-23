@@ -1,0 +1,20 @@
+# Permissions per operation: Microsoft Graph API Security v2
+
+Each row is derived from the requests this operation makes (recorded against a real tenant, see `tests/mockpack`) matched to Microsoft's published endpoint-to-permission map. Admin consent is required for application permissions.
+
+| Operation | Calls | Application permission (client credentials) | Delegated permission |
+|---|---|---|---|
+| Get Security Incidents (`get_security_incidents`) | `GET /security/incidents` | Application roles named by Microsoft in the recorded 403: SecurityIncident.Read.All, SecurityIncident.ReadWrite.All | n/a |
+| Get Security Incident (`get_security_incident`) | `GET /security/incidents/1` | Application roles named by Microsoft in the recorded 403: SecurityIncident.Read.All, SecurityIncident.ReadWrite.All | n/a |
+| Update Security Incident (`update_security_incident`) | `PATCH /security/incidents/1` | Application roles named by Microsoft in the recorded 403: SecurityIncident.ReadWrite.All | n/a |
+| Get Security Alerts (`get_security_alerts`) | `GET /security/alerts_v2` | Application roles named by Microsoft in the recorded 403: SecurityAlert.Read.All, SecurityAlert.ReadWrite.All, SecurityIncident.Read.All, SecurityIncident.ReadWrite.All | n/a |
+| Get Security Alert (`get_security_alert`) | `GET /security/alerts_v2/66e63e8f-13cc-59fe-be2d-4bfc8c8ad888_1` | Application roles named by Microsoft in the recorded 403: SecurityAlert.Read.All, SecurityAlert.ReadWrite.All, SecurityIncident.Read.All, SecurityIncident.ReadWrite.All | n/a |
+| Update Security Alert (`update_security_alert`) | `PATCH /security/alerts_v2/66e63e8f-13cc-59fe-be2d-4bfc8c8ad888_1` | Application roles named by Microsoft in the recorded 403: SecurityAlert.ReadWrite.All, SecurityIncident.ReadWrite.All | n/a |
+| Add Alert Comment (`add_alert_comment`) | n/a | Application roles named by Microsoft in the recorded 403: SecurityAlert.ReadWrite.All, SecurityIncident.ReadWrite.All | n/a |
+| Run Advanced Hunting Query (`run_advanced_hunting`) | `POST /security/runhuntingquery` | Application roles named by Microsoft in the recorded 403: ThreatHunting.Read.All | n/a |
+| Execute Graph API Request (`execute_api_request`) | `GET /security/alerts_v2` | Application roles named by Microsoft in the recorded 403: SecurityAlert.Read.All, SecurityAlert.ReadWrite.All, SecurityIncident.Read.All, SecurityIncident.ReadWrite.All | n/a |
+| List Incident Choices (`list_incident_choices`) | `GET /security/incidents` | Application roles named by Microsoft in the recorded 403: SecurityIncident.Read.All, SecurityIncident.ReadWrite.All | n/a |
+| List Alert Choices (`list_alert_choices`) | `GET /security/alerts_v2` | Application roles named by Microsoft in the recorded 403: SecurityAlert.Read.All, SecurityAlert.ReadWrite.All, SecurityIncident.Read.All, SecurityIncident.ReadWrite.All | n/a |
+| List Assignable Users (`list_assignable_users`) | `GET /users` | **User.ReadBasic.All**, **User.ReadWrite.All**, DeviceManagementApps.Read.All, DeviceManagementApps.ReadWrite.All, DeviceManagementConfiguration.Read.All, DeviceManagementConfiguration.ReadWrite.All, DeviceManagementManagedDevices.Read.All, DeviceManagementManagedDevices.ReadWrite.All, DeviceManagementServiceConfig.Read.All, DeviceManagementServiceConfig.ReadWrite.All, Directory.Read.All, Directory.ReadWrite.All, User.Read.All, User.ReadWrite.CrossCloud | **User.ReadBasic.All**, **User.ReadWrite.All**, DeviceManagementApps.Read.All, DeviceManagementApps.ReadWrite.All, DeviceManagementConfiguration.Read.All, DeviceManagementConfiguration.ReadWrite.All, DeviceManagementManagedDevices.Read.All, DeviceManagementManagedDevices.ReadWrite.All, DeviceManagementServiceConfig.Read.All, DeviceManagementServiceConfig.ReadWrite.All, Directory.Read.All, Directory.ReadWrite.All, User.Read.All |
+
+Bold permissions are the least privileged Microsoft lists for that call; any other permission listed beside it also works. Grant the narrowest set for the operations you use, then give admin consent.

@@ -1,0 +1,732 @@
+{
+  "name": "get_security_incident ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "ab17e1f8-2866-54a0-8445-755b19b3092d"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_security_incident",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 1797613254.219172,
+          "refresh_token": null
+        },
+        "params": {
+          "incidentID": "1"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/incidents(alerts())/$entity",
+          "id": "1",
+          "tenantId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "status": "resolved",
+          "incidentWebUrl": "https://security.microsoft.com/incident2/1/overview?tid=74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "redirectIncidentId": null,
+          "displayName": "person-011d67a4",
+          "createdDateTime": "1970-01-01T22:27:46.0866667Z",
+          "lastUpdateDateTime": "1970-01-01T15:49:38.11Z",
+          "assignedTo": "example",
+          "classification": "truePositive",
+          "determination": "unknown",
+          "severity": "informational",
+          "customTags": [
+            "fortisoar-endpoint-response"
+          ],
+          "systemTags": [
+            "Security Testing"
+          ],
+          "description": "Malware and unwanted software are undesirable applications that perform annoying, disruptive, or harmful actions on affected machines. Some of these undesirable applications can replicate and spread from one machine to another. Others are able to receive commands from remote attackers and perform queue-example associated with cyber attacks.\n\nThis detection might indicate that the malware was stopped from delivering its payload. However, it is prudent to check the machine for signs of infection.",
+          "lastModifiedBy": "System",
+          "resolvingComment": null,
+          "summary": null,
+          "priorityScore": 3,
+          "comments": [
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T01:07:42.5450762Z"
+            },
+            {
+              "comment": "Containment approved via FortiSOAR (SOAR alert /api/3/alerts/e8ecc3f6-77a3-53fb-9011-86146ec427a1): blocking 198.51.100.57 and revoking sessions for .",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T01:07:24.2640619Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: isolate finished Succeeded (machine action d7d41c67-93fb-5963-8c34-2a67f0f002a8).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T01:06:47.9466667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Succeeded (machine action 7b659d98-17fe-509f-a2b1-a37d5268a514).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T01:06:07.8566667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action 412ccab2-d99c-5670-a605-091aa7e025df).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T01:03:16.7366667Z"
+            },
+            {
+              "comment": "Containment approved via FortiSOAR (SOAR alert /api/3/alerts/fab22c9c-c18c-5a5c-bb93-e6908f3f9653): blocking 198.51.100.73 and revoking sessions for .",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T00:04:16.5607545Z"
+            },
+            {
+              "comment": "Containment approved via FortiSOAR (SOAR alert /api/3/alerts/908968b9-33a9-5e70-81dd-6d388e5f62fa): blocking 198.51.100.73 and revoking sessions for .",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T23:57:29.3313694Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: isolate finished Succeeded (machine action 234ed77a-79d7-57bc-939e-9dbc7243f342).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T23:51:57.1633333Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Succeeded (machine action 0e881af2-e170-5f22-a1f9-d91529876e9c).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T23:51:09.09Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action 0deb8020-24c4-5a05-a4af-221f2b7dc77f).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T23:50:26.46Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T23:45:19.6398831Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action b7bf5ad8-6255-592a-964a-91c8e14fc08d).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T16:41:06.17Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Succeeded (machine action 61cab3b2-71d2-5a58-9c5d-5e1027da4951).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T16:37:03.7266667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T16:36:12.4806259Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action 19af1fd2-cb11-59be-a802-c637540ef4e8).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T13:56:10.41Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Succeeded (machine action fcfd2bf4-0f4e-53d9-a297-23d46af98c41).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T13:51:25.62Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T13:50:50.4350089Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: isolate finished Succeeded (machine action 088dc926-15f6-5b2d-90b0-78f504ee7682).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:52:10.33Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action ab1946bb-ac52-57e2-aeb6-cfd6684a75fc).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T13:32:54.5366667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Succeeded (machine action dcecdfe6-06c7-58c7-84f0-c55adeaedd1d).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T13:28:09.9366667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T13:26:48.1995412Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action 08b59ada-de40-59cd-bec5-2dc3c0401ffa).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T13:21:41.9166667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Failed (machine action 12689f4d-5428-5b98-b5ae-ec868ca2e0f1).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T13:17:27.2866667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T13:14:02.6561985Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T13:00:38.616385Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action bc194f2f-cce0-56a6-a27b-1c899a5ed159).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T23:54:33.39Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Succeeded (machine action 1a805f11-5129-5a35-8c30-f484f4abd403).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T23:50:33.77Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T23:49:43.9833057Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Succeeded (machine action 23bd1016-7c2f-5845-96f6-680607f4e186).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:42:27.08Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:41:52.7812609Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action 2d1230d9-7dec-5abc-b803-9086b147bc28).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:40:08.0266667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Failed (machine action 967b91a9-9709-57cf-8118-b966ece24748).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:36:09.54Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:35:34.906396Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action 25d60f58-de58-5396-9dd8-73ef88eb4be8).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:33:21.01Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Succeeded (machine action 8a0f1d27-2b33-5545-8765-e39f53a5efce).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:29:55.51Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:28:50.0902746Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:21:10.134418Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: isolate finished Succeeded (machine action 3ec0d4d3-80b4-56ce-b725-463f2829a226).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:09:50.8033333Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action 75479f31-6625-5831-9fe2-a15d6f821b9e).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:09:17.6966667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Succeeded (machine action af7310f8-86ec-5987-a7be-5b101ba0bff7).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:05:51.8033333Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:05:17.6632915Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action a83a60d0-ca58-59f4-9f73-593c7b6f92d7).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T20:51:58.73Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: isolate finished Succeeded (machine action bd47928e-0aa9-592d-840f-414b1ee313d5).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T20:46:17.6866667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Succeeded (machine action 3eaba0f6-76c4-59a4-9285-55fffac97394).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T20:44:46.8566667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T20:42:24.1537338Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: isolate finished Succeeded (machine action 44d10b4f-8b7a-5963-9605-6aba8280a31c).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:53:02.4933333Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: collect_package finished Succeeded (machine action 899b9e1f-eb8b-53af-bc19-5ceb707e9875).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:52:09.66Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:48:22.7797518Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response on example: av_scan finished Failed (machine action 634001d2-acfd-51f5-aaf5-9be1cf0d7742).",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T19:47:56.3066667Z"
+            },
+            {
+              "comment": "FortiSOAR endpoint response: analyst reviewed example and chose no action.",
+              "createdByDisplayName": "API-App:example",
+              "createdDateTime": "1970-01-01T17:44:15.1005191Z"
+            }
+          ],
+          "alerts": [
+            {
+              "id": "66e63e8f-13cc-59fe-be2d-4bfc8c8ad888_1",
+              "providerAlertId": "17c2a4b9-f4ed-50d6-8d39-9e43d4f1cf9d_1",
+              "incidentId": "1",
+              "status": "resolved",
+              "severity": "informational",
+              "classification": null,
+              "determination": null,
+              "serviceSource": "microsoftDefenderForEndpoint",
+              "detectionSource": "antivirus",
+              "productName": "Microsoft Defender for Endpoint",
+              "detectorId": "308e9902-af35-5d4c-8206-a9d101e0d0aa",
+              "tenantId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+              "title": "'EICAR_Test_File' malware was prevented",
+              "description": "Malware and unwanted software are undesirable applications that perform annoying, disruptive, or harmful actions on affected machines. Some of these undesirable applications can replicate and spread from one machine to another. Others are able to receive commands from remote attackers and perform queue-example associated with cyber attacks.\n\nThis detection might indicate that the malware was stopped from delivering its payload. However, it is prudent to check the machine for signs of infection.",
+              "recommendedActions": "Collect artifacts and determine scope\n•\tReview the machine timeline for suspicious queue-example that may have occurred before and after the time of the alert, and record additional related artifacts (files, IPs/URLs) \n•\tLook for the presence of relevant artifacts on other systems. Identify commonalities and differences between potentially compromised systems.\n•\tSubmit relevant files for deep analysis and review resulting detailed behavioral information.\n•\tSubmit undetected files to the MMPC malware portal\n\nInitiate containment & mitigation \n•\tContact the user to verify intent and initiate local remediation actions as needed.\n•\tUpdate AV signatures and run a full scan. The scan might reveal and remove previously-undetected malware components.\n•\tEnsure that the machine has the latest security updates. In particular, ensure that you have installed the latest software, web browser, and Operating System versions.\n•\tIf credential theft is suspected, reset all relevant users passwords.\n•\tBlock communication with relevant URLs or IPs at the organization’s perimeter.",
+              "category": "Malware",
+              "categories": [
+                "Malware"
+              ],
+              "assignedTo": "example",
+              "alertWebUrl": "https://security.microsoft.com/alerts/66e63e8f-13cc-59fe-be2d-4bfc8c8ad888_1?tid=74e8674f-2bc1-53e2-a037-253251fdaeb5",
+              "incidentWebUrl": "https://security.microsoft.com/incident2/1/overview?tid=74e8674f-2bc1-53e2-a037-253251fdaeb5",
+              "actorDisplayName": null,
+              "threatDisplayName": "Virus:DOS/EICAR_Test_File",
+              "threatFamilyName": "EICAR_Test_File",
+              "mitreTechniques": [],
+              "createdDateTime": "1970-01-01T22:27:45.08Z",
+              "lastUpdateDateTime": "1970-01-01T15:49:38.1233333Z",
+              "resolvedDateTime": "1970-01-01T16:35:00.7098692Z",
+              "firstActivityDateTime": "1970-01-01T22:26:36.4801299Z",
+              "lastActivityDateTime": "1970-01-01T22:43:42.2021063Z",
+              "systemTags": [],
+              "alertPolicyId": null,
+              "investigationState": "unsupportedAlertType",
+              "comments": [
+                {
+                  "comment": "Phishing mail purge REJECTED at approval: no mail matching \"Your password expires today - verify now\" was deleted. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T22:35:07.2253619Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"Your password expires today - verify now\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T22:36:08.8607326Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"Your password expires today - verify now\" across 2 matched message(s); 0 deletions failed.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T22:38:38.6085935Z"
+                },
+                {
+                  "comment": "Defender incident 1 ('EICAR_Test_File' malware was prevented): response REJECTED at approval. The incident was left open; no IPs were blocked and no sessions were revoked. See SOAR alert /api/3/alerts/11da6430-63a7-5289-b861-8b836cfe4002.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T20:14:01.6488339Z"
+                },
+                {
+                  "comment": "Defender incident 1 ('EICAR_Test_File' malware was prevented): response REJECTED at approval. The incident was left open; no IPs were blocked and no sessions were revoked. See SOAR alert /api/3/alerts/4e8d3829-6d97-5356-9b89-5cdb514ce1df.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T13:09:23.2730521Z"
+                },
+                {
+                  "comment": "Defender incident 1 ('EICAR_Test_File' malware was prevented): response REJECTED at approval. The incident was left open; no IPs were blocked and no sessions were revoked. See SOAR alert /api/3/alerts/8bd847a6-a8a5-53ec-b7ae-64a93a8f47c9.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T13:12:44.1343905Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved): revoked all active sessions for user-0856b0cb@example.com (risk level high) and blocked 198.51.100.73 by appending it to the Conditional Access IP named location \"Lab blocked ranges\".",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T13:34:11.9752007Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-0856b0cb@example.com (risk level high). 198.51.100.73 was NOT blocked - no IP named location named \"Scratch missing location\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T13:34:57.2378705Z"
+                },
+                {
+                  "comment": "Compromised-user response REJECTED at approval: sessions for user-0856b0cb@example.com were NOT revoked and 198.51.100.73 was NOT blocked. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T13:35:07.6108265Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"SCRATCH-PURGE-OK-133449\" across 2 matched message(s); 0 deletions failed.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T13:35:31.85726Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"SCRATCH-PURGE-RACE-133449\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T13:35:56.3252894Z"
+                },
+                {
+                  "comment": "Phishing mail purge REJECTED at approval: no mail matching \"SCRATCH-PURGE-REJ-133449\" was deleted. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T13:36:17.4200802Z"
+                },
+                {
+                  "comment": "Lab verification comment (connector 4.0.0)",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T16:50:40.8503818Z"
+                },
+                {
+                  "comment": "Live verification of add_alert_comment on 4.0.0",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T16:51:39.7758977Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"SCRATCH-PURGE-APPROVE-1795886335\"; 0 deletions failed.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T17:19:11.8628207Z"
+                },
+                {
+                  "comment": "Phishing mail purge REJECTED at approval: no mail matching \"SCRATCH-PURGE-REJECT-1795886362\" was deleted. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T17:19:43.4900815Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved): revoked all active sessions for user-ffc990dd@example.com (risk level high) and blocked 198.51.100.73 by appending it to the Conditional Access IP named location \"fsr-probe-respond-1136dfaf\".",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T17:20:01.8384145Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"SCRATCH-PURGE-PARTIAL-1795886395\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T17:20:12.5056799Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-ffc990dd@example.com (risk level high). 198.51.100.73 was NOT blocked - no IP named location named \"fsr-no-such-location-7c1e\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T17:20:33.0369972Z"
+                },
+                {
+                  "comment": "Compromised-user response REJECTED at approval: sessions for user-ffc990dd@example.com were NOT revoked and 198.51.100.73 was NOT blocked. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T17:20:51.8507007Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved): revoked all active sessions for user-ffc990dd@example.com (risk level high) and blocked 198.51.100.73 by appending it to the Conditional Access IP named location \"fsr-probe-respond-7725a909\".",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T17:27:21.5664926Z"
+                },
+                {
+                  "comment": "Live sweep 4.0.1 probe",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:14:05.9582498Z"
+                },
+                {
+                  "comment": "Live sweep 4.0.1 probe",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:19:26.7390034Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-BR 20261128-192753 approve\"; 0 deletions failed.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:29:50.7900472Z"
+                },
+                {
+                  "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-BR 20261128-192753 reject\" was deleted. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:30:22.3246684Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-BR 20261128-194057 approve\"; 0 deletions failed.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:42:18.5358513Z"
+                },
+                {
+                  "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-BR 20261128-194057 reject\" was deleted. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:42:50.6148127Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"FS-GM-BR 20261128-194057 partial\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:46:05.5349913Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved): revoked all active sessions for user-0856b0cb@example.com (risk level high) and blocked 198.51.100.73 by appending it to the Conditional Access IP named location \"Lab blocked ranges\".",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T14:41:06.1272799Z"
+                },
+                {
+                  "comment": "Compromised-user response REJECTED at approval: sessions for user-0856b0cb@example.com were NOT revoked and 198.51.100.73 was NOT blocked. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T14:41:25.5517364Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-0856b0cb@example.com (risk level high). 198.51.100.73 was NOT blocked - no IP named location named \"No Such Named Location Lab\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T14:42:08.6487734Z"
+                },
+                {
+                  "comment": "Compromised-user response REJECTED at approval: sessions for user-0856b0cb@example.com were NOT revoked and 198.51.100.175 was NOT blocked. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T18:47:19.8436514Z"
+                },
+                {
+                  "comment": "Live harness probe",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T18:54:21.7429108Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-LIVE 20261129-184934 approve\"; 0 deletions failed.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T18:55:36.7575558Z"
+                },
+                {
+                  "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-LIVE 20261129-184934 reject\" was deleted. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T18:57:25.3250711Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-0856b0cb@example.com (risk level high). 198.51.100.163 was NOT blocked - no IP named location named \"fsr-live-missing-location\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T18:58:26.1584693Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-LIVE 20261129-185817 approve\"; 0 deletions failed.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:04:01.1682316Z"
+                },
+                {
+                  "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-LIVE 20261129-185817 reject\" was deleted. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:05:48.6259768Z"
+                },
+                {
+                  "comment": "Live harness probe",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:06:39.3484149Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved, partial): deleted 1 message(s) matching \"FS-GM-LIVE 20261129-185817 partial\"; 1 deletion(s) failed and need follow-up (typically already-purged copies answering 404).",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:09:17.8575818Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved): revoked all active sessions for user-0856b0cb@example.com (risk level high) and blocked 198.51.100.73 by appending it to the Conditional Access IP named location \"fsr-live-scratch-location\".",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:11:16.4726071Z"
+                },
+                {
+                  "comment": "Compromised-user response REJECTED at approval: sessions for user-0856b0cb@example.com were NOT revoked and 198.51.100.175 was NOT blocked. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:21:43.0302982Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved): revoked all active sessions for user-0856b0cb@example.com (risk level high) and blocked 198.51.100.73 by appending it to the Conditional Access IP named location \"fsr-live-scratch-location\".",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:26:45.2501004Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved, block skipped): revoked all active sessions for user-0856b0cb@example.com (risk level high). 198.51.100.163 was NOT blocked - no IP named location named \"fsr-live-missing-location\" exists (or the match is not an IP location); create it and re-run to block the IP.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:27:03.3016017Z"
+                },
+                {
+                  "comment": "Compromised-user response REJECTED at approval: sessions for user-0856b0cb@example.com were NOT revoked and 198.51.100.175 was NOT blocked. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:27:20.7351251Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-LIVE 20261129-185817 approve\"; 0 deletions failed.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T12:42:27.7479157Z"
+                },
+                {
+                  "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-LIVE 20261129-185817 reject\" was deleted. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T12:44:23.7867823Z"
+                },
+                {
+                  "comment": "Phishing mail purge (approved): deleted 2 message(s) matching \"FS-GM-LIVE 20261130-124529 approve\"; 0 deletions failed.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T12:50:32.1915881Z"
+                },
+                {
+                  "comment": "Phishing mail purge REJECTED at approval: no mail matching \"FS-GM-LIVE 20261130-124529 reject\" was deleted. The report stays with the analyst for follow-up.",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T12:52:20.3479609Z"
+                },
+                {
+                  "comment": "Compromised-user response (approved): revoked all active sessions for user-0856b0cb@example.com (risk level high) and blocked 198.51.100.73 by appending it to the Conditional Access IP named location \"fsr-live-scratch-location\".",
+                  "createdByDisplayName": "API Action",
+                  "createdDateTime": "1970-01-01T19:30:21.4996053Z"
+                }
+              ],
+              "customDetails": {},
+              "evidence": [
+                {
+                  "@odata.type": "#microsoft.graph.security.deviceEvidence",
+                  "createdDateTime": "1970-01-01T22:27:45.21Z",
+                  "verdict": "suspicious",
+                  "remediationStatus": "active",
+                  "remediationStatusDetails": null,
+                  "roles": [],
+                  "detailedRoles": [
+                    "PrimaryDevice"
+                  ],
+                  "tags": [],
+                  "firstSeenDateTime": "1970-01-01T22:19:45.444097Z",
+                  "mdeDeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+                  "azureAdDeviceId": null,
+                  "deviceDnsName": "example",
+                  "hostName": "example",
+                  "ntDomain": null,
+                  "dnsDomain": null,
+                  "osPlatform": "WindowsServer2022",
+                  "osBuild": 20348,
+                  "version": "21H2",
+                  "healthStatus": "inactive",
+                  "riskScore": "none",
+                  "rbacGroupId": 0,
+                  "rbacGroupName": null,
+                  "onboardingStatus": "onboarded",
+                  "defenderAvStatus": "unknown",
+                  "lastIpAddress": "198.51.100.30",
+                  "lastExternalIpAddress": "198.51.100.14",
+                  "ipInterfaces": [
+                    "198.51.100.30",
+                    "fe80::e98b:7208:efd0:d959"
+                  ],
+                  "vmMetadata": null,
+                  "loggedOnUsers": [],
+                  "resourceAccessEvents": []
+                },
+                {
+                  "@odata.type": "#microsoft.graph.security.fileEvidence",
+                  "createdDateTime": "1970-01-01T22:27:45.21Z",
+                  "verdict": "malicious",
+                  "remediationStatus": "prevented",
+                  "remediationStatusDetails": null,
+                  "roles": [],
+                  "detailedRoles": [],
+                  "tags": [],
+                  "detectionStatus": "prevented",
+                  "mdeDeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+                  "fileDetails": {
+                    "sha1": "3395856ce81f2b7382dee72602f798b642f14140",
+                    "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+                    "md5": "7f1699cbaa7656998bdf5394cbc9af78",
+                    "sha256Ac": null,
+                    "fileName": "eicar_test.txt",
+                    "filePath": "C:\\Users\\administrator",
+                    "fileSize": 68,
+                    "filePublisher": null,
+                    "signer": null,
+                    "issuer": null
+                  }
+                },
+                {
+                  "@odata.type": "#microsoft.graph.security.fileEvidence",
+                  "createdDateTime": "1970-01-01T22:44:57.6433333Z",
+                  "verdict": "malicious",
+                  "remediationStatus": "prevented",
+                  "remediationStatusDetails": null,
+                  "roles": [],
+                  "detailedRoles": [],
+                  "tags": [],
+                  "detectionStatus": "prevented",
+                  "mdeDeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+                  "fileDetails": {
+                    "sha1": "3395856ce81f2b7382dee72602f798b642f14140",
+                    "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+                    "md5": "7f1699cbaa7656998bdf5394cbc9af78",
+                    "sha256Ac": null,
+                    "fileName": "eicar_scd_20261126144304.txt",
+                    "filePath": "C:\\Users\\administrator",
+                    "fileSize": 68,
+                    "filePublisher": null,
+                    "signer": null,
+                    "issuer": null
+                  }
+                }
+              ],
+              "additionalData": {}
+            }
+          ]
+        },
+        "error": null,
+        "result_truncated": [
+          {
+            "path": "$.comments",
+            "kept": 50,
+            "total": 71
+          },
+          {
+            "path": "$.alerts[].comments",
+            "kept": 50,
+            "total": 72
+          }
+        ]
+      }
+    }
+  },
+  "scenarioName": "get_security_incident--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

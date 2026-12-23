@@ -1,0 +1,54 @@
+{
+  "name": "get_security_incident err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/incidents/999999",
+    "queryParameters": {
+      "$expand": {
+        "equalTo": "alerts"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "9506a821-54ff-544c-a2b6-9b7b83bcfcae",
+      "client-request-id": "9506a821-54ff-544c-a2b6-9b7b83bcfcae"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ResourceNotFound",
+        "message": "Incident 999999 was not found",
+        "innerError": {
+          "date": "1970-01-01T16:01:06",
+          "request-id": "9506a821-54ff-544c-a2b6-9b7b83bcfcae",
+          "client-request-id": "9506a821-54ff-544c-a2b6-9b7b83bcfcae"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_security_incident",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$expand": "alerts"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_security_incident--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

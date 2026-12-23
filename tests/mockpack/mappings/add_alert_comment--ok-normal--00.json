@@ -1,0 +1,31 @@
+{
+ "metadata": {
+  "mockpack": {
+   "auth": true,
+   "case": "ok-normal",
+   "kind": "success",
+   "operation": "add_alert_comment",
+   "provenance": "synthetic",
+   "step": 1
+  }
+ },
+ "name": "add_alert_comment ok-normal",
+ "priority": 5,
+ "request": {
+  "method": "POST",
+  "urlPath": "/v1.0/security/alerts_v2/66e63e8f-13cc-59fe-be2d-4bfc8c8ad888_1/comments"
+ },
+ "response": {
+  "jsonBody": {
+   "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#security/alerts_v2('66e63e8f-13cc-59fe-be2d-4bfc8c8ad888_1')/comments",
+   "value": [
+    {
+     "comment": "REDACTED",
+     "createdByDisplayName": "FortiSOAR Rehearsal",
+     "createdDateTime": "2026-12-22T17:00:00Z"
+    }
+   ]
+  },
+  "status": 200
+ }
+}

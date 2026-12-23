@@ -1,0 +1,47 @@
+{
+  "name": "get_security_alerts err-403 step 3",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/alerts_v2"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "f85c3ed6-0cbf-52b9-9b19-24f0ec9b050d",
+      "client-request-id": "f85c3ed6-0cbf-52b9-9b19-24f0ec9b050d"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Forbidden",
+        "message": "Missing application roles. API required roles: SecurityAlert.Read.All,SecurityAlert.ReadWrite.All,SecurityIncident.Read.All,SecurityIncident.ReadWrite.All, application roles: .",
+        "innerError": {
+          "date": "1970-01-01T16:01:19",
+          "request-id": "f85c3ed6-0cbf-52b9-9b19-24f0ec9b050d",
+          "client-request-id": "f85c3ed6-0cbf-52b9-9b19-24f0ec9b050d"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_security_alerts",
+      "case": "err-403",
+      "step": 3,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_security_alerts--err-403",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

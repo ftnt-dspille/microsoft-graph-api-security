@@ -1,0 +1,48 @@
+{
+  "name": "add_alert_comment err-403 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/security/alerts_v2/66e63e8f-13cc-59fe-be2d-4bfc8c8ad888_1/comments"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "0a0584bf-5f14-5129-b509-014602ee93e1",
+      "client-request-id": "0a0584bf-5f14-5129-b509-014602ee93e1"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Forbidden",
+        "message": "Missing application roles. API required roles: SecurityAlert.ReadWrite.All,SecurityIncident.ReadWrite.All, application roles: .",
+        "innerError": {
+          "date": "1970-01-01T16:01:23",
+          "request-id": "0a0584bf-5f14-5129-b509-014602ee93e1",
+          "client-request-id": "0a0584bf-5f14-5129-b509-014602ee93e1"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_alert_comment",
+      "case": "err-403",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.type\": \"microsoft.graph.security.alertComment\", \"comment\": \"mockpack probe\"}"
+      }
+    }
+  },
+  "scenarioName": "add_alert_comment--err-403",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

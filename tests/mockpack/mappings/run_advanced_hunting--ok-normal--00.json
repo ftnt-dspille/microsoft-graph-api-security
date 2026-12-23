@@ -1,0 +1,142 @@
+{
+  "name": "run_advanced_hunting ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "8faabe75-7177-5005-9cf7-6359f4423c27"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "run_advanced_hunting",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 1797613258.613528,
+          "refresh_token": null
+        },
+        "params": {
+          "query": "AlertInfo | take 1"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Read-only query sent as POST (runHuntingQuery)",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#microsoft.graph.security.huntingQueryResults",
+          "schema": [
+            {
+              "name": "Timestamp",
+              "type": "DateTime"
+            },
+            {
+              "name": "AlertId",
+              "type": "String"
+            },
+            {
+              "name": "Title",
+              "type": "String"
+            },
+            {
+              "name": "Category",
+              "type": "String"
+            },
+            {
+              "name": "Severity",
+              "type": "String"
+            },
+            {
+              "name": "ServiceSource",
+              "type": "String"
+            },
+            {
+              "name": "DetectionSource",
+              "type": "String"
+            },
+            {
+              "name": "AttackTechniques",
+              "type": "String"
+            },
+            {
+              "name": "SentinelWorkspaceIds",
+              "type": "String"
+            },
+            {
+              "name": "TenantId",
+              "type": "String"
+            },
+            {
+              "name": "Type",
+              "type": "String"
+            },
+            {
+              "name": "SourceSystem",
+              "type": "String"
+            },
+            {
+              "name": "MachineGroup",
+              "type": "String"
+            },
+            {
+              "name": "TimeGenerated",
+              "type": "DateTime"
+            }
+          ],
+          "results": [
+            {
+              "Timestamp": "1970-01-01T15:49:18.2145357Z",
+              "AlertId": "ad92d59dafb3fe052dc836338556801b0a4d7c77be",
+              "Title": "Admin confirmed user compromised",
+              "Category": "Persistence",
+              "Severity": "High",
+              "ServiceSource": "AAD Identity Protection",
+              "DetectionSource": "AAD Identity Protection",
+              "AttackTechniques": "",
+              "SentinelWorkspaceIds": "",
+              "TenantId": "",
+              "Type": "AlertInfo",
+              "SourceSystem": "",
+              "MachineGroup": "",
+              "TimeGenerated": "1970-01-01T15:49:18.2145357Z"
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "run_advanced_hunting--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

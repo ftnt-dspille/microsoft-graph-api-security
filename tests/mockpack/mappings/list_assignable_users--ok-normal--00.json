@@ -1,0 +1,74 @@
+{
+  "name": "list_assignable_users ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "a6182d14-884f-5893-ac0d-e7dd859d7c2e"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_assignable_users",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default+offline_access"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 1797613262.110655,
+          "refresh_token": null
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "user-0856b0cb@example.com",
+          "user-3d8f5980@example.com",
+          "user-ffc990dd@example.com",
+          "user-9511ed92@example.com",
+          "user-908770f3@example.com",
+          "user-fa2c4018@example.com",
+          "user-73c94a19@example.com",
+          "user-a948de80@example.com",
+          "user-5ac4692d@example.com",
+          "user-a6a4d3d0@example.com",
+          "user-25449b4f@example.com"
+        ],
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_assignable_users--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}
