@@ -3,9 +3,10 @@ title: "Microsoft Graph API Security v2: evidence"
 weight: 1
 ---
 
-The Graph Security connector ingests security alerts. The acknowledge and
-investigate playbook processed one migrated alert, with the sourceId keeping
-its `graphsec-` prefix.
+The Graph Security connector ingests security alerts, and each alert's source ID
+keeps the `graphsec-` prefix. The acknowledge and investigate playbook works on
+them. The Microsoft lab behind this page has closed, so no playbook run is
+shown.
 
 The connector's Configurations tab with the lab configuration selected.
 
@@ -22,9 +23,3 @@ The migrated security alert as a FortiSOAR alert, with source ID
 
 <!-- step: ev01-03-ingested-alert -->
 ![graph-03-ingested-alert](graph-03-ingested-alert.png?height=600px)
-
-The Acknowledge and Investigate Graph Security Alert run, FINISHED, from the
-executed logs.
-
-<!-- step: ev01-04-usecase-run -->
-![graph-04-usecase-run](graph-04-usecase-run.png?height=600px)
